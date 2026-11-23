@@ -65,7 +65,7 @@
                 <label><input type="radio" name="background" value="dark"> 어둡게</label>
             </fieldset>
         </header>
-        <noscript><p>색상 비교를 표시하려면 JavaScript를 켜 주세요. PNG는 <a href="png/">PNG 폴더</a>에서 받을 수 있습니다.</p></noscript>
+        <noscript><p>색상 비교를 표시하려면 JavaScript를 켜 주세요. PNG는 <a href="png/">이미지 폴더</a>에서 받을 수 있습니다.</p></noscript>
     </main>
     <template id="logo-card">
         <article class="tao-brand-card">
@@ -91,7 +91,7 @@
                 const image = card.querySelector('img');
                 const link = card.querySelector('a');
                 const label = `TAN 로고, ${bodyLabel} 본체, ${subtitleLabel}`;
-                const filename = `tan-${body}-${subtitle}.png`;
+                const filename = `tan-logo-${body}-${subtitle}.png`;
                 const artwork = card.querySelector('article');
                 artwork.dataset.body = body;
                 artwork.dataset.subtitle = subtitle;

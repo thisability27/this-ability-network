@@ -4,7 +4,7 @@ import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const source = new URL('../../assets/brand/tan-approved.png', import.meta.url);
-const outputDirectory = new URL('./png/', import.meta.url);
+const outputDirectory = new URL('../../assets/image/', import.meta.url);
 const width = 2172;
 const height = 724;
 const subtitleTop = 610;
@@ -69,7 +69,7 @@ for (const [bodyName, bodyColor] of Object.entries(bodies)) {
             else output.fill(0, offset, offset + 4);
         }
 
-        const filename = `tan-${bodyName}-${subtitleName}.png`;
+        const filename = `tan-logo-${bodyName}-${subtitleName}.png`;
         const target = new URL(filename, outputDirectory);
         execFileSync('ffmpeg', [
             '-v', 'error', '-y', ...rawFormat, '-video_size', size, '-i', 'pipe:0',
