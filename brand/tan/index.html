@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TAN 로고 시스템 | This Ability Network</title>
+    <style>
+        :root {
+            color-scheme: light;
+            background: #f4f2f7;
+            color: #211934;
+            font: 1rem/1.5 system-ui, sans-serif;
+        }
+        body { margin: 0; }
+        main { width: min(100% - 2rem, 76rem); margin: auto; padding-block: 3rem; }
+        header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; }
+        h1, h2, p { margin: 0; }
+        h1 { font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -.05em; line-height: 1.12; }
+        h2 { font-size: 1.22rem; margin-bottom: .75rem; }
+        header p { margin-top: .65rem; color: #575066; }
+        fieldset {
+            margin: 0;
+            padding: .5rem .75rem .7rem;
+            border: 1px solid #cec7d8;
+            border-radius: .6rem;
+        }
+        legend { padding-inline: .3rem; font-size: .88rem; }
+        label { display: inline-flex; gap: .3rem; margin-inline: .2rem; align-items: center; }
+        input { margin: 0; accent-color: #493477; }
+        section { margin-top: 2rem; }
+        .tao-brand-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+        .tao-brand-card { border: 1px solid #ded8e7; border-radius: .75rem; overflow: hidden; background: #fff; }
+        .tao-brand-swatch { background: #fff; }
+        .tao-brand-card[data-body="white"] .tao-brand-swatch,
+        #logo-system[data-background="dark"] .tao-brand-swatch { background: #2a2730; }
+        #logo-system[data-background="auto"] [data-body="white"][data-subtitle="black"] .tao-brand-swatch,
+        #logo-system[data-background="auto"] :is([data-body="navy"], [data-body="black"])[data-subtitle="white"] .tao-brand-swatch {
+            background: #7a7480;
+        }
+        #logo-system[data-background="light"] .tao-brand-swatch { background: #fff; }
+        img { display: block; width: 100%; height: auto; }
+        .tao-brand-download { display: flex; justify-content: space-between; align-items: baseline; padding: .6rem .75rem; gap: .5rem; }
+        .tao-brand-download a { color: #493477; font-size: .88rem; text-underline-offset: .15em; }
+        :focus-visible { outline: 2px solid #493477; outline-offset: 3px; }
+        @media (max-width: 56rem) {
+            .tao-brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 27rem) {
+            main { padding-block: 2rem; }
+            .tao-brand-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main id="logo-system" data-background="auto">
+        <header>
+            <div>
+                <h1>TAN 로고 시스템</h1>
+                <p>This Ability Network · 투명 PNG · 2172 × 724px</p>
+            </div>
+            <fieldset id="background-control">
+                <legend>미리보기 배경</legend>
+                <label><input type="radio" name="background" value="auto" checked> 자동</label>
+                <label><input type="radio" name="background" value="light"> 밝게</label>
+                <label><input type="radio" name="background" value="dark"> 어둡게</label>
+            </fieldset>
+        </header>
+        <noscript><p>색상 비교를 표시하려면 JavaScript를 켜 주세요. PNG는 <a href="png/">PNG 폴더</a>에서 받을 수 있습니다.</p></noscript>
+    </main>
+    <template id="logo-card">
+        <article class="tao-brand-card">
+            <div class="tao-brand-swatch"><img width="2172" height="724" alt=""></div>
+            <div class="tao-brand-download"><span></span><a download>PNG 받기</a></div>
+        </article>
+    </template>
+    <script>
+        const bodies = { navy: '기존 네이비', black: '검정', white: '흰색' };
+        const subtitles = { none: '문구 없음', black: '검정 문구', white: '흰색 문구', gold: '금색 문구' };
+        const system = document.querySelector('#logo-system');
+        const template = document.querySelector('#logo-card');
+
+        for (const [body, bodyLabel] of Object.entries(bodies)) {
+            const section = document.createElement('section');
+            const title = document.createElement('h2');
+            const grid = document.createElement('div');
+            title.textContent = bodyLabel + ' 본체';
+            grid.className = 'tao-brand-grid';
+            section.append(title, grid);
+            for (const [subtitle, subtitleLabel] of Object.entries(subtitles)) {
+                const card = template.content.cloneNode(true);
+                const image = card.querySelector('img');
+                const link = card.querySelector('a');
+                const label = `TAN 로고, ${bodyLabel} 본체, ${subtitleLabel}`;
+                const filename = `tan-${body}-${subtitle}.png`;
+                const artwork = card.querySelector('article');
+                artwork.dataset.body = body;
+                artwork.dataset.subtitle = subtitle;
+                image.src = link.href = `png/${filename}`;
+                image.alt = label;
+                link.download = filename;
+                link.setAttribute('aria-label', `${label} PNG 받기`);
+                card.querySelector('span').textContent = subtitleLabel;
+                grid.append(card);
+            }
+            system.append(section);
+        }
+
+        document.querySelector('#background-control').addEventListener('change', (event) => {
+            system.dataset.background = event.target.value;
+        });
+    </script>
+</body>
+</html>
