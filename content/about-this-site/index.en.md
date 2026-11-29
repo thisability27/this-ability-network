@@ -11,6 +11,24 @@ This site introduces This Ability Network, its programs, and its events in Engli
 
 ## Accessibility
 
-We use WCAG 2.2 Level AA as our accessibility target. We check keyboard navigation, image descriptions, and contrast, and continue to improve the site.
+### Find concert information without a mouse {#keyboard}
 
-If you have trouble using the site, [email us](mailto:info@thisabilitynetwork.com) and tell us which page you were trying to use.
+Press `Tab` to move between links and buttons, and `Enter` to select one. For example, choose a poster in the [home concert list](../#concerts) to open a larger view. Press `Esc` to close it and return to the poster you selected.
+
+### Hear what’s in a photo or on a poster {#image-descriptions}
+
+A screen reader can read the description of a photo aloud. For example, the orchestra photo description tells you that the conductor and musicians are performing on stage. On the [event details page](../events/2026-chla-fundraiser/), you can also find the concert date and the purpose of the fundraiser in the page text.
+
+### Make text larger or dim the screen {#reading}
+
+Use your browser’s zoom controls to make text and other page elements larger. If the page feels too bright, use the theme button at the top to switch to dark mode.
+
+### Pause moving decorations {#motion}
+
+Use the pause button beside the musical staff on the home page to stop the animation. If your device is set to reduce motion, the staff stays still from the start.
+
+We use the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA as our target and check these ways of using the site as we improve it.
+
+## Having trouble using the site? {#feedback}
+
+[Email us](mailto:info@thisabilitynetwork.com) with the page and what you were trying to do. A message such as “I had trouble reading the concert date on my phone” helps us understand what to check.
