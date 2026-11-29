@@ -1,10 +1,11 @@
 {{- $idPrefix := .idPrefix -}}
 <div class="tao-mega-column" role="group" aria-labelledby="{{ $idPrefix }}-home-title">
   <p class="tao-mega-title" id="{{ $idPrefix }}-home-title"><a href="{{ site.Home.RelPermalink }}">{{ T "tao-home-menu" }}</a></p>
-  {{- range slice "network" "programs" "orchestra" "concerts" "2027" "contact" }}
-    {{- $key := cond (eq . "2027") "tao-event-2027" (printf "tao-%s" .) }}
-    {{- $sub := in (slice "orchestra" "concerts" "2027") . }}
-  <a href="{{ site.Home.RelPermalink }}#{{ . }}"{{ if $sub }} class="tao-mega-sub"{{ end }}>{{ T $key }}</a>
+  {{- range where site.Menus.main "Params.tao_column" "home" }}
+  <a href="{{ or .URL (printf "%s#%s" site.Home.RelPermalink (strings.TrimPrefix "tao-" .Identifier)) }}">{{ or (T .Identifier) .Name }}</a>
+    {{- range .Children }}
+  <a href="{{ .URL }}" class="tao-mega-sub">{{ or (T .Identifier) .Name }}</a>
+    {{- end }}
   {{- end }}
 </div>
 {{- with site.GetPage "/events" }}
@@ -23,7 +24,7 @@
   {{- end }}
 </div>
 {{- end }}
-{{- range where site.Menus.main "Identifier" "tao-countries" }}
+{{- range where site.Menus.main "Params.tao_column" "countries" }}
 <div class="tao-mega-column" role="group" aria-labelledby="{{ $idPrefix }}-countries-title">
   <p class="tao-mega-title" id="{{ $idPrefix }}-countries-title"><a href="{{ .URL }}">{{ or (T .Identifier) .Name }}</a></p>
   {{- range .Children }}

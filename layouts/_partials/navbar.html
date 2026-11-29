@@ -1,6 +1,5 @@
 {{- /* Hextra v0.13.0 navbar: replace the home links with top items that share one mega menu. */ -}}
 {{- $preview := eq hugo.Environment "preview" -}}
-{{- $homeLinks := slice "tao-network" "tao-programs" "tao-contact" "tao-countries" -}}
 {{- $navWidth := "hx:max-w-[90rem]" -}}
 {{- with .Site.Params.navbar.width -}}
   {{ if eq . "normal" -}}
@@ -26,7 +25,7 @@
     {{- $brand = replaceRE `(<span)` (printf `%s${1}` $newLogo) $brand 1 }}
     {{- end }}
     {{ $brand | safeHTML }}
-    {{- $countries := where .Site.Menus.main "Identifier" "tao-countries" }}
+    {{- $countries := where .Site.Menus.main "Params.tao_column" "countries" }}
     {{- $topLinks := slice }}
     {{- with site.GetPage "/events" }}
       {{- $topLinks = $topLinks | append (dict "name" .Title "url" .RelPermalink "page" .) }}
@@ -46,7 +45,8 @@
 
     {{- $currentPage := . -}}
     {{- range .Site.Menus.main -}}
-      {{- if in $homeLinks .Identifier -}}{{ continue }}{{- end -}}
+      {{- /* Items with tao_column are listed in the mega menu instead. */ -}}
+      {{- if .Params.tao_column -}}{{ continue }}{{- end -}}
       {{- if eq .Params.type "search" -}}
         {{- partial "search.html" (dict "icon" .Params.icon) -}}
       {{- else -}}
