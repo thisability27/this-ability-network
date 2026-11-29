@@ -15,158 +15,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&display=swap">
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-  var brand = document.querySelector('.hextra-nav-container nav > a:first-child');
-  if (brand?.querySelector(':scope > span')?.textContent.trim()) {
-    brand.querySelectorAll(':scope > img').forEach(function (image) { image.alt = ''; });
-  }
-
-  document.querySelectorAll('.hextra-language-switcher, .hextra-theme-toggle').forEach(function (button) {
-    var labels = Array.from(button.querySelectorAll('span'));
-    if (!labels.length) return;
-    function updateName() {
-      var label = labels.find(function (span) { return getComputedStyle(span).display !== 'none'; });
-      if (label) button.setAttribute('aria-label', label.textContent.trim() + ', ' + button.title);
-    }
-    updateName();
-    if (button.classList.contains('hextra-theme-toggle')) {
-      new MutationObserver(updateName).observe(button.parentElement, {
-        attributes: true, attributeFilter: ['data-theme']
-      });
-    }
-  });
-
-  document.querySelectorAll('.hextra-nav-menu-toggle').forEach(function (toggle) {
-    var group = toggle.parentElement;
-    group.addEventListener('focusout', function (event) {
-      if (event.relatedTarget && group.contains(event.relatedTarget)) return;
-      if (toggle.getAttribute('aria-expanded') === 'true') toggle.click();
-    });
-  });
-
-  var logoSwitches = document.querySelectorAll('[data-tao-logo-switch]');
-  var syncLogoSwitches = function () {
-    var checked = document.documentElement.classList.contains('tao-new-logo');
-    logoSwitches.forEach(function (input) { input.checked = checked; });
-  };
-  logoSwitches.forEach(function (input) {
-    input.addEventListener('change', function () {
-      document.documentElement.classList.toggle('tao-new-logo', input.checked);
-      try { localStorage.setItem('tao-logo', input.checked ? 'new' : 'old'); } catch (e) {}
-      syncLogoSwitches();
-    });
-  });
-  syncLogoSwitches();
-  window.addEventListener('pageshow', syncLogoSwitches);
-
-  document.querySelectorAll('img[data-tao-dark-src]').forEach(function (logo) {
-    var lightSrc = logo.getAttribute('src');
-    var syncLogo = function () {
-      var next = document.documentElement.classList.contains('dark') ? logo.dataset.taoDarkSrc : lightSrc;
-      if (logo.getAttribute('src') !== next) logo.setAttribute('src', next);
-    };
-    new MutationObserver(syncLogo).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    syncLogo();
-  });
-
-  var panel = document.querySelector('.tao-home-nav');
-  var triggers = document.querySelectorAll('[data-tao-menu-trigger]');
-  if (panel && triggers.length) {
-    var header = panel.closest('.hextra-nav-container');
-    var origin = triggers[0];
-    var hoverCloseTimer;
-    var owns = function (element) {
-      return !!element && (panel.contains(element) || !!element.closest('[data-tao-menu-trigger]'));
-    };
-    var setMenu = function (open) {
-      clearTimeout(hoverCloseTimer);
-      panel.inert = !open;
-    };
-    var closeMenu = function () {
-      if (panel.contains(document.activeElement)) origin.focus();
-      setMenu(false);
-    };
-    {{- /* Pointer-only preview of the shared links; keyboard and screen reader users get the same links in the footer. */}}
-    triggers.forEach(function (trigger) {
-      trigger.addEventListener('pointerenter', function (event) {
-        if (event.pointerType !== 'mouse') return;
-        if (!panel.contains(document.activeElement)) origin = trigger;
-        setMenu(true);
-      });
-    });
-    setMenu(false);
-    header.addEventListener('pointerenter', function () { clearTimeout(hoverCloseTimer); });
-    header.addEventListener('pointerleave', function (event) {
-      if (event.pointerType !== 'mouse') return;
-      clearTimeout(hoverCloseTimer);
-      hoverCloseTimer = setTimeout(function () {
-        var focused = document.activeElement;
-        if (!header.matches(':hover') && !(owns(focused) && focused.matches(':focus-visible'))) setMenu(false);
-      }, 140);
-    });
-    header.addEventListener('focusout', function (event) {
-      if (!owns(event.relatedTarget) && !header.matches(':hover')) setMenu(false);
-    });
-    document.addEventListener('click', function (event) {
-      if (!owns(event.target) || (panel.contains(event.target) && event.target.closest('a'))) closeMenu();
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !panel.inert) closeMenu();
-    });
-  }
-
-  document.querySelectorAll('.tao-staff').forEach(function (staff) {
-    var button = staff.querySelector('.tao-staff-toggle');
-    if (!button) return;
-    var setPaused = function (paused) {
-      staff.toggleAttribute('data-paused', paused);
-      button.setAttribute('aria-pressed', String(paused));
-    };
-    try { setPaused(localStorage.getItem('tao-motion') === 'paused'); } catch (e) {}
-    button.addEventListener('click', function () {
-      var paused = !staff.hasAttribute('data-paused');
-      setPaused(paused);
-      try { localStorage.setItem('tao-motion', paused ? 'paused' : 'running'); } catch (e) {}
-    });
-    button.hidden = false;
-
-    var stage = staff.querySelector('.tao-staff-stage');
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var emojis = ['🎵', '🎶', '🎼', '🎻', '🎹', '🎺', '🎷', '🥁', '🎸', '🎤'];
-    var last;
-    var spawn = function () {
-      if (!reduced.matches && !document.hidden && !staff.hasAttribute('data-paused')) {
-        var choices = emojis.filter(function (emoji) { return emoji !== last; });
-        last = choices[Math.floor(Math.random() * choices.length)];
-        var track = document.createElement('span');
-        var glyph = document.createElement('span');
-        track.className = 'tao-staff-emoji';
-        glyph.textContent = last;
-        glyph.style.top = (4 + Math.random() * 18) + 'px';
-        track.style.animationDuration = (9 + Math.random() * 5) + 's';
-        track.addEventListener('animationend', function (event) {
-          if (event.target === track) track.remove();
-        });
-        track.appendChild(glyph);
-        stage.appendChild(track);
-      }
-      setTimeout(spawn, 4000 + Math.random() * 6000);
-    };
-    setTimeout(spawn, 1500);
-  });
-
-  var hamburger = document.querySelector('.hextra-hamburger-menu');
-  if (hamburger) {
-    var syncInert = function () {
-      var open = hamburger.getAttribute('aria-expanded') === 'true' && getComputedStyle(hamburger).display !== 'none';
-      document.querySelectorAll('main, .hextra-footer').forEach(function (region) { region.inert = open; });
-    };
-    new MutationObserver(syncInert).observe(hamburger, { attributes: true, attributeFilter: ['aria-expanded'] });
-    window.addEventListener('resize', syncInert);
-    syncInert();
-  }
-});
-
 {{- if .IsHome }}
 (function () {
   var hash = location.hash;
@@ -198,31 +46,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }, { once: true });
 })();
-
-{{- /* Hextra v0.13 requires fragment-only links on mobile and leaves desktop dropdowns open after same-page navigation. */}}
-document.addEventListener('DOMContentLoaded', function () {
-  document.querySelectorAll('.hextra-sidebar-container a[href], .hextra-nav-menu-items a[href]').forEach(function (link) {
-    if (link.origin !== location.origin || link.pathname !== location.pathname || !link.hash) return;
-    var dropdown = link.closest('.hextra-nav-menu-items');
-    if (!dropdown) {
-      link.setAttribute('href', link.hash);
-      return;
-    }
-    link.addEventListener('click', function (event) {
-      var toggle = dropdown.previousElementSibling;
-      if (toggle?.getAttribute('aria-expanded') !== 'true') return;
-      toggle.click();
-      if (event.detail === 0) toggle.focus({ preventScroll: true });
-    });
-  });
-});
 {{- end }}
 (function () {
   var root = document.documentElement;
-
-  window.addEventListener('pagehide', function () {
-    root.classList.remove('tao-smooth-scroll');
-  });
 
   function valid(theme) { return theme === 'light' || theme === 'dark' ? theme : null; }
 
@@ -236,46 +62,11 @@ document.addEventListener('DOMContentLoaded', function () {
   root.classList.remove('light', 'dark');
   root.classList.add(theme);
   root.style.colorScheme = theme;
-
-  function saveThemeCookie() {
-    var chosen = null;
-    try { chosen = valid(localStorage.getItem('color-theme')); } catch (e) {}
-    if (!chosen) return;
-    var secure = location.protocol === 'https:' ? '; Secure' : '';
-    try { document.cookie = 'tao-theme=' + chosen + '; Path=/; Max-Age=31536000; SameSite=Lax' + secure; } catch (e) {}
-  }
-
-  document.addEventListener('click', function (event) {
-    var themeOption = event.target.closest('.hextra-theme-toggle-options button');
-    if (themeOption) {
-      {{- /* Wait for Hextra to update localStorage. */}}
-      setTimeout(saveThemeCookie, 0);
-      return;
-    }
-    var link = event.target.closest('a[href]');
-    if (!link) return;
-    if (link.closest('.hextra-language-options')) {
-      var target = (link.pathname.match(/^\/(?:dev\/)?(en|ko)(\/|$)/) || [])[1];
-      if (target) { try { localStorage.setItem('tao-lang', target); } catch (e) {} }
-      if (location.hash && !link.hash) link.hash = location.hash;
-      return;
-    }
-    if (!event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey &&
-        !event.shiftKey && !event.altKey && (!link.target || link.target === '_self') &&
-        link.origin === location.origin && link.pathname === location.pathname &&
-        link.search === location.search) {
-      if (link.hash) root.classList.add('tao-smooth-scroll');
-      {{- if .IsHome }}
-      if (!link.hash && link.matches('.hextra-nav-container nav > a:first-of-type')) {
-        event.preventDefault();
-        if (location.hash) history.pushState(null, '', link.href);
-        if (window.scrollY > 0) {
-          root.classList.add('tao-smooth-scroll');
-          window.scrollTo({ top: 0 });
-        }
-      }
-      {{- end }}
-    }
-  });
 })();
 </script>
+{{- $scripts := slice }}
+{{- range slice "accessible-names" "logo" "mega-menu" "staff" "mobile-menu" "preferences" }}
+  {{- $scripts = $scripts | append (resources.Get (printf "js/tao/%s.js" .)) }}
+{{- end }}
+{{- $bundle := $scripts | resources.Concat "js/tao.js" | minify | fingerprint }}
+<script defer src="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}" data-tao-home="{{ .IsHome }}"></script>

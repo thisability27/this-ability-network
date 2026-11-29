@@ -54,3 +54,26 @@ for (const language of ['en', 'ko']) {
     await expect(staff.locator('.tao-staff-note').first()).toHaveCSS('opacity', '0');
   });
 }
+
+for (const root of ['/en/', '/dev/ko/']) {
+  test(`theme is applied before the script bundle runs on ${root}`, async ({ page, context, baseURL }) => {
+    await context.addCookies([{ url: baseURL, name: 'tao-theme', value: 'dark' }]);
+    await page.route(/\/js\/tao\./, (route) => route.abort());
+    await page.goto(root);
+    await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+  });
+
+  test(`the script bundle loads once with integrity on ${root}`, async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+    await page.goto(root);
+    const bundle = page.locator('head script[defer][data-tao-home]');
+    await expect(bundle).toHaveCount(1);
+    await expect(bundle).toHaveAttribute('integrity', /^sha256-/);
+    await expect(page.locator('.tao-staff-toggle')).toBeAttached();
+    await page.locator('[data-tao-menu-trigger]').nth(1).hover();
+    await expect(page.locator('#tao-home-links')).not.toHaveAttribute('inert');
+    expect(errors).toEqual([]);
+  });
+}
