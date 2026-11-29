@@ -9,6 +9,8 @@ menus:
     identifier: tao-countries
     name: 국가별 안내
     weight: 4
+    params:
+      tao_column: countries
 ---
 
 국가별 행사와 안내를 확인하세요.

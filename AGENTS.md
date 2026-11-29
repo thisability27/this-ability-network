@@ -8,6 +8,8 @@
 - 커밋을 작성하거나 검토할 때는 [저장소의 git-commit-helper 스킬](.agents/skills/git-commit-helper/SKILL.md)을 따릅니다.
 - `assets/`에 보관된 이미지 원본은 바이트를 유지합니다. 최적화한 이미지가 필요하면 별도 파일을 만들어 사용합니다.
 
+- 접근성 검사는 개발 속도를 위해 CI에서 자동 실행하지 않습니다. 로컬 전체 검사와 접근성 CI는 사용자가 요청하거나 비정기 점검할 때 실행하고, PR 병합의 조건으로 기다리지 않습니다. 실행하지 않았으면 미확인으로 알립니다.
+
 ## Hextra 확장 원칙
 
 Hextra 패키지가 업데이트되어도 저장소 수정 없이 적용되는 것을 목표로 합니다.
@@ -19,7 +21,7 @@ Hextra 패키지가 업데이트되어도 저장소 수정 없이 적용되는 �
   3. 새 요소: `layouts/_shortcodes/`에 직접 만든 shortcode. Hextra가 나중에 같은 이름을 추가해도 겹치지 않도록 이름은 `tao-` 접두사를 씁니다.
   4. 기존 Hextra 컴포넌트의 오버라이드: 위 방법으로 불가능할 때만 사용합니다.
 - 오버라이드는 Hextra와 같은 경로에 별도 파일로 두고, 한 파일에 한 가지 목적만 담습니다. 원본 경로, 오버라이드 이유, 확인한 Hextra 버전은 필요한 경우 짧은 영어 주석이나 기술 문서에 남깁니다. Hextra를 올릴 때 원본과 비교해 반영합니다.
-- 직접 만든 CSS 클래스는 `tao-` 접두사를 씁니다. 스타일은 `custom.css`에, 동작은 `custom/head-end.html`에 둡니다.
+- 직접 만든 CSS 클래스는 `tao-` 접두사를 씁니다. 스타일은 `custom.css`에, 동작은 목적별 `assets/js/tao/` 파일에 두고 `custom/head-end.html`에서 묶어 불러옵니다. 첫 화면을 그리기 전에 필요한 코드만 인라인으로 둡니다.
 - Hextra 내부 클래스(`hextra-*`, `hx:*`)에 기대는 선택자는 최소로 쓰고, 사용한 클래스는 Hextra 업데이트 후 먼저 확인합니다.
 - 글꼴은 영문 제목과 카드 제목에 Fraunces, 영문 본문과 한글 전체에 Pretendard Variable을 씁니다. 제목은 한국어 페이지에서도 Fraunces를 먼저 지정하고, 한글 글리프는 Pretendard가 받습니다. 글꼴 로드는 `custom/head-end.html`, 지정은 `custom.css`의 `--tao-font-display`, `--tao-font-text`에 둡니다.
 - Hextra 기능이 있는지, 어떻게 쓰는지는 기억으로 단정하지 않습니다. [hextra-docs 스킬](.agents/skills/hextra-docs/SKILL.md)로 공식 문서를 찾고, 고정한 버전의 모듈 소스에서 `layouts/` 전체를 검색해 확인합니다. 스킬 버전은 Hextra 릴리스(예: v0.13.0)를 따르며, 새로 확인한 사실은 해당 버전 아래에 남깁니다.

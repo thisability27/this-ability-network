@@ -51,11 +51,15 @@ identifier = 'tao-network'
 name = 'The Network'
 url = '/en/#network'
 weight = 1
+[languages.en.menus.main.params]
+tao_column = 'home'
 
 [[languages.en.menus.main]]
 identifier = 'tao-programs'
 name = 'Programs'
 weight = 2
+[languages.en.menus.main.params]
+tao_column = 'home'
 
 [[languages.en.menus.main]]
 identifier = 'tao-orchestra'
@@ -83,6 +87,8 @@ identifier = 'tao-contact'
 name = 'Contact & Support'
 url = '/en/#contact'
 weight = 5
+[languages.en.menus.main.params]
+tao_column = 'home'
 
 [[languages.en.menus.main]]
 identifier = 'theme'
@@ -101,11 +107,15 @@ identifier = 'tao-network'
 name = 'The Network'
 url = '/ko/#network'
 weight = 1
+[languages.ko.menus.main.params]
+tao_column = 'home'
 
 [[languages.ko.menus.main]]
 identifier = 'tao-programs'
 name = 'Programs'
 weight = 2
+[languages.ko.menus.main.params]
+tao_column = 'home'
 
 [[languages.ko.menus.main]]
 identifier = 'tao-orchestra'
@@ -133,6 +143,8 @@ identifier = 'tao-contact'
 name = 'Contact & Support'
 url = '/ko/#contact'
 weight = 5
+[languages.ko.menus.main.params]
+tao_column = 'home'
 
 [[languages.ko.menus.main]]
 identifier = 'theme'

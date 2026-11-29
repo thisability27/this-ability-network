@@ -9,6 +9,8 @@ menus:
     identifier: tao-countries
     name: Countries
     weight: 4
+    params:
+      tao_column: countries
 ---
 
 Find events and information for each country.

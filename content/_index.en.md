@@ -54,7 +54,7 @@ Our members play strings, winds, piano, and more, side by side. Rehearsals and c
 Each year the Orchestra performs a fundraiser concert for Children’s Hospital Los Angeles, alongside other performances through the year.
 {{< /tao-program-copy >}}
 
-{{< tao-concert-list >}}
+{{< tao-program-copy >}}
 - ![Poster for the 2026 CHLA Fundraiser Concert: Children’s Hospital Los Angeles Fundraiser Concert, Saturday, July 25, 2026, 11 a.m. A wreath of pink roses surrounds the This Ability Orchestra logo and the Children’s Hospital Los Angeles logo on a blue-green gradient. Sponsor logos: YNC Nasung Youngnak Church, GBC, and The Korea Times. Proceeds benefit the Spiritual Care Services Department at Children’s Hospital Los Angeles; more at www.chla.org.](/assets/image/chla-fundraiser-2026.jpg)
 
   July 25, 2026, 11 a.m.
@@ -86,7 +86,8 @@ Each year the Orchestra performs a fundraiser concert for Children’s Hospital 
   #### [2017 Celebrating Supermoms](/en/events/2017-celebrating-supermoms/)
 
   Presented at Calvary Faith Church in support of Children’s Hospital Los Angeles and its Mark Taper–Johnny Mercer Artists Program.
-{{< /tao-concert-list >}}
+{.tao-concert-list}
+{{< /tao-program-copy >}}
 
 {{< tao-program-copy >}}
 [View all events](/en/events/)
