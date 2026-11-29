@@ -17,7 +17,7 @@ const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag2
 const themes = [
   { name: 'desktop light', width: 1051, color: 'light', routes: [home, archive, ...details] },
   { name: 'mobile light', width: 320, color: 'light', routes: [home, archive] },
-  { name: 'desktop dark', width: 1051, color: 'dark', routes: [home, archive] },
+  { name: 'desktop dark', width: 1051, color: 'dark', routes: [home, archive, ...details] },
 ];
 
 for (const language of ['en', 'ko']) {

@@ -326,6 +326,8 @@ a { text-underline-offset: 0.2em; }
   text-align: end;
 }
 
+.dark .content :where(p, li) > a:where(:not([class])) { color: var(--tao-navy); }
+
 main :where(p, li) > a:where(:not([class], .content *, .tao-event-updates *)) {
   color: var(--tao-navy);
   font-weight: 600;
@@ -443,6 +445,8 @@ html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
 @media (max-width: 420px) {
   .tao-preview-navbar nav { gap: 0; padding-inline: .5rem; }
   .tao-top-link { padding-inline: .2rem; font-size: .8rem; }
+}
+@media (max-width: 660px) {
   .tao-preview-navbar nav > a:first-child > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {

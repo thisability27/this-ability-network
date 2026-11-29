@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import axe from 'axe-core';
 
 const years = ['2026', '2024', '2018', '2017'];
+const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
 const languages = [
   {
     code: 'en', events: 'Events',
@@ -111,6 +112,20 @@ for (const { code, events, countries, firstMention } of languages) {
       expect(Math.max(...widths)).toBeGreaterThanOrEqual(70);
       expect(await noOverflow(page)).toBe(true);
     });
+
+    test('site name is never truncated and stays the logo link name', async ({ page }) => {
+      await page.goto(root);
+      const brand = page.locator('.tao-preview-navbar nav > a:first-child');
+      for (let width = 320; width <= 840; width += 10) {
+        await page.setViewportSize({ width, height: 600 });
+        await page.evaluate(() => document.fonts.ready.then(() => undefined));
+        const clipped = await brand.locator('> span').evaluate((name) =>
+          getComputedStyle(name).position === 'absolute' ? 0 : name.scrollWidth - name.clientWidth);
+        expect(clipped, `${width}px`).toBeLessThanOrEqual(1);
+        await expect(brand).toHaveAccessibleName('This Ability Network');
+        expect(await noOverflow(page), `${width}px`).toBe(true);
+      }
+    });
   });
 
   for (const color of ['light', 'dark']) {
@@ -133,6 +148,21 @@ for (const { code, events, countries, firstMention } of languages) {
         }
       });
     }
+  }
+
+  for (const color of ['light', 'dark']) {
+    test(`${code} preview pages pass WCAG checks in ${color}`, async ({ page, context, baseURL }) => {
+      await context.addCookies([{ url: baseURL, name: 'tao-theme', value: color }]);
+      for (const route of ['', 'events/', 'events/2024-10th-anniversary/', 'countries/', 'countries/united-states/', 'countries/south-korea/']) {
+        await page.goto(`${root}${route}`);
+        await page.evaluate(() => document.fonts.ready.then(() => undefined));
+        await page.evaluate(axe.source);
+        const violations = await page.evaluate(async (tags) =>
+          (await window.axe.run({ runOnly: { type: 'tag', values: tags } })).violations
+            .flatMap(({ id, nodes }) => nodes.map(({ target }) => `${id} ${target.join(' ')}`)), standards);
+        expect(violations, route).toEqual([]);
+      }
+    });
   }
 
   for (const [slug, name] of Object.entries(countries)) {
