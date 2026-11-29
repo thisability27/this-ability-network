@@ -1,8 +1,10 @@
 {{- $idPrefix := .idPrefix -}}
 <div class="tao-mega-column" role="group" aria-labelledby="{{ $idPrefix }}-home-title">
   <p class="tao-mega-title" id="{{ $idPrefix }}-home-title"><a href="{{ site.Home.RelPermalink }}">{{ T "tao-home-menu" }}</a></p>
-  {{- range slice "network" "programs" "contact" }}
-  <a href="{{ site.Home.RelPermalink }}#{{ . }}">{{ T (printf "tao-%s" .) }}</a>
+  {{- range slice "network" "programs" "orchestra" "concerts" "2027" "contact" }}
+    {{- $key := cond (eq . "2027") "tao-event-2027" (printf "tao-%s" .) }}
+    {{- $sub := in (slice "orchestra" "concerts" "2027") . }}
+  <a href="{{ site.Home.RelPermalink }}#{{ . }}"{{ if $sub }} class="tao-mega-sub"{{ end }}>{{ T $key }}</a>
   {{- end }}
 </div>
 {{- with site.GetPage "/events" }}

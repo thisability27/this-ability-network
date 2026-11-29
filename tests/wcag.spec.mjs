@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { formatViolations, rules, runRule } from '../scripts/wcag-rules.mjs';
 
-const routes = ['', 'events/', 'events/2024-10th-anniversary/'];
+const routes = ['', 'events/', 'events/2024-10th-anniversary/', 'countries/', 'countries/south-korea/'];
 const contexts = [
   { name: 'desktop light', width: 1051, color: 'light' },
   { name: 'mobile light', width: 320, color: 'light' },
@@ -46,12 +46,11 @@ for (const language of ['en', 'ko']) {
       await check(page, rules.filter((rule) => ['target-size-states', 'focus-not-obscured', 'focus-ring-contrast'].includes(rule.id)));
     });
 
-    test(`desktop dropdown open on /${language}/`, async ({ page }) => {
+    test(`desktop mega menu open on /${language}/`, async ({ page }) => {
       await page.setViewportSize({ width: 1051, height: 1000 });
       await page.goto(`/${language}/`);
-      const toggle = page.locator('.hextra-nav-menu-toggle').first();
-      await toggle.press('Enter');
-      await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      await page.locator('[data-tao-menu-trigger]').nth(1).hover();
+      await expect(page.locator('#tao-home-links')).not.toHaveAttribute('inert');
       await check(page, rules.filter((rule) => ['target-size-states', 'focus-not-obscured'].includes(rule.id)));
     });
   });

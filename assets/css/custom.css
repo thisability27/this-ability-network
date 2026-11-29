@@ -379,7 +379,7 @@ html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
   font-size: .875rem;
   cursor: pointer;
 }
-.tao-preview-navbar [data-tao-menu-trigger]:hover { opacity: .75; }
+.tao-navbar [data-tao-menu-trigger]:hover { opacity: .75; }
 .tao-home-nav {
   position: absolute;
   inset: 100% 0 auto;
@@ -435,9 +435,10 @@ html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
 .tao-mega-title > a { display: inline; padding: 0; color: inherit; }
 .tao-mega-title > a:hover, .tao-mega-title > a:focus-visible { color: var(--tao-navy); background: none; text-decoration: underline; }
 html:not(.tao-new-logo) .tao-logo-new,
-html.tao-new-logo .tao-preview-navbar nav > a:first-child > img:not(.tao-logo-new),
+html.tao-new-logo .tao-navbar nav > a:first-child > img:not(.tao-logo-new),
 html.tao-new-logo .tao-about:has(.tao-logo-new) > img { display: none !important; }
-.tao-home-nav-links, .tao-footer-menu-links { padding-bottom: 2.75rem; }
+:is(.tao-home-nav, .tao-footer-menu):has(.tao-logo-switch) > :is(.tao-home-nav-links, .tao-footer-menu-links) { padding-bottom: 2.75rem; }
+.tao-home-nav a.tao-mega-sub, .tao-footer-menu a.tao-mega-sub { padding-inline-start: 1.5rem; }
 .tao-footer-menu { position: relative; }
 .tao-logo-switch {
   position: absolute;
@@ -465,23 +466,17 @@ html.tao-new-logo .tao-about:has(.tao-logo-new) > img { display: none !important
   }
 }
 @media (max-width: 420px) {
-  .tao-preview-navbar nav { gap: 0; padding-inline: .5rem; }
+  .tao-navbar nav { gap: 0; padding-inline: .5rem; }
   .tao-top-link { padding-inline: .2rem; font-size: .8rem; }
 }
 @media (max-width: 590px) {
-  .tao-preview-navbar nav > a:first-child > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tao-navbar nav > a:first-child > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 660px) {
-  html.tao-new-logo .tao-preview-navbar nav > a:first-child > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html.tao-new-logo .tao-navbar nav > a:first-child > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tao-home-nav { transition: none; }
 }
 .tao-country-org, .tao-country-name { display: block; }
 .tao-country-org { margin-bottom: .35rem; color: var(--tao-muted); font-size: 1.125rem; line-height: 1.4; }
-@media (max-width: 767px) {
-  body:has(.tao-preview-navbar) .hextra-sidebar-container li:has(> div > a:is([href$="/#network"], [href$="/#contact"], [href="#network"], [href="#contact"])),
-  body:has(.tao-preview-navbar) .hextra-sidebar-container li:has(> .hextra-sidebar-children a:is([href$="/#orchestra"], [href="#orchestra"])) {
-    display: none;
-  }
-}

@@ -1,6 +1,5 @@
 ---
 title: Countries
-draft: true
 toc: false
 sidebar:
   hide: true
