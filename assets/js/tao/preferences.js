@@ -26,7 +26,7 @@
     var link = event.target.closest('a[href]');
     if (!link) return;
     if (link.closest('.hextra-language-options')) {
-      var target = (link.pathname.match(/^\/(?:dev\/)?(en|ko)(\/|$)/) || [])[1];
+      var target = (link.pathname.match(/^\/(?:preview\/)?(en|ko)(\/|$)/) || [])[1];
       if (target) { try { localStorage.setItem('tao-lang', target); } catch (e) {} }
       if (location.hash && !link.hash) link.hash = location.hash;
       return;

@@ -10,7 +10,7 @@ npx playwright install chromium
 npm run test:accessibility
 ```
 
-검사는 `scripts/build-pages.mjs`로 운영 빌드와 `/dev/` 미리보기를 만들어 8776 포트에서 제공합니다. 포트를 이미 쓰고 있으면 `TAO_TEST_PORT`로 바꿉니다. 한·영 홈·행사 목록·상세 페이지를 검사합니다. `tests/preview.spec.mjs`는 운영과 미리보기의 메가 메뉴, 메가 푸터, 국가 페이지와 미리보기의 로고 전환을, `tests/home.spec.mjs`는 홈의 링크 강조와 오선 애니메이션 정지, 동작 줄이기를 확인합니다. 모바일 320px와 어두운 테마의 홈·행사 목록도 확인합니다. CI에서는 자동으로 실행하지 않으며, 필요할 때 GitHub Actions의 `Accessibility checks`를 수동으로 실행합니다(`gh workflow run accessibility.yaml --ref <브랜치>`).
+검사는 `scripts/build-pages.mjs`로 운영 빌드와 `/preview/` 미리보기를 만들어 8776 포트에서 제공합니다. 포트를 이미 쓰고 있으면 `TAO_TEST_PORT`로 바꿉니다. 한·영 홈·행사 목록·상세 페이지를 검사합니다. `tests/preview.spec.mjs`는 운영과 미리보기의 메가 메뉴, 메가 푸터, 국가 페이지와 미리보기의 로고 전환을, `tests/home.spec.mjs`는 홈의 링크 강조와 오선 애니메이션 정지, 동작 줄이기를 확인합니다. 모바일 320px와 어두운 테마의 홈·행사 목록도 확인합니다. CI에서는 자동으로 실행하지 않으며, 필요할 때 GitHub Actions의 `Accessibility checks`를 수동으로 실행합니다(`gh workflow run accessibility.yaml --ref <브랜치>`).
 
 ## WCAG 2.2 규칙 기반 검증
 

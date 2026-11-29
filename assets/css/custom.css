@@ -380,6 +380,18 @@ html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
   cursor: pointer;
 }
 .tao-navbar [data-tao-menu-trigger]:hover { opacity: .75; }
+.tao-preview-mark {
+  position: static;
+  margin-inline-start: .15em;
+  vertical-align: sub;
+  font-family: var(--tao-font-text);
+  font-size: .5em;
+  font-weight: 600;
+  line-height: 0;
+  letter-spacing: 0;
+  color: #4b5563;
+}
+.dark .tao-preview-mark { color: #c4c4cc; }
 .tao-home-nav {
   position: absolute;
   inset: 100% 0 auto;
