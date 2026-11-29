@@ -24,6 +24,19 @@ const sites = [
   { site: 'preview', base: '/preview/', preview: true, logos: ['old', 'new'] },
 ];
 
+for (const { site, base } of sites) {
+  test(`${site} root keeps the saved language, query and fragment`, async ({ context }) => {
+    for (const language of ['en', 'ko']) {
+      const page = await context.newPage();
+      await page.addInitScript((saved) => localStorage.setItem('tao-lang', saved), language);
+      await page.goto(`${base}?source=bookmark#network`);
+      await expect(page).toHaveURL(new RegExp(`${base}${language}/\\?source=bookmark#network$`));
+      await expect(page.locator('#network')).toHaveCount(1);
+      await page.close();
+    }
+  });
+}
+
 for (const { site, base, preview, logos } of sites) for (const { code, events, countries, firstMention } of languages) {
   const root = `${base}${code}/`;
   const detail = `${root}events/2024-10th-anniversary/`;
@@ -227,7 +240,7 @@ for (const { site, base, preview, logos } of sites) for (const { code, events, c
         await page.setViewportSize({ width, height: 900 });
         for (const route of ['', 'events/', 'countries/']) {
           await page.goto(`${root}${route}`);
-          const footer = page.locator('.hextra-footer > .tao-footer-menu:first-child');
+          const footer = page.locator('.hextra-footer .tao-footer-menu');
           await expect(footer).toBeVisible();
           expect(await links(footer.locator('a'))).toEqual(await links(page.locator('#tao-home-links a')));
           const ids = await page.locator('[id*="mega"]').evaluateAll((list) => list.map((element) => element.id));

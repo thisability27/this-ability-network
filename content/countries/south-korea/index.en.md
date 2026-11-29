@@ -1,5 +1,8 @@
 ---
-title: Korea
+title: |-
+  This Ability Network
+  Korea
+linkTitle: Korea
 toc: false
 sidebar:
   hide: true

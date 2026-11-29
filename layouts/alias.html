@@ -10,11 +10,13 @@
   <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
   <script>
     (function () {
-      var target = {{ .Permalink }};
+      var target = new URL({{ .Permalink }}, location.href);
       var saved = null;
       try { saved = localStorage.getItem('tao-lang'); } catch (e) {}
-      if (saved === 'ko') target = target.replace(/\/en\/$/, '/ko/');
-      location.replace(target + location.search + location.hash);
+      if (saved === 'ko') target.pathname = target.pathname.replace(/\/en\/$/, '/ko/');
+      if (location.search) target.search = location.search;
+      if (location.hash) target.hash = location.hash;
+      location.replace(target.href);
     })();
   </script>
 </head>

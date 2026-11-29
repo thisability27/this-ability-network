@@ -1,1 +1,7 @@
-<div class="tao-footer">{{ T "tao-footer-copyright" }}</div>
+<nav class="tao-footer-menu" aria-label="{{ T "tao-footer-navigation" }}">
+  <div class="tao-footer-menu-links hextra-max-footer-width">
+    {{- partial "tao-mega-columns.html" (dict "idPrefix" "tao-footer-mega") }}
+  </div>
+  {{- partial "tao-logo-switch.html" .context }}
+</nav>
+<div class="tao-footer hextra-max-footer-width">{{ T "tao-footer-copyright" }}</div>

@@ -372,7 +372,16 @@ main :where(p, li) > a:where(:not([class], .content *, .tao-event-updates *)) {
 
 .hextra-theme-toggle-options li:has(> button[data-item="system"]) { display: none; }
 
-.tao-footer { padding: 1.5rem 0; font-size: 0.95rem; color: var(--tao-muted); }
+.hextra-custom-footer:has(.tao-footer-menu) {
+  max-width: none;
+  padding-inline: 0;
+}
+.tao-footer {
+  margin-inline: auto;
+  padding: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--tao-muted);
+}
 
 .hextra-card-subtitle { color: var(--tao-muted); }
 .tao-event-years a { color: var(--tao-navy); }
@@ -514,5 +523,9 @@ html.tao-new-logo .tao-about:has(.tao-logo-new) > :is(img, figure:not(.tao-about
 @media (prefers-reduced-motion: reduce) {
   .tao-home-nav { transition: none; }
 }
-.tao-country-org, .tao-country-name { display: block; }
-.tao-country-org { margin-bottom: .35rem; color: var(--tao-muted); font-size: 1.125rem; line-height: 1.4; }
+main:has(> .tao-country-page) > h1 { white-space: pre-line; }
+main:has(> .tao-country-page) > h1::first-line {
+  color: var(--tao-muted);
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
