@@ -3,6 +3,72 @@
     link.dataset.cropped = 'true';
   });
 
+  var home = document.querySelector('.tao-about');
+  if (home) {
+    var labels = document.currentScript.dataset;
+
+    function registerGallery(container, id) {
+      container.id = id;
+      container.setAttribute('data-pswp-gallery', '#' + id);
+    }
+
+    function addPreview(img, caption, galleryId) {
+      var figure = img.closest('figure') || document.createElement('figure');
+      if (!figure.contains(img)) {
+        var parent = img.parentElement;
+        if (parent.matches('.tao-concert-list li > p') && parent.childNodes.length === 1) {
+          parent.replaceWith(figure);
+        } else {
+          img.before(figure);
+        }
+      }
+      var link = document.createElement('a');
+      link.className = 'tao-photo-preview';
+      link.setAttribute('aria-label', labels.open + ': ' + caption);
+      var description = document.createElement('figcaption');
+      description.className = 'hextra-gallery__caption';
+      description.hidden = true;
+      description.textContent = caption;
+      if (img.parentElement === figure) img.replaceWith(link);
+      else figure.prepend(link);
+      link.append(img);
+      figure.append(description);
+
+      function syncImage() {
+        link.href = img.getAttribute('src');
+        var width = img.naturalWidth || img.getAttribute('width');
+        var height = img.naturalHeight || img.getAttribute('height');
+        if (width && height) {
+          link.dataset.pswpWidth = width;
+          link.dataset.pswpHeight = height;
+        }
+      }
+      img.addEventListener('load', syncImage);
+      if (img.hasAttribute('data-tao-dark-src')) {
+        new MutationObserver(syncImage).observe(img, { attributes: true, attributeFilter: ['src'] });
+      }
+      syncImage();
+      if (galleryId) registerGallery(figure, galleryId);
+    }
+
+    home.querySelectorAll('img[data-tao-caption]').forEach(function (img, index) {
+      addPreview(img, img.dataset.taoCaption, 'tao-network-gallery-' + index);
+    });
+    document.querySelectorAll('.tao-panel-logo[data-tao-caption], .tao-split-image[data-tao-caption]').forEach(function (img, index) {
+      addPreview(img, img.dataset.taoCaption, 'tao-orchestra-gallery-' + index);
+    });
+    var posters = document.querySelector('.tao-concert-list');
+    if (posters) {
+      registerGallery(posters, 'tao-concert-gallery');
+      posters.querySelectorAll('li').forEach(function (item) {
+        var img = item.querySelector('p > img');
+        var title = item.querySelector('h4 > a');
+        var date = item.querySelector('p:nth-child(2)');
+        if (img && title && date) addPreview(img, title.textContent + ' · ' + date.textContent);
+      });
+    }
+  }
+
   var link = document.querySelector('.tao-hero a[href] > img');
   link = link && link.parentElement;
   if (!link) return;

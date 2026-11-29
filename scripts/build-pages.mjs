@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const destination = resolve(process.argv[2] ?? 'public');
@@ -13,13 +13,11 @@ function build(environment, directory, baseURL) {
     execFileSync(hugo, [
         '--panicOnWarning', '--environment', environment,
         '--destination', directory, '--baseURL', baseURL.href,
-        ...(environment === 'preview' ? ['--buildDrafts'] : []),
     ], { stdio: 'inherit' });
 }
 
 build('production', destination, productionURL);
 build('preview', previewDirectory, previewURL);
-rmSync(join(previewDirectory, 'design'), { recursive: true, force: true });
 
 for (const entry of readdirSync(previewDirectory, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile() || !entry.name.endsWith('.html')) continue;

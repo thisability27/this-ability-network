@@ -6,6 +6,7 @@ const require = createRequire(import.meta.url);
 const readability = require.resolve('@mozilla/readability/Readability.js');
 const home = '';
 const archive = 'events/';
+const about = 'about-this-site/';
 const details = [
   '2017-celebrating-supermoms',
   '2018-celebrating-supermoms',
@@ -16,9 +17,9 @@ const details = [
 const countries = ['countries/', 'countries/united-states/', 'countries/south-korea/'];
 const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
 const themes = [
-  { name: 'desktop light', width: 1051, color: 'light', routes: [home, archive, ...details, ...countries] },
-  { name: 'mobile light', width: 320, color: 'light', routes: [home, archive, ...countries] },
-  { name: 'desktop dark', width: 1051, color: 'dark', routes: [home, archive, ...details, ...countries] },
+  { name: 'desktop light', width: 1051, color: 'light', routes: [home, about, archive, ...details, ...countries] },
+  { name: 'mobile light', width: 320, color: 'light', routes: [home, about, archive, ...countries] },
+  { name: 'desktop dark', width: 1051, color: 'dark', routes: [home, about, archive, ...details, ...countries] },
 ];
 
 for (const language of ['en', 'ko']) {

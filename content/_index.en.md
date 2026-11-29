@@ -36,14 +36,14 @@ Our work centers on This Ability Orchestra, which has been making music since 20
 ### This Ability Orchestra {#orchestra .section-title}
 {{< /tao-program-copy >}}
 
-{{< tao-panel logo="/assets/image/orchestra-logo.jpg" alt="This Ability Orchestra logo: a deep blue treble clef with teal staff lines flowing from its top, above the words “This Ability” in teal and “Orchestra” in navy" width=360 height=506 >}}
+{{< tao-panel logo="/assets/image/orchestra-logo.jpg" alt="This Ability Orchestra logo: a deep blue treble clef with teal staff lines flowing from its top, above the words “This Ability” in teal and “Orchestra” in navy" width=360 height=506 caption="This Ability Orchestra logo, with a treble clef and a five-line staff." >}}
 We bring together musicians of all abilities in an inclusive, collaborative space. Through the universal language of music, each participant can express themselves, connect with others, and have their unique contributions celebrated.
 
 > We enhance connections to the world through music. We deepen understanding of inclusive environments.
 {{< /tao-panel >}}
 {{< /tao-program >}}
 
-{{< tao-split image="/assets/image/orchestra-members.jpg" alt="About twenty members of This Ability Orchestra posing in three rows, in black polo shirts with yellow trim, in a bright room with a painted mural of Noah’s ark behind them. One member sits in a wheelchair, and many are smiling at the camera." width=1000 height=750 >}}
+{{< tao-split image="/assets/image/orchestra-members.jpg" alt="About twenty members of This Ability Orchestra posing in three rows, in black polo shirts with yellow trim, in a bright room with a painted mural of Noah’s ark behind them. One member sits in a wheelchair, and many are smiling at the camera." width=1000 height=750 caption="This Ability Orchestra members gathered for a group photo." >}}
 #### Making music in Los Angeles since 2014
 
 Our members play strings, winds, piano, and more, side by side. Rehearsals and concerts are built around what each musician can do and brings to the group.
@@ -124,3 +124,10 @@ To join, volunteer, partner, or give, reach out. We would love to hear from you.
 - **Phone**: [323-979-3388](tel:+13239793388)
 - **Address**: 1721 N Broadway Ave, Los Angeles
 - **Nonprofit**: This Ability Network, 501(c)(3), EIN 93-1977627
+
+## About this site {#about-this-site .section-title}
+
+We follow web accessibility guidelines to make this site usable by everyone.
+
+[View site information](./about-this-site/)
+{.tao-program-detail}

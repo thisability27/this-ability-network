@@ -1,8 +1,8 @@
-{{- /* Hero and crop metadata must be set before Hextra initializes PhotoSwipe 5.x. */ -}}
+{{- /* Home gallery and crop metadata must be set before Hextra initializes PhotoSwipe 5.x. */ -}}
 {{- if .IsHome -}}
   {{- .Store.Set "hasGallery" true -}}
 {{- end -}}
 {{- if .Store.Get "hasGallery" -}}
 {{- $viewer := resources.Get "js/tao/photo-viewer.js" | minify | fingerprint }}
-<script src="{{ $viewer.RelPermalink }}" integrity="{{ $viewer.Data.Integrity }}" data-viewer="{{ T "tao-photo-viewer" }}" data-close="{{ T "tao-photo-close" }}" data-zoom="{{ T "tao-photo-zoom" }}" data-previous="{{ T "tao-photo-previous" }}" data-next="{{ T "tao-photo-next" }}"></script>
+<script src="{{ $viewer.RelPermalink }}" integrity="{{ $viewer.Data.Integrity }}" data-open="{{ T "tao-photo-open" }}" data-viewer="{{ T "tao-photo-viewer" }}" data-close="{{ T "tao-photo-close" }}" data-zoom="{{ T "tao-photo-zoom" }}" data-previous="{{ T "tao-photo-previous" }}" data-next="{{ T "tao-photo-next" }}"></script>
 {{- end -}}

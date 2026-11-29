@@ -23,7 +23,6 @@
     {{- if $preview }}
     {{- $newLogo := printf `<img class="tao-logo-new hx:mr-2 hx:block hx:dark:hidden" src="%s" alt="" height="32" width="100"><img class="tao-logo-new hx:mr-2 hx:hidden hx:dark:block" src="%s" alt="" height="32" width="100">` (resources.Get "brand/tan-preview.svg").RelPermalink (resources.Get "brand/tan-preview-dark.svg").RelPermalink }}
     {{- $brand = replaceRE `(<span)` (printf `%s${1}` $newLogo) $brand 1 }}
-    {{- $brand = replaceRE `(</span>)` `<sub class="tao-preview-mark" aria-hidden="true">preview</sub>${1}` $brand 1 }}
     {{- end }}
     {{ $brand | safeHTML }}
     {{- $countries := where .Site.Menus.main "Params.tao_column" "countries" }}

@@ -36,14 +36,14 @@ This Ability Network는 로스앤젤레스의 501(c)(3) 비영리단체입니다
 ### This Ability Orchestra {#orchestra .section-title}
 {{< /tao-program-copy >}}
 
-{{< tao-panel logo="/assets/image/orchestra-logo.jpg" alt="This Ability Orchestra 로고: 짙은 파란색 높은음자리표 위쪽에서 청록색 오선이 흐르고, 아래에 청록색 “This Ability”와 남색 “Orchestra” 글자가 있습니다" width=360 height=506 >}}
+{{< tao-panel logo="/assets/image/orchestra-logo.jpg" alt="This Ability Orchestra 로고: 짙은 파란색 높은음자리표 위쪽에서 청록색 오선이 흐르고, 아래에 청록색 “This Ability”와 남색 “Orchestra” 글자가 있습니다" width=360 height=506 caption="높은음자리표와 오선으로 구성한 This Ability Orchestra 로고입니다." >}}
 다양한 능력의 음악가들이 포용적이고 협력적인 공간에 함께 모입니다. 음악이라는 보편적인 언어를 통해 모든 참여자가 자신을 표현하고, 서로 연결되며, 저마다의 고유한 기여를 인정받습니다.
 
 > 우리는 음악을 통해 세상과의 연결을 넓힙니다. 포용적인 환경에 대한 이해를 깊게 합니다.
 {{< /tao-panel >}}
 {{< /tao-program >}}
 
-{{< tao-split image="/assets/image/orchestra-members.jpg" alt="노아의 방주 벽화가 그려진 밝은 방에서 세 줄로 서고 앉아 사진을 찍은 약 스무 명의 단원들. 모두 노란 테두리가 있는 검은 폴로셔츠를 입었고, 한 명은 휠체어에 앉아 있으며 많은 단원이 카메라를 보고 웃고 있습니다." width=1000 height=750 >}}
+{{< tao-split image="/assets/image/orchestra-members.jpg" alt="노아의 방주 벽화가 그려진 밝은 방에서 세 줄로 서고 앉아 사진을 찍은 약 스무 명의 단원들. 모두 노란 테두리가 있는 검은 폴로셔츠를 입었고, 한 명은 휠체어에 앉아 있으며 많은 단원이 카메라를 보고 웃고 있습니다." width=1000 height=750 caption="This Ability Orchestra 단원들이 함께 찍은 단체 사진입니다." >}}
 #### 2014년부터 로스앤젤레스에서 음악을 만들어 왔습니다
 
 단원들은 현악기, 관악기, 피아노 등을 나란히 연주합니다. 연습과 연주회는 각 음악가가 할 수 있는 것과 팀에 가져오는 것을 중심으로 꾸려집니다.
@@ -124,3 +124,10 @@ This Ability Network는 로스앤젤레스의 501(c)(3) 비영리단체입니다
 - **전화**: [323-979-3388](tel:+13239793388)
 - **주소**: 1721 N Broadway Ave, Los Angeles
 - **비영리단체**: This Ability Network, 501(c)(3), 고유번호(EIN) 93-1977627
+
+## 이 사이트에 대하여 {#about-this-site .section-title}
+
+누구나 이 사이트를 이용할 수 있도록 웹 접근성 지침을 따릅니다.
+
+[사이트 정보 자세히 보기](./about-this-site/)
+{.tao-program-detail}
