@@ -480,9 +480,10 @@ html.tao-new-logo .tao-about:has(.tao-logo-new) > img { display: none !important
   margin: 0 0 .75rem;
   color: var(--tao-ink);
   font-family: var(--tao-font-display);
-  font-size: 1.75rem;
+  font-size: clamp(2.25rem, 9vw, 2.75rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 @media (max-width: 590px) {
   .tao-site-title { display: block; }

@@ -4,7 +4,7 @@ description: An inclusive orchestra and nonprofit in Los Angeles.
 layout: hextra-home
 ---
 
-{{< hextra/hero-container class="tao-hero" image="/assets/image/orchestra-stage-trim.jpg" imageLink="/assets/image/orchestra-stage-trim.jpg" imageTitle="A conductor in black leads This Ability Orchestra, with strings, flutes, saxophone, keyboard, and piano, on a red-carpeted stage in a historic sanctuary while audience members take photos" imageWidth=1188 imageHeight=789 >}}
+{{< hextra/hero-container class="tao-hero" image="/assets/image/orchestra-stage-trim.jpg" imageLink="../assets/image/orchestra-stage-trim.jpg" imageTitle="A conductor in black leads This Ability Orchestra, with strings, flutes, saxophone, keyboard, and piano, on a red-carpeted stage in a historic sanctuary while audience members take photos" imageWidth=1188 imageHeight=789 >}}
 {{< tao-site-title >}}
 
 {{< hextra/hero-headline >}}
