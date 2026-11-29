@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
-const baseURL = 'http://127.0.0.1:8776';
+const port = process.env.TAO_TEST_PORT ?? '8776';
+const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: './tests',
@@ -14,7 +15,7 @@ export default defineConfig({
     reducedMotion: 'reduce',
   },
   webServer: {
-    command: 'hugo --panicOnWarning --destination public && python3 -m http.server 8776 --bind 127.0.0.1 --directory public',
+    command: `node scripts/build-pages.mjs public ${baseURL}/ && python3 -m http.server ${port} --bind 127.0.0.1 --directory public`,
     url: baseURL,
     timeout: 60_000,
     stderr: 'ignore',

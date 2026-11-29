@@ -24,8 +24,8 @@ for (const language of ['en', 'ko']) {
   for (const { name, width, color, routes } of themes) {
     test.describe(`${language} ${name}`, () => {
       test.use({ viewport: { width, height: 1000 }, colorScheme: color });
-      test.beforeEach(async ({ context }) => {
-        await context.addCookies([{ url: 'http://127.0.0.1:8776', name: 'tao-theme', value: color }]);
+      test.beforeEach(async ({ context, baseURL }) => {
+        await context.addCookies([{ url: baseURL, name: 'tao-theme', value: color }]);
       });
 
       for (const route of routes) {
