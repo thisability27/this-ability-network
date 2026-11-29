@@ -52,56 +52,91 @@ document.addEventListener('DOMContentLoaded', function () {
     syncLogo();
   }
 
-  var disclosure = document.querySelector('.tao-home-disclosure');
-  var trigger = disclosure?.querySelector('.tao-home-trigger');
-  if (trigger) {
-    var panel = disclosure.querySelector('.tao-home-nav');
-    var setDisclosure = function (open) {
-      trigger.setAttribute('aria-expanded', String(open));
+  var panel = document.querySelector('.tao-home-nav');
+  var triggers = document.querySelectorAll('[data-tao-menu-trigger]');
+  if (panel && triggers.length) {
+    var header = panel.closest('.hextra-nav-container');
+    var origin = triggers[0];
+    var hoverCloseTimer;
+    var owns = function (element) {
+      return !!element && (panel.contains(element) || !!element.closest('[data-tao-menu-trigger]'));
+    };
+    var setMenu = function (open) {
+      clearTimeout(hoverCloseTimer);
       panel.inert = !open;
     };
-    var hoverCloseTimer;
-    var connectHover = function (region) {
-      if (!region) return;
-      region.addEventListener('pointerenter', function (event) {
-        if (event.pointerType !== 'mouse') return;
-        clearTimeout(hoverCloseTimer);
-        setDisclosure(true);
-      });
-      region.addEventListener('pointerleave', function (event) {
-        if (event.pointerType !== 'mouse') return;
-        clearTimeout(hoverCloseTimer);
-        hoverCloseTimer = setTimeout(function () {
-          if (!disclosure.contains(document.activeElement) &&
-              !disclosure.matches(':hover') && !brand?.matches(':hover')) setDisclosure(false);
-        }, 140);
-      });
+    var closeMenu = function () {
+      if (panel.contains(document.activeElement)) origin.focus();
+      setMenu(false);
     };
-    connectHover(brand);
-    connectHover(disclosure);
-    trigger.addEventListener('keydown', function (event) {
-      if (event.key === 'ArrowDown') {
-        event.preventDefault();
-        setDisclosure(true);
-        panel.querySelector('a')?.focus();
-      }
+    {{- /* Pointer-only preview of the shared links; keyboard and screen reader users get the same links in the footer. */}}
+    triggers.forEach(function (trigger) {
+      trigger.addEventListener('pointerenter', function (event) {
+        if (event.pointerType !== 'mouse') return;
+        if (!panel.contains(document.activeElement)) origin = trigger;
+        setMenu(true);
+      });
     });
-    disclosure.addEventListener('focusout', function (event) {
-      if (!disclosure.contains(event.relatedTarget) && !disclosure.matches(':hover')) setDisclosure(false);
+    setMenu(false);
+    header.addEventListener('pointerenter', function () { clearTimeout(hoverCloseTimer); });
+    header.addEventListener('pointerleave', function (event) {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(hoverCloseTimer);
+      hoverCloseTimer = setTimeout(function () {
+        var focused = document.activeElement;
+        if (!header.matches(':hover') && !(owns(focused) && focused.matches(':focus-visible'))) setMenu(false);
+      }, 140);
+    });
+    header.addEventListener('focusout', function (event) {
+      if (!owns(event.relatedTarget) && !header.matches(':hover')) setMenu(false);
     });
     document.addEventListener('click', function (event) {
-      if (!disclosure.contains(event.target) || event.target.closest('.tao-home-nav a')) {
-        if (panel.contains(document.activeElement)) trigger.focus();
-        setDisclosure(false);
-      }
+      if (!owns(event.target) || (panel.contains(event.target) && event.target.closest('a'))) closeMenu();
     });
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !panel.inert) {
-        if (panel.contains(document.activeElement)) trigger.focus();
-        setDisclosure(false);
-      }
+      if (event.key === 'Escape' && !panel.inert) closeMenu();
     });
   }
+
+  document.querySelectorAll('.tao-staff').forEach(function (staff) {
+    var button = staff.querySelector('.tao-staff-toggle');
+    if (!button) return;
+    var setPaused = function (paused) {
+      staff.toggleAttribute('data-paused', paused);
+      button.setAttribute('aria-pressed', String(paused));
+    };
+    try { setPaused(localStorage.getItem('tao-motion') === 'paused'); } catch (e) {}
+    button.addEventListener('click', function () {
+      var paused = !staff.hasAttribute('data-paused');
+      setPaused(paused);
+      try { localStorage.setItem('tao-motion', paused ? 'paused' : 'running'); } catch (e) {}
+    });
+    button.hidden = false;
+
+    var stage = staff.querySelector('.tao-staff-stage');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var emojis = ['🎵', '🎶', '🎼', '🎻', '🎹', '🎺', '🎷', '🥁', '🎸', '🎤'];
+    var last;
+    var spawn = function () {
+      if (!reduced.matches && !document.hidden && !staff.hasAttribute('data-paused')) {
+        var choices = emojis.filter(function (emoji) { return emoji !== last; });
+        last = choices[Math.floor(Math.random() * choices.length)];
+        var track = document.createElement('span');
+        var glyph = document.createElement('span');
+        track.className = 'tao-staff-emoji';
+        glyph.textContent = last;
+        glyph.style.top = (4 + Math.random() * 18) + 'px';
+        track.style.animationDuration = (9 + Math.random() * 5) + 's';
+        track.addEventListener('animationend', function (event) {
+          if (event.target === track) track.remove();
+        });
+        track.appendChild(glyph);
+        stage.appendChild(track);
+      }
+      setTimeout(spawn, 4000 + Math.random() * 6000);
+    };
+    setTimeout(spawn, 1500);
+  });
 
   var hamburger = document.querySelector('.hextra-hamburger-menu');
   if (hamburger) {

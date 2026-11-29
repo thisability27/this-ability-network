@@ -164,12 +164,59 @@ a { text-underline-offset: 0.2em; }
 .tao-split-body p { margin-top: 0.5rem; line-height: 1.7; }
 
 .tao-staff {
-  display: block;
   width: 100%;
-  height: 46px;
   color: var(--tao-teal);
   margin-top: 2.5rem;
 }
+.tao-staff-stage { position: relative; height: 46px; overflow: hidden; }
+.tao-staff-wave { display: block; width: 100%; height: 100%; }
+.tao-staff-note, .tao-staff-emoji { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.tao-staff-emoji > span { position: absolute; left: -1.5rem; font-size: 1.15rem; line-height: 1; }
+.tao-staff-note > span { position: absolute; left: -1.5rem; top: 6px; font-size: 1.5rem; line-height: 1; }
+.tao-staff-note:nth-of-type(2) > span { top: 18px; }
+.tao-staff-note:nth-of-type(3) > span { top: 10px; }
+.tao-staff-toggle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-inline-start: auto;
+  border-radius: 999px;
+  color: var(--tao-muted);
+  cursor: pointer;
+}
+.tao-staff-toggle[hidden] { display: none; }
+.tao-staff-toggle:hover { background: var(--tao-soft); color: var(--tao-navy); }
+.tao-staff-toggle .tao-icon-play,
+.tao-staff-toggle[aria-pressed="true"] .tao-icon-pause { display: none; }
+.tao-staff-toggle[aria-pressed="true"] .tao-icon-play { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .tao-staff-wave > g { animation: tao-wave 14s linear infinite; }
+  .tao-staff-note { animation: tao-note-flow 48s linear infinite; }
+  .tao-staff-note:nth-of-type(2) { animation-delay: 17s; }
+  .tao-staff-note:nth-of-type(3) { animation-delay: 31s; }
+  .tao-staff-emoji { animation: tao-emoji-flow 11s linear both; }
+  .tao-staff-note > span, .tao-staff-emoji > span { animation: tao-note-bob 3.5s ease-in-out infinite alternate; }
+  .tao-staff[data-paused] * { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tao-staff-toggle, .tao-staff-emoji { display: none; }
+}
+@keyframes tao-wave { to { transform: translateX(-1000px); } }
+@keyframes tao-note-flow {
+  0% { transform: translateX(0); opacity: 0; }
+  2% { opacity: 1; }
+  17% { opacity: 1; }
+  19% { transform: translateX(calc(100% + 3rem)); opacity: 0; }
+  100% { transform: translateX(calc(100% + 3rem)); opacity: 0; }
+}
+@keyframes tao-emoji-flow {
+  0% { transform: translateX(0); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translateX(calc(100% + 3rem)); opacity: 0; }
+}
+@keyframes tao-note-bob { from { translate: 0 -5px; rotate: -6deg; } to { translate: 0 7px; rotate: 6deg; } }
 
 .tao-about {
   display: grid;
@@ -279,7 +326,7 @@ a { text-underline-offset: 0.2em; }
   text-align: end;
 }
 
-#contact ~ ul a {
+main :where(p, li) > a:where(:not([class], .content *, .tao-event-updates *)) {
   color: var(--tao-navy);
   font-weight: 600;
   text-decoration: underline;
@@ -321,8 +368,7 @@ a { text-underline-offset: 0.2em; }
 }
 
 html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
-.tao-home-disclosure { display: flex; align-self: stretch; align-items: center; }
-.tao-home-trigger {
+.tao-top-link {
   display: flex;
   align-items: center;
   gap: .25rem;
@@ -331,6 +377,7 @@ html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
   font-size: .875rem;
   cursor: pointer;
 }
+.tao-preview-navbar [data-tao-menu-trigger]:hover { opacity: .75; }
 .tao-home-nav {
   position: absolute;
   inset: 100% 0 auto;
@@ -342,7 +389,7 @@ html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
   transition: transform 240ms cubic-bezier(.22, .61, .36, 1),
               opacity 180ms ease-out, visibility 0s 240ms;
 }
-.tao-home-disclosure:has(.tao-home-trigger[aria-expanded="true"]) .tao-home-nav {
+.tao-home-nav:not([inert]) {
   visibility: visible;
   pointer-events: auto;
   opacity: 1;
@@ -351,7 +398,7 @@ html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
 }
 .tao-home-nav-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   min-height: 0;
   overflow: clip;
   width: 100%;
@@ -369,14 +416,40 @@ html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
   font-size: 1rem;
   font-weight: 700;
 }
-.tao-home-nav a {
+.tao-home-nav a, .tao-footer-menu a {
   display: block;
   padding: .28rem .5rem;
 }
 .tao-home-nav a:hover, .tao-home-nav a:focus-visible { color: var(--tao-navy); background: var(--tao-soft); }
+.tao-footer-menu { border-bottom: 1px solid var(--tao-line); color: var(--tao-ink); }
+.tao-footer-menu-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-inline: auto;
+  padding: 1.5rem .5rem;
+  column-gap: clamp(.25rem, 4vw, 2rem);
+}
+.tao-footer-menu a:hover, .tao-footer-menu a:focus-visible { color: var(--tao-navy); background: var(--tao-bg); }
+.tao-mega-title > a { display: inline; padding: 0; color: inherit; }
+.tao-mega-title > a:hover, .tao-mega-title > a:focus-visible { color: var(--tao-navy); background: none; text-decoration: underline; }
+@media (max-width: 560px) {
+  .tao-footer-menu-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tao-home-nav-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: calc(100dvh - var(--hextra-navbar-height));
+    overflow-y: auto;
+  }
+}
+@media (max-width: 420px) {
+  .tao-preview-navbar nav { gap: 0; padding-inline: .5rem; }
+  .tao-top-link { padding-inline: .2rem; font-size: .8rem; }
+  .tao-preview-navbar nav > a:first-child > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 @media (prefers-reduced-motion: reduce) {
   .tao-home-nav { transition: none; }
 }
+.tao-country-org, .tao-country-name { display: block; }
+.tao-country-org { margin-bottom: .35rem; color: var(--tao-muted); font-size: 1.125rem; line-height: 1.4; }
 @media (max-width: 767px) {
   body:has(.tao-preview-navbar) .hextra-sidebar-container li:has(> div > a:is([href$="/#network"], [href$="/#contact"], [href="#network"], [href="#contact"])),
   body:has(.tao-preview-navbar) .hextra-sidebar-container li:has(> .hextra-sidebar-children a:is([href$="/#orchestra"], [href="#orchestra"])) {

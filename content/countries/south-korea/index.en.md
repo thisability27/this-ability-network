@@ -1,5 +1,5 @@
 ---
-title: South Korea
+title: Korea
 draft: true
 toc: false
 sidebar:
@@ -13,8 +13,8 @@ menus:
 
 ## Events
 
-There are no confirmed event dates in South Korea to share at this time.
+There are no confirmed event dates in the Republic of Korea (South Korea; hereafter “Korea”) to share at this time.
 
 ## Policies
 
-South Korea-specific policy information is in preparation.
+Korea-specific policy information is in preparation.

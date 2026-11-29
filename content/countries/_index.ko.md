@@ -15,4 +15,4 @@ menus:
 국가별 행사와 안내를 확인하세요.
 
 - [미국](./united-states/)
-- [대한민국](./south-korea/)
+- [한국](./south-korea/)
