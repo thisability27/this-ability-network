@@ -1,0 +1,87 @@
+{{- /* Hextra v0.13.0 navbar: move home links into a second row in preview. */ -}}
+{{- $preview := eq hugo.Environment "preview" -}}
+{{- $homeLinks := slice "tao-network" "tao-programs" "tao-contact" "tao-countries" -}}
+{{- $navWidth := "hx:max-w-[90rem]" -}}
+{{- with .Site.Params.navbar.width -}}
+  {{ if eq . "normal" -}}
+    {{ $navWidth = "hx:max-w-screen-xl" -}}
+  {{ else if eq . "full" -}}
+    {{ $navWidth = "max-w-full" -}}
+  {{ end -}}
+{{- end -}}
+
+{{- $page := . -}}
+{{- $iconHeight := 24 -}}
+
+<div class="{{ if $preview }}tao-preview-navbar {{ end }}hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    {{- if $preview }}
+    {{- /* Mark Hextra's brand link as a menu trigger without overriding the partial. */}}
+    {{- $newLogo := printf `<img class="tao-logo-new hx:mr-2 hx:block hx:dark:hidden" src="%s" alt="" height="32" width="100"><img class="tao-logo-new hx:mr-2 hx:hidden hx:dark:block" src="%s" alt="" height="32" width="100">` (resources.Get "brand/tan-preview.svg").RelPermalink (resources.Get "brand/tan-preview-dark.svg").RelPermalink }}
+    {{- $brand := replaceRE `<a ` `<a data-tao-menu-trigger ` (partial "navbar-title.html" .) 1 }}
+    {{ replaceRE `(<span)` (printf `%s${1}` $newLogo) $brand 1 | safeHTML }}
+    {{- $countries := where .Site.Menus.main "Identifier" "tao-countries" }}
+    {{- $topLinks := slice }}
+    {{- with site.GetPage "/events" }}
+      {{- $topLinks = $topLinks | append (dict "name" .Title "url" .RelPermalink "page" .) }}
+    {{- end }}
+    {{- range $countries }}
+      {{- $topLinks = $topLinks | append (dict "name" (or (T .Identifier) .Name) "url" .URL "page" .Page) }}
+    {{- end }}
+    {{- range $topLinks }}
+    <a href="{{ .url }}" class="tao-top-link" data-tao-menu-trigger{{ with .page }}{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}{{ end }}>{{ .name }}</a>
+    {{- end }}
+    <div id="tao-home-links" class="tao-home-nav" role="group" aria-label="{{ T "tao-home-navigation" }}" inert>
+      <div class="tao-home-nav-links">
+        {{- partial "tao-mega-columns.html" (dict "idPrefix" "tao-mega") }}
+      </div>
+      {{- partial "tao-logo-switch.html" . }}
+    </div>
+    {{- else }}
+    {{ partial "navbar-title.html" . }}
+    {{- end }}
+
+    {{- $currentPage := . -}}
+    {{- range .Site.Menus.main -}}
+      {{- if and $preview (in $homeLinks .Identifier) -}}{{ continue }}{{- end -}}
+      {{- if eq .Params.type "search" -}}
+        {{- partial "search.html" (dict "icon" .Params.icon) -}}
+      {{- else -}}
+        {{- $link := .URL -}}
+        {{- $external := strings.HasPrefix $link "http" -}}
+        {{- with .PageRef -}}
+          {{- if hasPrefix . "/" -}}
+            {{- $link = relLangURL (strings.TrimPrefix "/" .) -}}
+          {{- end -}}
+        {{- end -}}
+
+        {{- if eq .Params.type "link" -}}
+          {{- partial "navbar-link.html" (dict "currentPage" $currentPage "link" $link "external" $external "item" . "icon" .Params.icon) -}}
+        {{- else if eq .Params.type "theme-toggle" -}}
+          {{- partial "theme-toggle.html" (dict "iconHeight" $iconHeight "hideLabel" (not .Params.label) "iconHeight" $iconHeight "location" "top" "class" "hx:p-1 hx:md:p-2") -}}
+        {{- else if eq .Params.type "language-switch" -}}
+          {{- partial "language-switch" (dict "context" $page "grow" false "hideLabel" (not .Params.label) "iconName" (.Params.icon | default "translate") "iconHeight" $iconHeight "location" "top" "class" "hx:p-1 hx:md:p-2") -}}
+        {{- else if .Params.icon -}}
+          {{- /* Display icon menu item */ -}}
+          {{- if not $link -}}{{ warnf "Icon menu item '%s' has no URL" .Name }}{{- end -}}
+          {{- $rel := cond (eq .Params.icon "mastodon") "noreferrer me" "noreferrer" }}
+          <a class="hx:p-1 hx:md:p-2 hx:text-current" {{ if $external }}target="_blank" rel="{{ $rel }}"{{ end }} href="{{ $link | safeURL }}" title="{{ or (T .Identifier) .Name | safeHTML }}">
+            {{- partial "utils/icon.html" (dict "name" .Params.icon "attributes" (printf "height=%d" $iconHeight)) -}}
+            <span class="hx:sr-only">{{ or (T .Identifier) .Name | safeHTML }}</span>
+          </a>
+        {{- else -}}
+          {{- partial "navbar-link.html" (dict "currentPage" $currentPage "link" $link "external" $external "item" .) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+
+
+    <button type="button" aria-label="{{ (T "menu") | default "Menu" }}" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset">
+      {{- partial "utils/icon.html" (dict "name" "hamburger-menu" "attributes" (printf "height=%d" $iconHeight)) -}}
+    </button>
+  </nav>
+</div>
