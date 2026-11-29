@@ -413,7 +413,6 @@ html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
 .tao-mega-column { padding: .5rem clamp(.75rem, 3vw, 2.5rem) .65rem; }
 .tao-mega-title {
   margin: 0 0 .15rem;
-  padding: .3rem .5rem;
   color: var(--tao-ink);
   font-size: 1rem;
   font-weight: 700;
@@ -432,8 +431,7 @@ html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
   column-gap: clamp(.25rem, 4vw, 2rem);
 }
 .tao-footer-menu a:hover, .tao-footer-menu a:focus-visible { color: var(--tao-navy); background: var(--tao-bg); }
-.tao-mega-title > a { display: inline; padding: 0; color: inherit; }
-.tao-mega-title > a:hover, .tao-mega-title > a:focus-visible { color: var(--tao-navy); background: none; text-decoration: underline; }
+.tao-mega-title > a { padding: .3rem .5rem; color: inherit; }
 html:not(.tao-new-logo) .tao-logo-new,
 html.tao-new-logo .tao-navbar nav > a:first-child > img:not(.tao-logo-new),
 html.tao-new-logo .tao-about:has(.tao-logo-new) > img { display: none !important; }
