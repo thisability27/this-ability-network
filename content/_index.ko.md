@@ -5,6 +5,8 @@ layout: hextra-home
 ---
 
 {{< hextra/hero-container class="tao-hero" image="/assets/image/orchestra-stage-trim.jpg" imageLink="/assets/image/orchestra-stage-trim.jpg" imageTitle="검은 옷을 입은 지휘자가 붉은 카펫이 깔린 고풍스러운 예배당 무대에서 현악기, 플루트, 색소폰, 키보드, 피아노로 구성된 This Ability Orchestra를 이끄는 모습. 관객이 사진을 찍고 있다" imageWidth=1188 imageHeight=789 >}}
+{{< tao-site-title >}}
+
 {{< hextra/hero-headline >}}
 음악은 모두를 위한 자리를 만듭니다.
 {{< /hextra/hero-headline >}}

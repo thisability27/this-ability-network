@@ -475,6 +475,21 @@ html.tao-new-logo .tao-about:has(.tao-logo-new) > img { display: none !important
 @media (max-width: 660px) {
   html.tao-new-logo .tao-navbar nav > a:first-child > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+.tao-site-title {
+  display: none;
+  margin: 0 0 .75rem;
+  color: var(--tao-ink);
+  font-family: var(--tao-font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+@media (max-width: 590px) {
+  .tao-site-title { display: block; }
+}
+@media (max-width: 660px) {
+  html.tao-new-logo .tao-site-title { display: block; }
+}
 @media (prefers-reduced-motion: reduce) {
   .tao-home-nav { transition: none; }
 }

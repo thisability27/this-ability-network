@@ -5,6 +5,8 @@ layout: hextra-home
 ---
 
 {{< hextra/hero-container class="tao-hero" image="/assets/image/orchestra-stage-trim.jpg" imageLink="/assets/image/orchestra-stage-trim.jpg" imageTitle="A conductor in black leads This Ability Orchestra, with strings, flutes, saxophone, keyboard, and piano, on a red-carpeted stage in a historic sanctuary while audience members take photos" imageWidth=1188 imageHeight=789 >}}
+{{< tao-site-title >}}
+
 {{< hextra/hero-headline >}}
 Music makes room for everyone.
 {{< /hextra/hero-headline >}}
