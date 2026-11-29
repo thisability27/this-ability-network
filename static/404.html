@@ -6,6 +6,8 @@
   <meta name="robots" content="noindex">
   <title>404 Page not found · This Ability Network</title>
   <link rel="icon" href="/assets/image/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
     :root { color-scheme: light; --background: #f7f5fc; --ink: #1c1b33; --muted: #55536b; --navy: #2b3190; --button-text: #fff; --focus: #966a29; --staff: #218398; --logo-paper: #fffdfa; --logo-border: #e2dbef; }
     :root[data-theme="dark"] { color-scheme: dark; --background: #14132a; --ink: #f1effb; --muted: #c7c3e0; --navy: #aab1ff; --button-text: #14132a; --focus: #e0b567; --staff: #4cc6e2; --logo-border: #aaa2bd; }
@@ -13,27 +15,41 @@
       :root:not([data-theme="light"]) { color-scheme: dark; --background: #14132a; --ink: #f1effb; --muted: #c7c3e0; --navy: #aab1ff; --button-text: #14132a; --focus: #e0b567; --staff: #4cc6e2; --logo-border: #aaa2bd; }
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--background); color: var(--ink); font: 1rem / 1.65 system-ui, sans-serif; word-break: keep-all; }
+    body { margin: 0; background: var(--background); color: var(--ink); font: 1rem / 1.65 "Pretendard Variable", Pretendard, system-ui, sans-serif; word-break: keep-all; }
     .landing { display: grid; align-content: center; justify-items: center; min-block-size: 100svh; max-inline-size: 68rem; margin-inline: auto; padding: clamp(2rem, 7vw, 5rem) 1.25rem; gap: clamp(1.75rem, 5vw, 3rem); }
     .identity { position: relative; isolation: isolate; display: grid; justify-items: center; inline-size: min(100%, 57rem); }
     .identity::before { position: absolute; z-index: -1; inset: 41% 0 auto; block-size: 2.375rem; background: repeating-linear-gradient(to bottom, var(--staff) 0 1px, transparent 1px 0.5625rem); mask-image: linear-gradient(to right, transparent, #000 20% 80%, transparent); opacity: .52; content: ""; }
     .logo-card { inline-size: min(79%, 23rem); padding: clamp(1.25rem, 5vw, 2rem); border: 1px solid var(--logo-border); border-radius: 2rem 2rem 4.5rem 2rem; background: var(--logo-paper); }
     .logo-card img { display: block; inline-size: 100%; block-size: auto; }
     .intro { max-inline-size: 42rem; text-align: center; }
-    .intro[hidden] { display: none; }
-    .intro + .intro { margin-block-start: 0; }
     .code { margin: 0 0 .5rem; color: var(--muted); font-weight: 700; letter-spacing: .2em; }
-    h1 { margin: 0; color: var(--navy); font: 700 clamp(2rem, 5.8vw, 3.75rem) / 1.08 "Iowan Old Style", "Palatino Linotype", Georgia, serif; letter-spacing: -.025em; text-wrap: balance; }
-    .message { max-inline-size: 42ch; margin: .9rem auto 1.5rem; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.125rem); text-wrap: pretty; }
+    h1 { margin: 0; color: var(--navy); font-size: clamp(1.75rem, 5vw, 3rem); font-weight: 750; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
+    html[lang="en"] .i18n:lang(ko), html[lang="ko"] .i18n:lang(en) { display: none; }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-block-start: 1.75rem; }
     .visit { display: inline-block; padding: .75rem 1.35rem; border: 2px solid var(--navy); border-radius: 999px; background: var(--navy); color: var(--button-text); font-weight: 700; text-decoration: none; }
     .visit:hover { background: var(--background); color: var(--navy); }
     .visit:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .languages { display: flex; justify-content: center; gap: .25rem; margin-block-start: 2rem; }
+    .languages[hidden] { display: none; }
+    .languages button { min-block-size: 2.25rem; padding: .35rem .9rem; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: .9rem; cursor: pointer; }
+    .languages button:hover { color: var(--navy); }
+    .languages button[aria-pressed="true"] { border-color: var(--navy); color: var(--navy); font-weight: 700; }
+    .languages button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   </style>
   <script>
     try {
       var theme = (document.cookie.match(/(?:^|;\s*)tao-theme=(light|dark)(?:;|$)/) || [])[1];
       if (theme) document.documentElement.dataset.theme = theme;
     } catch (e) {}
+    var titles = { en: '404 Page not found · This Ability Network', ko: '404 페이지를 찾을 수 없음 · This Ability Network' };
+    function showLanguage(language) {
+      document.documentElement.lang = language;
+      document.title = titles[language];
+    }
+    var saved = null;
+    try { saved = (document.cookie.match(/(?:^|;\s*)tao-lang=(en|ko)(?:;|$)/) || [])[1]; } catch (e) {}
+    var preferred = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    showLanguage(saved || (preferred.toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en'));
   </script>
 </head>
 <body>
@@ -43,35 +59,43 @@
         <img src="/assets/image/network-logo-light.png" width="1578" height="997" alt="This Ability Network">
       </div>
     </div>
-    <div class="intro" lang="en" data-title="404 Page not found · This Ability Network">
-      <p class="code">ERROR 404</p>
-      <h1>This page missed its cue.</h1>
-      <p class="message">We could not find the page you asked for. It may have moved, or the address may have a typo.</p>
-      <a class="visit" href="/en/">Go to the home page</a>
-    </div>
-    <div class="intro" lang="ko" data-title="404 페이지를 찾을 수 없음 · This Ability Network">
-      <p class="code">오류 404</p>
-      <h1>페이지를 찾을 수 없습니다.</h1>
-      <p class="message">요청하신 페이지가 없습니다. 주소가 바뀌었거나 잘못 입력되었을 수 있습니다.</p>
-      <a class="visit" href="/ko/">홈으로 이동</a>
+    <div class="intro">
+      <p class="code"><span class="i18n" lang="en">ERROR 404</span><span class="i18n" lang="ko">오류 404</span></p>
+      <h1><span class="i18n" lang="en">Page not found</span><span class="i18n" lang="ko">페이지를 찾을 수 없습니다</span></h1>
+      <div class="links">
+        <a class="visit i18n" href="/en/" lang="en">Home</a>
+        <a class="visit i18n" href="/ko/" lang="ko">홈으로</a>
+      </div>
+      <div class="languages" role="group" aria-label="Language / 언어" hidden>
+        <button type="button" lang="en">English</button>
+        <button type="button" lang="ko">한국어</button>
+      </div>
     </div>
   </main>
   <script>
-    (function () {
-      var match = location.pathname.match(/^\/(preview\/)?(?:(en|ko)(?:\/|$))?/);
-      var saved = null;
-      try { saved = localStorage.getItem('tao-lang'); } catch (e) {}
-      var preferred = (navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
-      var language = match[2] || (saved === 'ko' || saved === 'en' ? saved : preferred);
-      document.querySelectorAll('.intro').forEach(function (section) {
-        section.hidden = section.lang !== language;
-        if (!section.hidden) {
-          document.documentElement.lang = language;
-          document.title = section.dataset.title;
-          section.querySelector('a').href = '/' + (match[1] || '') + language + '/';
-        }
+    var languages = document.querySelector('.languages');
+    var choices = languages.querySelectorAll('button');
+    function markChoice() {
+      choices.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.lang === document.documentElement.lang));
       });
-    })();
+    }
+    choices.forEach(function (button) {
+      button.addEventListener('click', function () {
+        showLanguage(button.lang);
+        markChoice();
+        var secure = location.protocol === 'https:' ? '; Secure' : '';
+        try { document.cookie = 'tao-lang=' + button.lang + '; Path=/; Max-Age=31536000; SameSite=Lax' + secure; } catch (e) {}
+        try { localStorage.setItem('tao-lang', button.lang); } catch (e) {}
+      });
+    });
+    markChoice();
+    languages.hidden = false;
+    if (location.pathname.indexOf('/preview/') === 0) {
+      document.querySelectorAll('.visit').forEach(function (link) {
+        link.href = '/preview/' + link.lang + '/';
+      });
+    }
   </script>
 </body>
 </html>
