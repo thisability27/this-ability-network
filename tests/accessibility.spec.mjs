@@ -185,6 +185,39 @@ for (const language of ['en', 'ko']) {
     });
   }
 
+  test(`${language} mobile Back closes the gallery before leaving the page`, async ({ browser, baseURL }) => {
+    const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'no-preference' });
+    try {
+      await page.goto(`/${language}/events/`);
+      await page.goto(`/${language}/#concerts`);
+      const homeURL = page.url();
+      const firstPoster = page.locator('#tao-home-posters[data-pswp-inited="1"] a').first();
+      const dialog = page.locator('.pswp[role="dialog"]');
+      await firstPoster.tap();
+      await expect(dialog).toBeVisible();
+      await page.waitForFunction(() => window.pswp?.opener.isOpen);
+      await page.keyboard.press('ArrowRight');
+      await expect(dialog.locator('.pswp__counter')).toHaveText('2 / 4');
+
+      await page.goBack();
+      await expect(dialog).toBeHidden();
+      await expect(page).toHaveURL(homeURL);
+
+      await page.goForward();
+      await expect(dialog).toBeVisible();
+      await page.waitForFunction(() => window.pswp?.opener.isOpen);
+      await dialog.locator('.pswp__button--close').tap();
+      await expect(dialog).toBeHidden();
+      await expect.poll(() => page.evaluate(() => history.state?.taoPhotoViewer)).toBeUndefined();
+      await expect(page).toHaveURL(homeURL);
+
+      await page.goBack();
+      await expect(page).toHaveURL(new RegExp(`/${language}/events/$`));
+    } finally {
+      await page.close();
+    }
+  });
+
   test(`${language} the same image has the same alt text on every page`, async ({ page }) => {
     const alts = new Map();
     for (const route of [home, archive, ...details]) {

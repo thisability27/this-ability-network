@@ -109,6 +109,43 @@
 (function () {
   var text = document.currentScript.dataset;
   var name = text.viewer;
+  var activeViewer;
+  var viewerEntries = new Map();
+  var nextEntry = 0;
+
+  window.addEventListener('popstate', function (event) {
+    var entry = event.state?.taoPhotoViewer;
+    if (activeViewer) {
+      if (entry === activeViewer.entry) return;
+      var viewer = activeViewer.instance;
+      viewer.on('openingAnimationEnd', function () { viewer.close(); });
+      viewer.close();
+      return;
+    }
+
+    var trigger = viewerEntries.get(entry);
+    if (trigger?.isConnected) trigger.click();
+  });
+
+  function trackHistory(dialog) {
+    var viewer = window.pswp;
+    var trigger = viewer?.currSlide?.data.element;
+    if (!trigger) return;
+
+    var entry = history.state?.taoPhotoViewer;
+    if (!viewerEntries.has(entry)) {
+      entry = ++nextEntry;
+      try {
+        history.pushState({ ...history.state, taoPhotoViewer: entry }, '');
+      } catch {
+        return;
+      }
+      viewerEntries.set(entry, trigger);
+    }
+
+    activeViewer = { dialog: dialog, instance: viewer, entry: entry };
+  }
+
   var labels = {
     close: text.close,
     zoom: text.zoom,
@@ -117,8 +154,16 @@
   };
   new MutationObserver(function (changes) {
     changes.forEach(function (change) {
+      change.removedNodes.forEach(function (node) {
+        if (node !== activeViewer?.dialog) return;
+        var entry = activeViewer.entry;
+        activeViewer = null;
+        if (history.state?.taoPhotoViewer === entry) history.back();
+      });
+
       change.addedNodes.forEach(function (dialog) {
         if (!dialog.matches?.('.pswp[role="dialog"]')) return;
+        trackHistory(dialog);
         dialog.setAttribute('aria-label', name);
         dialog.setAttribute('aria-modal', 'true');
         Object.entries(labels).forEach(function (entry) {
