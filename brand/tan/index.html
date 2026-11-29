@@ -65,7 +65,7 @@
                 <label><input type="radio" name="background" value="dark"> 어둡게</label>
             </fieldset>
         </header>
-        <noscript><p>색상 비교를 표시하려면 JavaScript를 켜 주세요. PNG는 <a href="png/">이미지 폴더</a>에서 받을 수 있습니다.</p></noscript>
+        <noscript><p>색상 비교와 PNG 다운로드를 사용하려면 JavaScript를 켜 주세요.</p></noscript>
     </main>
     <template id="logo-card">
         <article class="tao-brand-card">
@@ -76,6 +76,7 @@
     <script>
         const bodies = { navy: '기존 네이비', black: '검정', white: '흰색' };
         const subtitles = { none: '문구 없음', black: '검정 문구', white: '흰색 문구', gold: '금색 문구' };
+        const assetPath = location.pathname.startsWith('/design/') ? '/assets/image/' : 'png/';
         const system = document.querySelector('#logo-system');
         const template = document.querySelector('#logo-card');
 
@@ -95,7 +96,7 @@
                 const artwork = card.querySelector('article');
                 artwork.dataset.body = body;
                 artwork.dataset.subtitle = subtitle;
-                image.src = link.href = `png/${filename}`;
+                image.src = link.href = `${assetPath}${filename}`;
                 image.alt = label;
                 link.download = filename;
                 link.setAttribute('aria-label', `${label} PNG 받기`);
