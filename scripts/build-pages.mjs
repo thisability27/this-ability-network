@@ -13,6 +13,7 @@ function build(environment, directory, baseURL) {
     execFileSync(hugo, [
         '--panicOnWarning', '--environment', environment,
         '--destination', directory, '--baseURL', baseURL.href,
+        ...(environment === 'preview' ? ['--buildDrafts'] : []),
     ], { stdio: 'inherit' });
 }
 

@@ -319,3 +319,67 @@ a { text-underline-offset: 0.2em; }
   .tao-split { grid-template-columns: 1fr; gap: 1.5rem; }
   .tao-hero { gap: 1.5rem; }
 }
+
+html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
+.tao-home-disclosure { display: flex; align-self: stretch; align-items: center; }
+.tao-home-trigger {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .4rem;
+  white-space: nowrap;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.tao-home-nav {
+  position: absolute;
+  inset: 100% 0 auto;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-8px);
+  color: var(--tao-ink);
+  transition: transform 240ms cubic-bezier(.22, .61, .36, 1),
+              opacity 180ms ease-out, visibility 0s 240ms;
+}
+.tao-home-disclosure:has(.tao-home-trigger[aria-expanded="true"]) .tao-home-nav {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+.tao-home-nav-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 0;
+  overflow: clip;
+  width: 100%;
+  margin-inline: auto;
+  column-gap: clamp(.25rem, 4vw, 2rem);
+  background: color-mix(in srgb, var(--tao-bg) 86%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 22px rgb(0 0 0 / .1);
+}
+.tao-mega-column { padding: .5rem clamp(.75rem, 3vw, 2.5rem) .65rem; }
+.tao-mega-title {
+  margin: 0 0 .15rem;
+  padding: .3rem .5rem;
+  color: var(--tao-ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.tao-home-nav a {
+  display: block;
+  padding: .28rem .5rem;
+}
+.tao-home-nav a:hover, .tao-home-nav a:focus-visible { color: var(--tao-navy); background: var(--tao-soft); }
+@media (prefers-reduced-motion: reduce) {
+  .tao-home-nav { transition: none; }
+}
+@media (max-width: 767px) {
+  body:has(.tao-preview-navbar) .hextra-sidebar-container li:has(> div > a:is([href$="/#network"], [href$="/#contact"], [href="#network"], [href="#contact"])),
+  body:has(.tao-preview-navbar) .hextra-sidebar-container li:has(> .hextra-sidebar-children a:is([href$="/#orchestra"], [href="#orchestra"])) {
+    display: none;
+  }
+}

@@ -52,6 +52,57 @@ document.addEventListener('DOMContentLoaded', function () {
     syncLogo();
   }
 
+  var disclosure = document.querySelector('.tao-home-disclosure');
+  var trigger = disclosure?.querySelector('.tao-home-trigger');
+  if (trigger) {
+    var panel = disclosure.querySelector('.tao-home-nav');
+    var setDisclosure = function (open) {
+      trigger.setAttribute('aria-expanded', String(open));
+      panel.inert = !open;
+    };
+    var hoverCloseTimer;
+    var connectHover = function (region) {
+      if (!region) return;
+      region.addEventListener('pointerenter', function (event) {
+        if (event.pointerType !== 'mouse') return;
+        clearTimeout(hoverCloseTimer);
+        setDisclosure(true);
+      });
+      region.addEventListener('pointerleave', function (event) {
+        if (event.pointerType !== 'mouse') return;
+        clearTimeout(hoverCloseTimer);
+        hoverCloseTimer = setTimeout(function () {
+          if (!disclosure.contains(document.activeElement) &&
+              !disclosure.matches(':hover') && !brand?.matches(':hover')) setDisclosure(false);
+        }, 140);
+      });
+    };
+    connectHover(brand);
+    connectHover(disclosure);
+    trigger.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        setDisclosure(true);
+        panel.querySelector('a')?.focus();
+      }
+    });
+    disclosure.addEventListener('focusout', function (event) {
+      if (!disclosure.contains(event.relatedTarget) && !disclosure.matches(':hover')) setDisclosure(false);
+    });
+    document.addEventListener('click', function (event) {
+      if (!disclosure.contains(event.target) || event.target.closest('.tao-home-nav a')) {
+        if (panel.contains(document.activeElement)) trigger.focus();
+        setDisclosure(false);
+      }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !panel.inert) {
+        if (panel.contains(document.activeElement)) trigger.focus();
+        setDisclosure(false);
+      }
+    });
+  }
+
   var hamburger = document.querySelector('.hextra-hamburger-menu');
   if (hamburger) {
     var syncInert = function () {
