@@ -55,7 +55,7 @@ for (const language of ['en', 'ko']) {
   });
 }
 
-for (const root of ['/en/', '/dev/ko/']) {
+for (const root of ['/en/', '/preview/ko/']) {
   test(`theme is applied before the script bundle runs on ${root}`, async ({ page, context, baseURL }) => {
     await context.addCookies([{ url: baseURL, name: 'tao-theme', value: 'dark' }]);
     await page.route(/\/js\/tao\./, (route) => route.abort());

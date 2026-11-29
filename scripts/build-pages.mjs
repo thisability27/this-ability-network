@@ -6,8 +6,8 @@ const destination = resolve(process.argv[2] ?? 'public');
 const hugo = process.env.HUGO_BIN ?? 'hugo';
 const config = JSON.parse(execFileSync(hugo, ['config', '--format', 'json'], { encoding: 'utf8' }));
 const productionURL = new URL(process.argv[3] ?? config.baseurl);
-const previewURL = new URL('dev/', productionURL);
-const previewDirectory = join(destination, 'dev');
+const previewURL = new URL('preview/', productionURL);
+const previewDirectory = join(destination, 'preview');
 
 function build(environment, directory, baseURL) {
     execFileSync(hugo, [

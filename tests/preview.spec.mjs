@@ -21,7 +21,7 @@ const noOverflow = (page) => page.evaluate(() => document.documentElement.scroll
 
 const sites = [
   { site: 'production', base: '/', preview: false, logos: ['old'] },
-  { site: 'preview', base: '/dev/', preview: true, logos: ['old', 'new'] },
+  { site: 'preview', base: '/preview/', preview: true, logos: ['old', 'new'] },
 ];
 
 for (const { site, base, preview, logos } of sites) for (const { code, events, countries, firstMention } of languages) {
