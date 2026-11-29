@@ -13,11 +13,12 @@ const details = [
   '2026-chla-fundraiser',
   '2027-international-event',
 ].map((slug) => `events/${slug}/`);
+const countries = ['countries/', 'countries/united-states/', 'countries/south-korea/'];
 const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
 const themes = [
-  { name: 'desktop light', width: 1051, color: 'light', routes: [home, archive, ...details] },
-  { name: 'mobile light', width: 320, color: 'light', routes: [home, archive] },
-  { name: 'desktop dark', width: 1051, color: 'dark', routes: [home, archive, ...details] },
+  { name: 'desktop light', width: 1051, color: 'light', routes: [home, archive, ...details, ...countries] },
+  { name: 'mobile light', width: 320, color: 'light', routes: [home, archive, ...countries] },
+  { name: 'desktop dark', width: 1051, color: 'dark', routes: [home, archive, ...details, ...countries] },
 ];
 
 for (const language of ['en', 'ko']) {
@@ -95,21 +96,17 @@ for (const language of ['en', 'ko']) {
     await expect(page).toHaveURL(/#network$/);
     await expect(sidebar).toBeHidden();
     await page.setViewportSize({ width: 1051, height: 1000 });
-    await expect(page.locator('.hextra-nav-container a[href$="#network"]')).toBeVisible();
+    await expect(page.locator('.tao-top-link').first()).toBeVisible();
   });
 
-  test(`${language} desktop dropdown closes when focus leaves`, async ({ page }) => {
+  test(`${language} keyboard users reach the menu links in the footer`, async ({ page }) => {
     await page.setViewportSize({ width: 1051, height: 1000 });
     await page.goto(`/${language}/`);
-    const toggle = page.locator('.hextra-nav-menu-toggle').first();
-    await toggle.focus();
-    await toggle.press('Enter');
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    for (let index = 0; index < 20; index += 1) {
-      await page.keyboard.press('Tab');
-      if (await toggle.evaluate((element) => !element.parentElement.contains(document.activeElement))) break;
-    }
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#tao-home-links')).toHaveAttribute('inert', '');
+    const link = page.locator('.tao-footer-menu a[href$="#concerts"]');
+    await link.focus();
+    await link.press('Enter');
+    await expect(page).toHaveURL(/#concerts$/);
   });
 
   test(`${language} mobile menu traps focus behind the sidebar`, async ({ page }) => {

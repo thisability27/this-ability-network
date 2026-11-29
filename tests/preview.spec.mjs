@@ -19,11 +19,16 @@ const languages = [
 const links = (locator) => locator.evaluateAll((list) => list.map((a) => [a.textContent.trim(), a.getAttribute('href')]));
 const noOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
-for (const { code, events, countries, firstMention } of languages) {
-  const root = `/dev/${code}/`;
+const sites = [
+  { site: 'production', base: '/', preview: false, logos: ['old'] },
+  { site: 'preview', base: '/dev/', preview: true, logos: ['old', 'new'] },
+];
+
+for (const { site, base, preview, logos } of sites) for (const { code, events, countries, firstMention } of languages) {
+  const root = `${base}${code}/`;
   const detail = `${root}events/2024-10th-anniversary/`;
 
-  test.describe(`${code} preview header`, () => {
+  test.describe(`${code} ${site} header`, () => {
     for (const width of [1280, 827, 320]) {
       test(`top items share one hover menu and stay links at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 800 });
@@ -94,6 +99,15 @@ for (const { code, events, countries, firstMention } of languages) {
       await expect(page.locator('[id="2024"]')).toHaveCount(1);
     });
 
+    test('mega menu and footer keep the program shortcuts', async ({ page }) => {
+      await page.goto(root);
+      for (const menu of ['#tao-home-links', '.tao-footer-menu']) {
+        const targets = await page.locator(`${menu} .tao-mega-sub`).evaluateAll((list) => list.map((a) => a.getAttribute('href')));
+        expect(targets).toEqual([`${root}#orchestra`, `${root}#concerts`, `${root}#2027`]);
+        for (const target of targets) await expect(page.locator(`[id="${target.split('#')[1]}"]`)).toHaveCount(1);
+      }
+    });
+
     test('aria-current marks only the current top item', async ({ page }) => {
       for (const route of ['', 'events/', 'events/2024-10th-anniversary/', 'countries/', 'countries/south-korea/']) {
         await page.goto(`${root}${route}`);
@@ -104,23 +118,31 @@ for (const { code, events, countries, firstMention } of languages) {
       }
     });
 
-    for (const [state, minimum] of [['old', 30], ['new', 70]]) {
+    for (const [state, minimum] of [['old', 30], ['new', 70]].filter(([state]) => logos.includes(state))) {
       test(`${state} logo stays legible at 320px`, async ({ page }) => {
         await page.addInitScript((value) => localStorage.setItem('tao-logo', value), state);
         await page.setViewportSize({ width: 320, height: 600 });
         await page.goto(root);
-        const logo = page.locator('.tao-preview-navbar nav > a:first-child img:visible');
+        const logo = page.locator('.tao-navbar nav > a:first-child img:visible');
         await expect(logo).toHaveCount(1);
         expect((await logo.boundingBox()).width).toBeGreaterThanOrEqual(minimum);
         expect(await noOverflow(page)).toBe(true);
       });
     }
 
-    test('logo switch is off by default, swaps both logos, and is remembered', async ({ page }) => {
+    if (!preview) test('production keeps the current logo and offers no logo switch', async ({ page }) => {
+      await page.addInitScript(() => localStorage.setItem('tao-logo', 'new'));
+      await page.goto(root);
+      await expect(page.locator('[data-tao-logo-switch], .tao-logo-new')).toHaveCount(0);
+      await expect(page.locator('html')).not.toHaveClass(/tao-new-logo/);
+      await expect(page.locator('.tao-navbar nav > a:first-child img:visible')).toHaveAttribute('src', /network-logo-mark/);
+    });
+
+    if (preview) test('logo switch is off by default, swaps both logos, and is remembered', async ({ page }) => {
       await page.goto(root);
       const header = page.locator('#tao-home-links [data-tao-logo-switch]');
       const footer = page.locator('.tao-footer-menu [data-tao-logo-switch]');
-      const brand = page.locator('.tao-preview-navbar nav > a:first-child img:visible');
+      const brand = page.locator('.tao-navbar nav > a:first-child img:visible');
       const about = page.locator('.tao-about img:visible');
       const expectLogo = async (pattern) => {
         await expect(brand).toHaveCount(1);
@@ -158,7 +180,7 @@ for (const { code, events, countries, firstMention } of languages) {
       await expectLogo(oldMark);
     });
 
-    test('logo switch sits at the bottom right without covering menu links', async ({ page }) => {
+    if (preview) test('logo switch sits at the bottom right without covering menu links', async ({ page }) => {
       for (const width of [1280, 827, 320]) {
         await page.setViewportSize({ width, height: 800 });
         await page.goto(root);
@@ -179,10 +201,10 @@ for (const { code, events, countries, firstMention } of languages) {
       }
     });
 
-    for (const state of ['old', 'new']) test(`site name is never truncated with the ${state} logo`, async ({ page }) => {
+    for (const state of logos) test(`site name is never truncated with the ${state} logo`, async ({ page }) => {
       await page.addInitScript((value) => localStorage.setItem('tao-logo', value), state);
       await page.goto(root);
-      const brand = page.locator('.tao-preview-navbar nav > a:first-child');
+      const brand = page.locator('.tao-navbar nav > a:first-child');
       for (let width = 320; width <= 840; width += 10) {
         await page.setViewportSize({ width, height: 600 });
         await page.evaluate(() => document.fonts.ready.then(() => undefined));
@@ -197,7 +219,7 @@ for (const { code, events, countries, firstMention } of languages) {
 
   for (const color of ['light', 'dark']) {
     for (const width of [827, 320]) {
-      test(`${code} preview footer menu matches the header at ${width}px ${color}`, async ({ page, context, baseURL }) => {
+      test(`${code} ${site} footer menu matches the header at ${width}px ${color}`, async ({ page, context, baseURL }) => {
         await context.addCookies([{ url: baseURL, name: 'tao-theme', value: color }]);
         await page.setViewportSize({ width, height: 900 });
         for (const route of ['', 'events/', 'countries/']) {
@@ -218,7 +240,7 @@ for (const { code, events, countries, firstMention } of languages) {
   }
 
   for (const color of ['light', 'dark']) {
-    for (const state of ['old', 'new']) test(`${code} preview pages pass WCAG checks in ${color} with the ${state} logo`, async ({ page, context, baseURL }) => {
+    for (const state of logos) test(`${code} ${site} pages pass WCAG checks in ${color} with the ${state} logo`, async ({ page, context, baseURL }) => {
       await context.addCookies([{ url: baseURL, name: 'tao-theme', value: color }]);
       await page.addInitScript((value) => localStorage.setItem('tao-logo', value), state);
       for (const route of ['', 'events/', 'events/2024-10th-anniversary/', 'countries/', 'countries/united-states/', 'countries/south-korea/']) {
@@ -234,7 +256,7 @@ for (const { code, events, countries, firstMention } of languages) {
   }
 
   for (const [slug, name] of Object.entries(countries)) {
-    test(`${code} preview ${slug} heading names the organization and country`, async ({ page }) => {
+    test(`${code} ${site} ${slug} heading names the organization and country`, async ({ page }) => {
       for (const width of [1200, 320]) {
         await page.setViewportSize({ width, height: 700 });
         await page.goto(`${root}countries/${slug}/`);

@@ -1,6 +1,5 @@
 ---
 title: 국가별 안내
-draft: true
 toc: false
 sidebar:
   hide: true

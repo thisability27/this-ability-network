@@ -1,6 +1,5 @@
 ---
 title: 미국
-draft: true
 toc: false
 sidebar:
   hide: true

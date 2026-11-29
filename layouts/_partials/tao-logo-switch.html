@@ -1,4 +1,6 @@
+{{- if eq hugo.Environment "preview" }}
 <label class="tao-logo-switch">
   <input type="checkbox" data-tao-logo-switch autocomplete="off">
   <span>{{ T "tao-logo-switch" }}</span>
 </label>
+{{- end }}
