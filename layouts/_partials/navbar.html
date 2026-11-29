@@ -21,7 +21,9 @@
   <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
     {{- if $preview }}
     {{- /* Mark Hextra's brand link as a menu trigger without overriding the partial. */}}
-    {{ replaceRE `<a ` `<a data-tao-menu-trigger ` (partial "navbar-title.html" .) 1 | safeHTML }}
+    {{- $newLogo := printf `<img class="tao-logo-new hx:mr-2 hx:block hx:dark:hidden" src="%s" alt="" height="32" width="100"><img class="tao-logo-new hx:mr-2 hx:hidden hx:dark:block" src="%s" alt="" height="32" width="100">` (resources.Get "brand/tan-preview.svg").RelPermalink (resources.Get "brand/tan-preview-dark.svg").RelPermalink }}
+    {{- $brand := replaceRE `<a ` `<a data-tao-menu-trigger ` (partial "navbar-title.html" .) 1 }}
+    {{ replaceRE `(<span)` (printf `%s${1}` $newLogo) $brand 1 | safeHTML }}
     {{- $countries := where .Site.Menus.main "Identifier" "tao-countries" }}
     {{- $topLinks := slice }}
     {{- with site.GetPage "/events" }}
@@ -37,6 +39,7 @@
       <div class="tao-home-nav-links">
         {{- partial "tao-mega-columns.html" (dict "idPrefix" "tao-mega") }}
       </div>
+      {{- partial "tao-logo-switch.html" . }}
     </div>
     {{- else }}
     {{ partial "navbar-title.html" . }}

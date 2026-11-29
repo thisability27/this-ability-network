@@ -104,16 +104,83 @@ for (const { code, events, countries, firstMention } of languages) {
       }
     });
 
-    test('logo stays legible at 320px', async ({ page }) => {
-      await page.setViewportSize({ width: 320, height: 600 });
+    for (const [state, minimum] of [['old', 30], ['new', 70]]) {
+      test(`${state} logo stays legible at 320px`, async ({ page }) => {
+        await page.addInitScript((value) => localStorage.setItem('tao-logo', value), state);
+        await page.setViewportSize({ width: 320, height: 600 });
+        await page.goto(root);
+        const logo = page.locator('.tao-preview-navbar nav > a:first-child img:visible');
+        await expect(logo).toHaveCount(1);
+        expect((await logo.boundingBox()).width).toBeGreaterThanOrEqual(minimum);
+        expect(await noOverflow(page)).toBe(true);
+      });
+    }
+
+    test('logo switch is off by default, swaps both logos, and is remembered', async ({ page }) => {
       await page.goto(root);
-      const widths = await page.locator('.tao-preview-navbar nav > a:first-child img')
-        .evaluateAll((list) => list.map((img) => img.getBoundingClientRect().width).filter(Boolean));
-      expect(Math.max(...widths)).toBeGreaterThanOrEqual(70);
-      expect(await noOverflow(page)).toBe(true);
+      const header = page.locator('#tao-home-links [data-tao-logo-switch]');
+      const footer = page.locator('.tao-footer-menu [data-tao-logo-switch]');
+      const brand = page.locator('.tao-preview-navbar nav > a:first-child img:visible');
+      const about = page.locator('.tao-about img:visible');
+      const expectLogo = async (pattern) => {
+        await expect(brand).toHaveCount(1);
+        await expect(brand).toHaveAttribute('src', pattern);
+        await expect(about).toHaveCount(1);
+        await about.scrollIntoViewIfNeeded();
+        await expect(about).toHaveAttribute('src', pattern === oldMark ? /network-logo-(light|dark)/ : pattern);
+      };
+      const oldMark = /network-logo-mark/;
+      const newMark = /tan-preview/;
+
+      await expect(header).not.toBeChecked();
+      await expect(footer).not.toBeChecked();
+      await expectLogo(oldMark);
+
+      await page.locator('[data-tao-menu-trigger]').nth(1).hover();
+      await expect(page.locator('#tao-home-links')).toHaveCSS('opacity', '1');
+      await page.locator('#tao-home-links .tao-logo-switch').click();
+      await expect(page.locator('#tao-home-links')).not.toHaveAttribute('inert');
+      await expect(header).toBeChecked();
+      await expect(footer).toBeChecked();
+      await expectLogo(newMark);
+
+      await page.goto(`${root}events/`);
+      await page.goto(root);
+      await expect(header).toBeChecked();
+      await expectLogo(newMark);
+
+      await footer.focus();
+      await page.keyboard.press('Space');
+      await expect(header).not.toBeChecked();
+      await expectLogo(oldMark);
+      await page.reload();
+      await expect(footer).not.toBeChecked();
+      await expectLogo(oldMark);
     });
 
-    test('site name is never truncated and stays the logo link name', async ({ page }) => {
+    test('logo switch sits at the bottom right without covering menu links', async ({ page }) => {
+      for (const width of [1280, 827, 320]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(root);
+        for (const menu of ['#tao-home-links', '.tao-footer-menu']) {
+          const overlap = await page.locator(menu).evaluate((element) => {
+            const box = element.getBoundingClientRect();
+            const control = element.querySelector('.tao-logo-switch').getBoundingClientRect();
+            const covered = [...element.querySelectorAll('a')].filter((a) => {
+              const r = a.getBoundingClientRect();
+              return r.left < control.right && control.left < r.right && r.top < control.bottom && control.top < r.bottom;
+            });
+            return { covered: covered.length, right: box.right - control.right, bottom: box.bottom - control.bottom };
+          });
+          expect(overlap.covered, `${menu} ${width}`).toBe(0);
+          expect(overlap.right).toBeLessThanOrEqual(32);
+          expect(overlap.bottom).toBeLessThanOrEqual(16);
+        }
+      }
+    });
+
+    for (const state of ['old', 'new']) test(`site name is never truncated with the ${state} logo`, async ({ page }) => {
+      await page.addInitScript((value) => localStorage.setItem('tao-logo', value), state);
       await page.goto(root);
       const brand = page.locator('.tao-preview-navbar nav > a:first-child');
       for (let width = 320; width <= 840; width += 10) {
@@ -151,8 +218,9 @@ for (const { code, events, countries, firstMention } of languages) {
   }
 
   for (const color of ['light', 'dark']) {
-    test(`${code} preview pages pass WCAG checks in ${color}`, async ({ page, context, baseURL }) => {
+    for (const state of ['old', 'new']) test(`${code} preview pages pass WCAG checks in ${color} with the ${state} logo`, async ({ page, context, baseURL }) => {
       await context.addCookies([{ url: baseURL, name: 'tao-theme', value: color }]);
+      await page.addInitScript((value) => localStorage.setItem('tao-logo', value), state);
       for (const route of ['', 'events/', 'events/2024-10th-anniversary/', 'countries/', 'countries/united-states/', 'countries/south-korea/']) {
         await page.goto(`${root}${route}`);
         await page.evaluate(() => document.fonts.ready.then(() => undefined));
