@@ -2,5 +2,14 @@
   <div class="tao-about-copy">
     {{ .Inner | .Page.RenderString (dict "display" "block") }}
   </div>
+  {{ if eq hugo.Environment "preview" }}
+    {{ with resources.Get "brand/tan-preview.svg" }}
+      <figure class="tao-about-preview">
+        <img src="{{ .RelPermalink }}" data-tao-dark-src="{{ (resources.Get "brand/tan-preview-dark.svg").RelPermalink }}" alt="" width="1500" height="480" loading="lazy" decoding="async">
+        <figcaption lang="en">THIS ABILITY NETWORK</figcaption>
+      </figure>
+    {{ end }}
+  {{ else }}
   <img src="{{ "assets/image/network-logo-light.png" | relURL }}" data-tao-dark-src="{{ "assets/image/network-logo-dark.png" | relURL }}" alt="{{ i18n "tao-about-logo-alt" }}" width="1578" height="997" loading="lazy" decoding="async">
+  {{ end }}
 </div>

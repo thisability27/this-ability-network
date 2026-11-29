@@ -182,6 +182,33 @@ a { text-underline-offset: 0.2em; }
 
 .tao-about-copy > .section-title { margin-top: 0; }
 .tao-about > img { width: 100%; height: auto; }
+.tao-about:has(.tao-about-preview) { grid-template-columns: minmax(0, 1fr) minmax(0, 38%); }
+.tao-about-preview {
+  margin: 0;
+  padding: clamp(.75rem, 2vw, 1.25rem);
+  border-radius: .75rem;
+  color: var(--tao-ink);
+}
+.tao-about-preview > img { width: 100%; height: auto; }
+.tao-about-preview > figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.25rem, 1vw, .75rem);
+  margin-top: .55rem;
+  font-size: clamp(.65rem, 1.15vw, .95rem);
+  font-weight: 400;
+  letter-spacing: .08em;
+  text-align: center;
+}
+.tao-about-preview > figcaption::before,
+.tao-about-preview > figcaption::after {
+  content: "";
+  flex: 1 1 1rem;
+  max-width: 2rem;
+  height: 1px;
+  background: currentColor;
+}
 
 .tao-panel {
   display: grid;
@@ -284,7 +311,8 @@ a { text-underline-offset: 0.2em; }
 }
 
 @media (max-width: 760px) {
-  .tao-about { grid-template-columns: 1fr; gap: 1.25rem; }
+  .tao-about, .tao-about:has(.tao-about-preview) { grid-template-columns: 1fr; gap: 1.25rem; }
+  .tao-about-preview { width: min(100%, 24rem); justify-self: center; }
   .tao-about > img { width: min(45%, 140px); justify-self: center; }
   .tao-panel-body { display: contents; }
   .tao-panel-body > blockquote { grid-column: 1 / -1; margin-top: 0; }
