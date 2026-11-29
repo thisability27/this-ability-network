@@ -54,7 +54,7 @@ This Ability Network는 로스앤젤레스의 501(c)(3) 비영리단체입니다
 오케스트라는 매년 로스앤젤레스 어린이병원을 위한 후원 콘서트를 열고, 한 해 동안 다른 공연도 함께합니다.
 {{< /tao-program-copy >}}
 
-{{< tao-concert-list >}}
+{{< tao-program-copy >}}
 - ![2026 CHLA 후원 콘서트 포스터: 로스앤젤레스 어린이병원 후원 콘서트, 2026년 7월 25일 토요일 오전 11시. 청록색에서 파란색으로 번지는 배경에 분홍색 장미 화환이 This Ability Orchestra 로고와 로스앤젤레스 어린이병원 로고를 둘러싸고 있습니다. 후원 로고는 YNC 나성영락교회, GBC, 한국일보입니다. 수익금은 로스앤젤레스 어린이병원 영적 돌봄 서비스 부서를 지원하며, 자세한 내용은 www.chla.org에 있습니다.](/assets/image/chla-fundraiser-2026.jpg)
 
   2026년 7월 25일 오전 11시
@@ -86,7 +86,8 @@ This Ability Network는 로스앤젤레스의 501(c)(3) 비영리단체입니다
   #### [2017 Celebrating Supermoms](/ko/events/2017-celebrating-supermoms/)
 
   Calvary Faith Church에서 열린 공연으로, 로스앤젤레스 어린이병원과 Mark Taper–Johnny Mercer Artists Program을 후원했습니다.
-{{< /tao-concert-list >}}
+{.tao-concert-list}
+{{< /tao-program-copy >}}
 
 {{< tao-program-copy >}}
 [전체 공연 및 행사 보기](/ko/events/)

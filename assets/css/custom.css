@@ -109,14 +109,14 @@ main h3,
 [class~="hx:items-start"] > :is(p, blockquote, ul),
 .tao-panel-body :is(p, ul),
 .tao-about-copy > p,
-.tao-program > :is(p, ul) {
+.tao-program > :is(p, ul:where(:not(.tao-concert-list))) {
   max-width: 46rem;
   margin-top: 0.875rem;
   line-height: 1.7;
 }
 
 [class~="hx:items-start"] > ul,
-.tao-program > ul {
+.tao-program > ul:where(:not(.tao-concert-list)) {
   padding-left: 1.25rem;
   list-style: disc;
 }
