@@ -241,7 +241,7 @@ html.tao-new-logo .tao-about:has(.tao-about-preview) { grid-template-columns: mi
   color: var(--tao-ink);
 }
 .tao-about-preview > img { width: 100%; height: auto; }
-.tao-about-preview > figcaption {
+.tao-about-preview > .tao-about-wordmark {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -252,8 +252,8 @@ html.tao-new-logo .tao-about:has(.tao-about-preview) { grid-template-columns: mi
   letter-spacing: .08em;
   text-align: center;
 }
-.tao-about-preview > figcaption::before,
-.tao-about-preview > figcaption::after {
+.tao-about-preview > .tao-about-wordmark::before,
+.tao-about-preview > .tao-about-wordmark::after {
   content: "";
   flex: 1 1 1rem;
   max-width: 2rem;
@@ -272,9 +272,19 @@ html.tao-new-logo .tao-about:has(.tao-about-preview) { grid-template-columns: mi
 .tao-panel-logo {
   width: 100%;
   height: auto;
-  padding: clamp(0.375rem, 2vw, 1rem);
+  --tao-thumb-base-padding: clamp(0.375rem, 2vw, 1rem);
+  padding: var(--tao-thumb-base-padding);
   border-radius: 20px;
   background: #fff;
+}
+.tao-photo-frame {
+  padding: clamp(0.375rem, 2vw, 1rem);
+  border-radius: 20px;
+  background: var(--tao-thumb-background);
+}
+.tao-photo-frame > .tao-panel-logo {
+  padding: 0;
+  border-radius: 0;
 }
 .tao-program {
   width: 100%;
@@ -285,7 +295,13 @@ html.tao-new-logo .tao-about:has(.tao-about-preview) { grid-template-columns: mi
 
 .tao-program > .section-title { margin-top: 0; }
 .tao-program > .tao-panel { margin-top: 1.5rem; }
-.tao-panel-body > blockquote { margin-top: 0.875rem; line-height: 1.7; }
+.tao-panel-body > blockquote {
+  margin-top: 0.875rem;
+  padding-inline-start: clamp(0.75rem, 2vw, 1.2rem);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
 
 .tao-event {
   --tao-event-bg: #2b3190;

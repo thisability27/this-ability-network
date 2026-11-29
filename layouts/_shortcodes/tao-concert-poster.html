@@ -1,0 +1,6 @@
+{{- $src := .Get "src" -}}
+{{- $image := resources.Get (strings.TrimPrefix "/assets/" $src) -}}
+<li>
+  {{ partial "tao-home-gallery-item.html" (dict "src" (strings.TrimPrefix "/" $src | relURL) "alt" (.Get "alt") "caption" (.Get "caption") "width" $image.Width "height" $image.Height) }}
+  {{ .Inner | .Page.RenderString (dict "display" "block") }}
+</li>

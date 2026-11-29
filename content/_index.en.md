@@ -36,7 +36,7 @@ Our work centers on This Ability Orchestra, which has been making music since 20
 ### This Ability Orchestra {#orchestra .section-title}
 {{< /tao-program-copy >}}
 
-{{< tao-panel logo="/assets/image/orchestra-logo.jpg" alt="This Ability Orchestra logo: a deep blue treble clef with teal staff lines flowing from its top, above the words “This Ability” in teal and “Orchestra” in navy" width=360 height=506 caption="This Ability Orchestra logo, with a treble clef and a five-line staff." >}}
+{{< tao-panel logo="/assets/image/orchestra-logo.jpg" alt="This Ability Orchestra logo: a deep blue treble clef with teal staff lines flowing from its top, above the words “This Ability” in teal and “Orchestra” in navy" width=360 height=506 thumbnailPadding=3 thumbnailBackground="#fff" caption="This Ability Orchestra logo, with a treble clef and a five-line staff." >}}
 We bring together musicians of all abilities in an inclusive, collaborative space. Through the universal language of music, each participant can express themselves, connect with others, and have their unique contributions celebrated.
 
 > We enhance connections to the world through music. We deepen understanding of inclusive environments.
@@ -56,40 +56,39 @@ Our members play strings, winds, piano, and more, side by side. Rehearsals and c
 Each year the Orchestra performs a fundraiser concert for Children’s Hospital Los Angeles, alongside other performances through the year.
 {{< /tao-program-copy >}}
 
-{{< tao-program-copy >}}
-- ![Poster for the 2026 CHLA Fundraiser Concert: Children’s Hospital Los Angeles Fundraiser Concert, Saturday, July 25, 2026, 11 a.m. A wreath of pink roses surrounds the This Ability Orchestra logo and the Children’s Hospital Los Angeles logo on a blue-green gradient. Sponsor logos: YNC Nasung Youngnak Church, GBC, and The Korea Times. Proceeds benefit the Spiritual Care Services Department at Children’s Hospital Los Angeles; more at www.chla.org.](/assets/image/chla-fundraiser-2026.jpg)
+{{< tao-concert-posters >}}
+{{< tao-concert-poster src="/assets/image/chla-fundraiser-2026.jpg" alt="Poster for the 2026 CHLA Fundraiser Concert: Children’s Hospital Los Angeles Fundraiser Concert, Saturday, July 25, 2026, 11 a.m. A wreath of pink roses surrounds the This Ability Orchestra logo and the Children’s Hospital Los Angeles logo on a blue-green gradient. Sponsor logos: YNC Nasung Youngnak Church, GBC, and The Korea Times. Proceeds benefit the Spiritual Care Services Department at Children’s Hospital Los Angeles; more at www.chla.org." caption="2026 CHLA Fundraiser Concert · July 25, 2026, 11 a.m." >}}
+July 25, 2026, 11 a.m.
 
-  July 25, 2026, 11 a.m.
+#### [2026 CHLA Fundraiser Concert](/en/events/2026-chla-fundraiser/)
 
-  #### [2026 CHLA Fundraiser Concert](/en/events/2026-chla-fundraiser/)
+Proceeds supported the Spiritual Care Services Department at Children’s Hospital Los Angeles. Supporters could take home a CHLA eco bag for $20.
+{{< /tao-concert-poster >}}
 
-  Proceeds supported the Spiritual Care Services Department at Children’s Hospital Los Angeles. Supporters could take home a CHLA eco bag for $20.
+{{< tao-concert-poster src="/assets/image/orchestra-10th-anniversary.jpg" alt="Poster for the 2024 This Ability Orchestra 10th Anniversary Concert: October 19, 5 p.m., with soprano Hae Eun Jeon, baritone Young Kwon, and the Vocielesti Children’s Choir. 1721 N Broadway Ave, 323-979-3388, info@thisabilitynetwork.com. The treble clef logo sits in a circle on a black and gold background, with a photo of the choir, portraits of the two soloists, and logos for Creative Turtles Los Angeles, This Ability Network, and YNC Nasung Youngnak Church." caption="2024 10th Anniversary Concert · October 19, 2024, 5 p.m." >}}
+October 19, 2024, 5 p.m.
 
-- ![Poster for the 2024 This Ability Orchestra 10th Anniversary Concert: October 19, 5 p.m., with soprano Hae Eun Jeon, baritone Young Kwon, and the Vocielesti Children’s Choir. 1721 N Broadway Ave, 323-979-3388, info@thisabilitynetwork.com. The treble clef logo sits in a circle on a black and gold background, with a photo of the choir, portraits of the two soloists, and logos for Creative Turtles Los Angeles, This Ability Network, and YNC Nasung Youngnak Church.](/assets/image/orchestra-10th-anniversary.jpg)
+#### [2024 10th Anniversary Concert](/en/events/2024-10th-anniversary/)
 
-  October 19, 2024, 5 p.m.
+A celebration of ten years, with soprano Hae Eun Jeon, baritone Young Kwon, and the Vocielesti Children’s Choir.
+{{< /tao-concert-poster >}}
 
-  #### [2024 10th Anniversary Concert](/en/events/2024-10th-anniversary/)
+{{< tao-concert-poster src="/assets/image/celebrating-supermoms-2018.jpg" alt="Poster for the 2018 Celebrating Supermoms concert: a Mother’s Day benefit concert for Children’s Hospital Los Angeles at YoungNak Church of LA, 1721 N Broadway Ave, Los Angeles, Friday, May 11, 2018, 7 p.m. A wreath of pink and blue flowers surrounds the This Ability Orchestra and Children’s Hospital Los Angeles logos on a pastel background with music notes. Sponsor logos include YNC, The Korea Times, Radio Seoul, CTS America, and Alex An Studio. Proceeds benefit the Mark Taper–Johnny Mercer Artists Program." caption="2018 Celebrating Supermoms · May 11, 2018, 7 p.m." >}}
+May 11, 2018, 7 p.m.
 
-  A celebration of ten years, with soprano Hae Eun Jeon, baritone Young Kwon, and the Vocielesti Children’s Choir.
+#### [2018 Celebrating Supermoms](/en/events/2018-celebrating-supermoms/)
 
-- ![Poster for the 2018 Celebrating Supermoms concert: a Mother’s Day benefit concert for Children’s Hospital Los Angeles at YoungNak Church of LA, 1721 N Broadway Ave, Los Angeles, Friday, May 11, 2018, 7 p.m. A wreath of pink and blue flowers surrounds the This Ability Orchestra and Children’s Hospital Los Angeles logos on a pastel background with music notes. Sponsor logos include YNC, The Korea Times, Radio Seoul, CTS America, and Alex An Studio. Proceeds benefit the Mark Taper–Johnny Mercer Artists Program.](/assets/image/celebrating-supermoms-2018.jpg)
+A Mother’s Day benefit concert for Children’s Hospital Los Angeles at YoungNak Church of LA. Proceeds supported the Mark Taper–Johnny Mercer Artists Program.
+{{< /tao-concert-poster >}}
 
-  May 11, 2018, 7 p.m.
+{{< tao-concert-poster src="/assets/image/celebrating-supermoms-2017.jpg" alt="Poster for the 2017 Celebrating Supermoms concert: a Mother’s Day concert presented by This Ability Orchestra at Calvary Faith Church, 3300 Wilshire Blvd, Los Angeles, Friday, May 12, 2017, 7 p.m. Pink hearts hold the orchestra logo and the Children’s Hospital Los Angeles logo on a pink background with a musical staff. Sponsor logos include Calvary Faith Church, Art Wecan, the Ministry of Culture, Sports and Tourism, Korea Disability Arts & Culture Center, The Korea Times, Radio Seoul, CTS America, Giving Tree, and Dada photo. Proceeds benefit the Mark Taper–Johnny Mercer Artists Program." caption="2017 Celebrating Supermoms · May 12, 2017, 7 p.m." >}}
+May 12, 2017, 7 p.m.
 
-  #### [2018 Celebrating Supermoms](/en/events/2018-celebrating-supermoms/)
+#### [2017 Celebrating Supermoms](/en/events/2017-celebrating-supermoms/)
 
-  A Mother’s Day benefit concert for Children’s Hospital Los Angeles at YoungNak Church of LA. Proceeds supported the Mark Taper–Johnny Mercer Artists Program.
-
-- ![Poster for the 2017 Celebrating Supermoms concert: a Mother’s Day concert presented by This Ability Orchestra at Calvary Faith Church, 3300 Wilshire Blvd, Los Angeles, Friday, May 12, 2017, 7 p.m. Pink hearts hold the orchestra logo and the Children’s Hospital Los Angeles logo on a pink background with a musical staff. Sponsor logos include Calvary Faith Church, Art Wecan, the Ministry of Culture, Sports and Tourism, Korea Disability Arts & Culture Center, The Korea Times, Radio Seoul, CTS America, Giving Tree, and Dada photo. Proceeds benefit the Mark Taper–Johnny Mercer Artists Program.](/assets/image/celebrating-supermoms-2017.jpg)
-
-  May 12, 2017, 7 p.m.
-
-  #### [2017 Celebrating Supermoms](/en/events/2017-celebrating-supermoms/)
-
-  Presented at Calvary Faith Church in support of Children’s Hospital Los Angeles and its Mark Taper–Johnny Mercer Artists Program.
-{.tao-concert-list}
-{{< /tao-program-copy >}}
+Presented at Calvary Faith Church in support of Children’s Hospital Los Angeles and its Mark Taper–Johnny Mercer Artists Program.
+{{< /tao-concert-poster >}}
+{{< /tao-concert-posters >}}
 
 {{< tao-program-copy >}}
 [View all events](/en/events/)
@@ -127,7 +126,7 @@ To join, volunteer, partner, or give, reach out. We would love to hear from you.
 
 ## About this site {#about-this-site .section-title}
 
-We follow web accessibility guidelines to make this site usable by everyone.
+Explore This Ability Network, its inclusive orchestra, and upcoming and past events in English and Korean. We follow web accessibility guidelines to help everyone use the site.
 
 [View site information](./about-this-site/)
 {.tao-program-detail}

@@ -19,6 +19,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var syncLogo = function () {
       var next = document.documentElement.classList.contains('dark') ? logo.dataset.taoDarkSrc : lightSrc;
       if (logo.getAttribute('src') !== next) logo.setAttribute('src', next);
+      var preview = logo.closest('a.tao-photo-preview');
+      if (preview) preview.setAttribute('href', next);
     };
     new MutationObserver(syncLogo).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     syncLogo();

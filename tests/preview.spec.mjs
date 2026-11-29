@@ -99,12 +99,15 @@ for (const { site, base, preview, logos } of sites) for (const { code, events, c
       await expect(page.locator('[id="2024"]')).toHaveCount(1);
     });
 
-    test('mega menu and footer keep the program shortcuts', async ({ page }) => {
+    test('mega menu and footer link to home section headings', async ({ page }) => {
       await page.goto(root);
       for (const menu of ['#tao-home-links', '.tao-footer-menu']) {
         const targets = await page.locator(`${menu} .tao-mega-sub`).evaluateAll((list) => list.map((a) => a.getAttribute('href')));
         expect(targets).toEqual([`${root}#orchestra`, `${root}#concerts`, `${root}#2027`]);
         for (const target of targets) await expect(page.locator(`[id="${target.split('#')[1]}"]`)).toHaveCount(1);
+        const about = page.locator(`${menu} a[href="${root}#about-this-site"]`);
+        await expect(about).toHaveText(code === 'ko' ? '이 사이트에 대하여' : 'About this site');
+        await expect(page.locator('[id="about-this-site"]')).toHaveCount(1);
       }
     });
 

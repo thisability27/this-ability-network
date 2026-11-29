@@ -36,7 +36,7 @@ This Ability Network는 로스앤젤레스의 501(c)(3) 비영리단체입니다
 ### This Ability Orchestra {#orchestra .section-title}
 {{< /tao-program-copy >}}
 
-{{< tao-panel logo="/assets/image/orchestra-logo.jpg" alt="This Ability Orchestra 로고: 짙은 파란색 높은음자리표 위쪽에서 청록색 오선이 흐르고, 아래에 청록색 “This Ability”와 남색 “Orchestra” 글자가 있습니다" width=360 height=506 caption="높은음자리표와 오선으로 구성한 This Ability Orchestra 로고입니다." >}}
+{{< tao-panel logo="/assets/image/orchestra-logo.jpg" alt="This Ability Orchestra 로고: 짙은 파란색 높은음자리표 위쪽에서 청록색 오선이 흐르고, 아래에 청록색 “This Ability”와 남색 “Orchestra” 글자가 있습니다" width=360 height=506 thumbnailPadding=3 thumbnailBackground="#fff" caption="높은음자리표와 오선으로 구성한 This Ability Orchestra 로고입니다." >}}
 다양한 능력의 음악가들이 포용적이고 협력적인 공간에 함께 모입니다. 음악이라는 보편적인 언어를 통해 모든 참여자가 자신을 표현하고, 서로 연결되며, 저마다의 고유한 기여를 인정받습니다.
 
 > 우리는 음악을 통해 세상과의 연결을 넓힙니다. 포용적인 환경에 대한 이해를 깊게 합니다.
@@ -56,40 +56,39 @@ This Ability Network는 로스앤젤레스의 501(c)(3) 비영리단체입니다
 오케스트라는 매년 로스앤젤레스 어린이병원을 위한 후원 콘서트를 열고, 한 해 동안 다른 공연도 함께합니다.
 {{< /tao-program-copy >}}
 
-{{< tao-program-copy >}}
-- ![2026 CHLA 후원 콘서트 포스터: 로스앤젤레스 어린이병원 후원 콘서트, 2026년 7월 25일 토요일 오전 11시. 청록색에서 파란색으로 번지는 배경에 분홍색 장미 화환이 This Ability Orchestra 로고와 로스앤젤레스 어린이병원 로고를 둘러싸고 있습니다. 후원 로고는 YNC 나성영락교회, GBC, 한국일보입니다. 수익금은 로스앤젤레스 어린이병원 영적 돌봄 서비스 부서를 지원하며, 자세한 내용은 www.chla.org에 있습니다.](/assets/image/chla-fundraiser-2026.jpg)
+{{< tao-concert-posters >}}
+{{< tao-concert-poster src="/assets/image/chla-fundraiser-2026.jpg" alt="2026 CHLA 후원 콘서트 포스터: 로스앤젤레스 어린이병원 후원 콘서트, 2026년 7월 25일 토요일 오전 11시. 청록색에서 파란색으로 번지는 배경에 분홍색 장미 화환이 This Ability Orchestra 로고와 로스앤젤레스 어린이병원 로고를 둘러싸고 있습니다. 후원 로고는 YNC 나성영락교회, GBC, 한국일보입니다. 수익금은 로스앤젤레스 어린이병원 영적 돌봄 서비스 부서를 지원하며, 자세한 내용은 www.chla.org에 있습니다." caption="2026 CHLA 후원 콘서트 · 2026년 7월 25일 오전 11시" >}}
+2026년 7월 25일 오전 11시
 
-  2026년 7월 25일 오전 11시
+#### [2026 CHLA 후원 콘서트](/ko/events/2026-chla-fundraiser/)
 
-  #### [2026 CHLA 후원 콘서트](/ko/events/2026-chla-fundraiser/)
+수익금은 로스앤젤레스 어린이병원의 영적 돌봄 서비스 부서를 지원하는 데 쓰였습니다. 후원자는 20달러에 CHLA 에코백을 받을 수 있었습니다.
+{{< /tao-concert-poster >}}
 
-  수익금은 로스앤젤레스 어린이병원의 영적 돌봄 서비스 부서를 지원하는 데 쓰였습니다. 후원자는 20달러에 CHLA 에코백을 받을 수 있었습니다.
+{{< tao-concert-poster src="/assets/image/orchestra-10th-anniversary.jpg" alt="2024년 This Ability Orchestra 10주년 기념 콘서트 포스터: 10월 19일 오후 5시, 소프라노 Hae Eun Jeon, 바리톤 Young Kwon, Vocielesti 어린이 합창단 출연. 1721 N Broadway Ave, 323-979-3388, info@thisabilitynetwork.com. 검정과 금색 배경의 원 안에 높은음자리표 로고가 있고, 합창단 사진과 두 독창자의 사진, Creative Turtles Los Angeles, This Ability Network, YNC 나성영락교회 로고가 함께 실려 있습니다." caption="2024년 10주년 기념 콘서트 · 2024년 10월 19일 오후 5시" >}}
+2024년 10월 19일 오후 5시
 
-- ![2024년 This Ability Orchestra 10주년 기념 콘서트 포스터: 10월 19일 오후 5시, 소프라노 Hae Eun Jeon, 바리톤 Young Kwon, Vocielesti 어린이 합창단 출연. 1721 N Broadway Ave, 323-979-3388, info@thisabilitynetwork.com. 검정과 금색 배경의 원 안에 높은음자리표 로고가 있고, 합창단 사진과 두 독창자의 사진, Creative Turtles Los Angeles, This Ability Network, YNC 나성영락교회 로고가 함께 실려 있습니다.](/assets/image/orchestra-10th-anniversary.jpg)
+#### [2024년 10주년 기념 콘서트](/ko/events/2024-10th-anniversary/)
 
-  2024년 10월 19일 오후 5시
+10주년을 기념하는 무대에 소프라노 Hae Eun Jeon, 바리톤 Young Kwon, Vocielesti Children’s Choir가 함께했습니다.
+{{< /tao-concert-poster >}}
 
-  #### [2024년 10주년 기념 콘서트](/ko/events/2024-10th-anniversary/)
+{{< tao-concert-poster src="/assets/image/celebrating-supermoms-2018.jpg" alt="2018년 Celebrating Supermoms 공연 포스터: 로스앤젤레스 어린이병원을 위한 어머니날 후원 콘서트. 2018년 5월 11일 금요일 오후 7시, YoungNak Church of LA(1721 N Broadway Ave, Los Angeles). 음표가 흩어진 파스텔 배경에 분홍색과 파란색 꽃 화환이 This Ability Orchestra 로고와 로스앤젤레스 어린이병원 로고를 둘러싸고 있습니다. 후원 로고는 YNC, 한국일보, 라디오서울, CTS America, Alex An Studio입니다. 수익금은 Mark Taper–Johnny Mercer Artists Program을 지원합니다." caption="2018 Celebrating Supermoms · 2018년 5월 11일 오후 7시" >}}
+2018년 5월 11일 오후 7시
 
-  10주년을 기념하는 무대에 소프라노 Hae Eun Jeon, 바리톤 Young Kwon, Vocielesti Children’s Choir가 함께했습니다.
+#### [2018 Celebrating Supermoms](/ko/events/2018-celebrating-supermoms/)
 
-- ![2018년 Celebrating Supermoms 공연 포스터: 로스앤젤레스 어린이병원을 위한 어머니날 후원 콘서트. 2018년 5월 11일 금요일 오후 7시, YoungNak Church of LA(1721 N Broadway Ave, Los Angeles). 음표가 흩어진 파스텔 배경에 분홍색과 파란색 꽃 화환이 This Ability Orchestra 로고와 로스앤젤레스 어린이병원 로고를 둘러싸고 있습니다. 후원 로고는 YNC, 한국일보, 라디오서울, CTS America, Alex An Studio입니다. 수익금은 Mark Taper–Johnny Mercer Artists Program을 지원합니다.](/assets/image/celebrating-supermoms-2018.jpg)
+YoungNak Church of LA에서 열린 어머니날 후원 콘서트입니다. 수익금은 로스앤젤레스 어린이병원의 Mark Taper–Johnny Mercer Artists Program을 지원하는 데 쓰였습니다.
+{{< /tao-concert-poster >}}
 
-  2018년 5월 11일 오후 7시
+{{< tao-concert-poster src="/assets/image/celebrating-supermoms-2017.jpg" alt="2017년 Celebrating Supermoms 공연 포스터: This Ability Orchestra가 준비한 어머니날 콘서트. 2017년 5월 12일 금요일 오후 7시, Calvary Faith Church(3300 Wilshire Blvd, Los Angeles). 오선이 그려진 분홍색 배경에서 분홍색 하트 안에 오케스트라 로고와 로스앤젤레스 어린이병원 로고가 있습니다. 후원 로고는 갈보리믿음교회, Art Wecan, 문화체육관광부, 한국장애인문화예술원, 한국일보, 라디오서울, CTS America, Giving Tree, Dada photo입니다. 수익금은 Mark Taper–Johnny Mercer Artists Program을 지원합니다." caption="2017 Celebrating Supermoms · 2017년 5월 12일 오후 7시" >}}
+2017년 5월 12일 오후 7시
 
-  #### [2018 Celebrating Supermoms](/ko/events/2018-celebrating-supermoms/)
+#### [2017 Celebrating Supermoms](/ko/events/2017-celebrating-supermoms/)
 
-  YoungNak Church of LA에서 열린 어머니날 후원 콘서트입니다. 수익금은 로스앤젤레스 어린이병원의 Mark Taper–Johnny Mercer Artists Program을 지원하는 데 쓰였습니다.
-
-- ![2017년 Celebrating Supermoms 공연 포스터: This Ability Orchestra가 준비한 어머니날 콘서트. 2017년 5월 12일 금요일 오후 7시, Calvary Faith Church(3300 Wilshire Blvd, Los Angeles). 오선이 그려진 분홍색 배경에서 분홍색 하트 안에 오케스트라 로고와 로스앤젤레스 어린이병원 로고가 있습니다. 후원 로고는 갈보리믿음교회, Art Wecan, 문화체육관광부, 한국장애인문화예술원, 한국일보, 라디오서울, CTS America, Giving Tree, Dada photo입니다. 수익금은 Mark Taper–Johnny Mercer Artists Program을 지원합니다.](/assets/image/celebrating-supermoms-2017.jpg)
-
-  2017년 5월 12일 오후 7시
-
-  #### [2017 Celebrating Supermoms](/ko/events/2017-celebrating-supermoms/)
-
-  Calvary Faith Church에서 열린 공연으로, 로스앤젤레스 어린이병원과 Mark Taper–Johnny Mercer Artists Program을 후원했습니다.
-{.tao-concert-list}
-{{< /tao-program-copy >}}
+Calvary Faith Church에서 열린 공연으로, 로스앤젤레스 어린이병원과 Mark Taper–Johnny Mercer Artists Program을 후원했습니다.
+{{< /tao-concert-poster >}}
+{{< /tao-concert-posters >}}
 
 {{< tao-program-copy >}}
 [전체 공연 및 행사 보기](/ko/events/)
@@ -127,7 +126,7 @@ This Ability Network는 로스앤젤레스의 501(c)(3) 비영리단체입니다
 
 ## 이 사이트에 대하여 {#about-this-site .section-title}
 
-누구나 이 사이트를 이용할 수 있도록 웹 접근성 지침을 따릅니다.
+이 사이트에서는 This Ability Network와 오케스트라 활동, 예정 행사와 지난 공연을 한국어와 영어로 살펴볼 수 있습니다. 누구나 이용할 수 있도록 웹 접근성 지침을 따릅니다.
 
 [사이트 정보 자세히 보기](./about-this-site/)
 {.tao-program-detail}

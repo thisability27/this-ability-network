@@ -2,13 +2,10 @@
   <div class="tao-about-copy">
     {{ .Inner | .Page.RenderString (dict "display" "block") }}
   </div>
-  <img data-tao-caption="{{ i18n "tao-about-logo-caption" }}" src="{{ "assets/image/network-logo-light.png" | relURL }}" data-tao-dark-src="{{ "assets/image/network-logo-dark.png" | relURL }}" alt="{{ i18n "tao-about-logo-alt" }}" width="1578" height="997" loading="lazy" decoding="async">
+  {{ partial "tao-home-gallery-item.html" (dict "id" "tao-home-network-gallery" "src" ("assets/image/network-logo-light.png" | relURL) "darkSrc" ("assets/image/network-logo-dark.png" | relURL) "alt" (T "tao-about-logo-alt") "caption" (T "tao-about-logo-caption") "width" 1578 "height" 997) }}
   {{ if eq hugo.Environment "preview" }}
     {{ with resources.Get "brand/tan-preview.svg" }}
-      <figure class="tao-about-preview tao-logo-new">
-        <img data-tao-caption="{{ i18n "tao-about-preview-caption" }}" src="{{ .RelPermalink }}" data-tao-dark-src="{{ (resources.Get "brand/tan-preview-dark.svg").RelPermalink }}" alt="" width="1500" height="480" loading="lazy" decoding="async">
-        <figcaption lang="en">THIS ABILITY NETWORK</figcaption>
-      </figure>
+      {{ partial "tao-home-gallery-item.html" (dict "id" "tao-home-network-preview-gallery" "figureClass" "tao-about-preview tao-logo-new" "src" .RelPermalink "darkSrc" (resources.Get "brand/tan-preview-dark.svg").RelPermalink "alt" "" "caption" (T "tao-about-preview-caption") "width" 1500 "height" 480 "brand" "THIS ABILITY NETWORK") }}
     {{ end }}
   {{ end }}
 </div>

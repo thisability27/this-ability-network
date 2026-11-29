@@ -1,11 +1,23 @@
 {{- $idPrefix := .idPrefix -}}
 <div class="tao-mega-column" role="group" aria-labelledby="{{ $idPrefix }}-home-title">
   <p class="tao-mega-title" id="{{ $idPrefix }}-home-title"><a href="{{ site.Home.RelPermalink }}">{{ T "tao-home-menu" }}</a></p>
-  {{- range where site.Menus.main "Params.tao_column" "home" }}
-  <a href="{{ or .URL (printf "%s#%s" site.Home.RelPermalink (strings.TrimPrefix "tao-" .Identifier)) }}">{{ or (T .Identifier) .Name }}</a>
-    {{- range .Children }}
-  <a href="{{ .URL }}" class="tao-mega-sub">{{ or (T .Identifier) .Name }}</a>
-    {{- end }}
+  {{- $home := site.Home -}}
+  {{- $labels := dict -}}
+  {{- range where site.Menus.main "Params.tao_column" "home" -}}
+    {{- $anchor := or (urls.Parse .URL).Fragment (strings.TrimPrefix "tao-" .Identifier) -}}
+    {{- $labels = merge (dict $anchor (or (T .Identifier) .Name)) $labels -}}
+    {{- range .Children -}}
+      {{- $labels = merge (dict (urls.Parse .URL).Fragment (or (T .Identifier) .Name)) $labels -}}
+    {{- end -}}
+  {{- end -}}
+  {{- /* RenderString headings inside home shortcodes are absent from Page.Fragments. */ -}}
+  {{- range findRE `(?is)<h[23]\b[^>]*>.*?</h[23]>` $home.Content -}}
+    {{- $heading := . -}}
+    {{- range first 1 (findRESubmatch `<(?:h[23]|span)\b[^>]*\sid="([^"]+)"` $heading) -}}
+      {{- $anchor := index . 1 -}}
+      {{- $label := or (index $labels $anchor) ($heading | plainify | htmlUnescape | strings.TrimSpace) }}
+  <a href="{{ $home.RelPermalink }}#{{ $anchor }}"{{ if hasPrefix $heading "<h3" }} class="tao-mega-sub"{{ end }}>{{ $label }}</a>
+    {{- end -}}
   {{- end }}
 </div>
 {{- with site.GetPage "/events" }}
