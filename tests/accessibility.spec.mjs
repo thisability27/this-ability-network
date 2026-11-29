@@ -132,7 +132,8 @@ for (const language of ['en', 'ko']) {
   test(`${language} footer names and home logo follow the active theme`, async ({ page }) => {
     await page.goto(`/${language}/`);
     const footer = page.locator('.hextra-footer');
-    const logo = page.locator('main .tao-about > img');
+    const preview = page.locator('main .tao-about .tao-photo-preview');
+    const logo = preview.locator('img');
     await logo.scrollIntoViewIfNeeded();
     await expect(logo).toHaveAttribute('alt', /\S/);
     await expect(logo).toHaveAttribute('src', /network-logo-light\.png$/);
@@ -144,6 +145,7 @@ for (const language of ['en', 'ko']) {
     await footer.locator('[data-item="dark"]').click();
     await expect(theme).toHaveAccessibleName(korean ? /^어두운 테마,/ : /^Dark,/);
     await expect(logo).toHaveAttribute('src', /network-logo-dark\.png$/);
+    await expect(preview).toHaveAttribute('href', /network-logo-dark\.png$/);
     await expect.poll(() => logo.evaluate((image) => image.naturalWidth)).toBe(1578);
 
     await expect.poll(async () => (await page.context().cookies()).find((cookie) => cookie.name === 'tao-theme')?.value).toBe('dark');
