@@ -19,6 +19,12 @@ path = 'github.com/imfing/hextra'
 [[module.mounts]]
 source = 'assets/image'
 target = 'static/assets/image'
+[[module.mounts]]
+source = 'static'
+target = 'static'
+[[module.mounts]]
+source = 'brand/tan/index.html'
+target = 'static/design/logo/index.html'
 
 [params.search]
 enable = false
