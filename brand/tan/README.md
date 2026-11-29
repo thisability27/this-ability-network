@@ -24,3 +24,12 @@ PNG를 다시 만들려면 Node.js와 FFmpeg를 설치한 환경에서 실행합
 ```sh
 node brand/tan/generate.mjs
 ```
+
+## 개발용 사이트 미리보기
+
+운영본과 로고 검증본을 함께 빌드한 뒤 [영문 검증본](http://127.0.0.1:8774/dev/en/#network)이나 [한국어 검증본](http://127.0.0.1:8774/dev/ko/#network)을 엽니다.
+
+```sh
+node scripts/build-pages.mjs public http://127.0.0.1:8774/
+python3 -m http.server 8774 --bind 127.0.0.1 --directory public
+```

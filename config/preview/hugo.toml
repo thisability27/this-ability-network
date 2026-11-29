@@ -1,0 +1,5 @@
+[params.navbar.logo]
+path = 'brand/tan-preview.svg'
+dark = 'brand/tan-preview-dark.svg'
+width = 100
+height = 32
