@@ -10,7 +10,7 @@ npx playwright install chromium
 npm run test:accessibility
 ```
 
-검사는 `scripts/build-pages.mjs`로 운영 빌드와 `/dev/` 미리보기를 만들어 8776 포트에서 제공합니다. 포트를 이미 쓰고 있으면 `TAO_TEST_PORT`로 바꿉니다. 한·영 홈·행사 목록·상세 페이지를 검사합니다. `tests/preview.spec.mjs`는 운영과 미리보기의 메가 메뉴, 메가 푸터, 국가 페이지와 미리보기의 로고 전환을, `tests/home.spec.mjs`는 홈의 링크 강조와 오선 애니메이션 정지, 동작 줄이기를 확인합니다. 모바일 320px와 어두운 테마의 홈·행사 목록도 확인합니다. `main` 대상 PR에서 같은 검사를 실행합니다.
+검사는 `scripts/build-pages.mjs`로 운영 빌드와 `/dev/` 미리보기를 만들어 8776 포트에서 제공합니다. 포트를 이미 쓰고 있으면 `TAO_TEST_PORT`로 바꿉니다. 한·영 홈·행사 목록·상세 페이지를 검사합니다. `tests/preview.spec.mjs`는 운영과 미리보기의 메가 메뉴, 메가 푸터, 국가 페이지와 미리보기의 로고 전환을, `tests/home.spec.mjs`는 홈의 링크 강조와 오선 애니메이션 정지, 동작 줄이기를 확인합니다. 모바일 320px와 어두운 테마의 홈·행사 목록도 확인합니다. CI에서는 자동으로 실행하지 않으며, 필요할 때 GitHub Actions의 `Accessibility checks`를 수동으로 실행합니다(`gh workflow run accessibility.yaml --ref <브랜치>`).
 
 ## WCAG 2.2 규칙 기반 검증
 
@@ -20,7 +20,7 @@ npm run test:accessibility
 npm run test:wcag
 ```
 
-`npm run test:accessibility`와 PR의 접근성 CI도 같은 테스트를 포함해 실행합니다.
+`npm run test:accessibility`와 수동으로 실행하는 접근성 CI도 같은 테스트를 포함합니다.
 
 - `docs/wcag-coverage.json`은 55개 기준 각각의 처리 방식을 기록합니다. axe-core 규칙, 자체 규칙(`script`), 수동 점검(`manual`), 해당 없음(`na`) 중 하나 이상이 있어야 합니다.
 - `scripts/wcag-rules.mjs`는 axe-core가 잡지 못하는 항목을 Playwright로 검사합니다. 포커스 링 대비(1.4.11, 2.4.7), 고정 내용에 가려진 포커스(2.4.11), 메뉴가 열린 상태의 터치 대상 크기(2.5.8), 320px 리플로(1.4.10), 글자 간격 조정 시 잘림(1.4.12)을 확인하고, 위반하면 기준 번호, selector, 측정값을 출력합니다.
