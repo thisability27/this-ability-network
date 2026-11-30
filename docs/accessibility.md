@@ -46,7 +46,7 @@ npm run test:wcag
 
 `node scripts/audit-home-print.mjs http://127.0.0.1:8780/preview/ /tmp/tao-home-print-audit`로 실행 중인 한영 홈을 Chrome과 Edge에서 각각 인쇄합니다. Node.js, Playwright, Chrome, Edge와 Poppler의 `pdftotext`가 필요합니다. Edge 실행 파일을 따로 지정하려면 `TAO_EDGE_PATH`를 사용합니다.
 
-PDF와 추출한 텍스트, 제목·연락처 보존 여부와 브라우저 간 텍스트 비교 결과를 JSON으로 저장합니다. 애니메이션 타이밍에 따라 장식이 달라지는 것을 피하도록 동작 줄이기를 사용합니다. 이 명령은 일반 페이지 인쇄를 검사합니다.
+PDF와 추출한 텍스트, 제목·연락처 보존 여부, 브라우저 간 텍스트 비교, 페이지 경계를 벗어난 글자의 위치를 JSON으로 저장합니다. A4 인쇄에는 사방 12mm 여백을 사용합니다. 애니메이션 타이밍에 따라 장식이 달라지는 것을 피하도록 동작 줄이기를 사용합니다. 이 명령은 일반 페이지 인쇄를 검사합니다.
 
 ## 홈 탐색 항목
 

@@ -59,14 +59,35 @@ for (const { name, launch } of browsers) {
 
         const label = `${name}-${language}`;
         const pdf = join(outputDirectory, `${label}.pdf`);
-        await page.pdf({ path: pdf, format: 'A4', printBackground: true });
+        await page.pdf({
+          path: pdf,
+          format: 'A4',
+          printBackground: true,
+          margin: { top: '12mm', right: '12mm', bottom: '12mm', left: '12mm' },
+        });
         const text = execFileSync('pdftotext', ['-enc', 'UTF-8', pdf, '-'], { encoding: 'utf8' });
         writeFileSync(join(outputDirectory, `${label}.txt`), text);
+        const boxes = execFileSync('pdftotext', ['-bbox', '-enc', 'UTF-8', pdf, '-'], { encoding: 'utf8' });
+        const bounds = await page.evaluate((xml) => {
+          const document = new DOMParser().parseFromString(xml, 'application/xml');
+          const pages = Array.from(document.getElementsByTagName('page'));
+          const outside = pages.flatMap((page, index) => {
+            const width = Number(page.getAttribute('width'));
+            const height = Number(page.getAttribute('height'));
+            return Array.from(page.getElementsByTagName('word')).filter((word) =>
+              Number(word.getAttribute('xMin')) < 0 || Number(word.getAttribute('yMin')) < 0 ||
+              Number(word.getAttribute('xMax')) > width || Number(word.getAttribute('yMax')) > height
+            ).map((word) => ({ page: index + 1, text: word.textContent }));
+          });
+          return { pages: pages.length, outside };
+        }, boxes);
+        if (!bounds.pages) throw new Error('Unable to inspect the PDF page bounds');
+
         const values = [...expected.headings, expected.email, expected.phone];
         const normalized = normalize(text);
         extractedByLanguage.get(language).set(name, normalized);
         const missing = values.filter((value) => !normalized.includes(normalize(value)));
-        report.push({ ...entry, status: missing.length ? 'failed' : 'passed', checked: values.length, missing });
+        report.push({ ...entry, status: missing.length || bounds.outside.length ? 'failed' : 'passed', checked: values.length, missing, ...bounds });
       } catch (error) {
         report.push({ ...entry, status: 'error', error: error.message });
       }
