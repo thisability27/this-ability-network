@@ -4,7 +4,7 @@ description: An inclusive orchestra and nonprofit in Los Angeles.
 layout: hextra-home
 ---
 
-{{< hextra/hero-container class="tao-hero" image="/assets/image/orchestra-stage-trim.jpg" imageLink="../assets/image/orchestra-stage-trim.jpg" imageTitle="A conductor in black leads This Ability Orchestra, with strings, flutes, saxophone, keyboard, and piano, on a red-carpeted stage in a historic sanctuary while audience members take photos" imageWidth=1188 imageHeight=789 >}}
+{{< tao-home-hero image="/assets/image/orchestra-stage-trim.jpg" imageTitle="A conductor in black leads This Ability Orchestra, with strings, flutes, saxophone, keyboard, and piano, on a red-carpeted stage in a historic sanctuary while audience members take photos" imageWidth=1188 imageHeight=789 >}}
 {{< tao-site-title >}}
 
 {{< hextra/hero-headline >}}
@@ -17,7 +17,7 @@ This Ability Network is a Los Angeles nonprofit. Through This Ability Orchestra,
 
 {{< hextra/hero-button link="#orchestra" text="Meet the Orchestra" style="margin:1.5rem .75rem 0 0" >}}
 {{< hextra/hero-button link="#2027" text="See the 2027 event" style="margin-top:1.5rem;background:transparent;color:var(--tao-navy);border:2px solid var(--tao-navy)" >}}
-{{< /hextra/hero-container >}}
+{{< /tao-home-hero >}}
 
 {{< tao-staff >}}
 

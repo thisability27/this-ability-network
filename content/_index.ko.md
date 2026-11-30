@@ -4,7 +4,7 @@ description: 로스앤젤레스의 비영리단체와 모두에게 열린 오케
 layout: hextra-home
 ---
 
-{{< hextra/hero-container class="tao-hero" image="/assets/image/orchestra-stage-trim.jpg" imageLink="../assets/image/orchestra-stage-trim.jpg" imageTitle="검은 옷을 입은 지휘자가 붉은 카펫이 깔린 고풍스러운 예배당 무대에서 현악기, 플루트, 색소폰, 키보드, 피아노로 구성된 This Ability Orchestra를 이끄는 모습. 관객이 사진을 찍고 있다" imageWidth=1188 imageHeight=789 >}}
+{{< tao-home-hero image="/assets/image/orchestra-stage-trim.jpg" imageTitle="검은 옷을 입은 지휘자가 붉은 카펫이 깔린 고풍스러운 예배당 무대에서 현악기, 플루트, 색소폰, 키보드, 피아노로 구성된 This Ability Orchestra를 이끄는 모습. 관객이 사진을 찍고 있다" imageWidth=1188 imageHeight=789 >}}
 {{< tao-site-title >}}
 
 {{< hextra/hero-headline >}}
@@ -17,7 +17,7 @@ This Ability Network는 로스앤젤레스의 비영리단체입니다. This Abi
 
 {{< hextra/hero-button link="#orchestra" text="오케스트라 소개" style="margin:1.5rem .75rem 0 0" >}}
 {{< hextra/hero-button link="#2027" text="2027 행사 보기" style="margin-top:1.5rem;background:transparent;color:var(--tao-navy);border:2px solid var(--tao-navy)" >}}
-{{< /hextra/hero-container >}}
+{{< /tao-home-hero >}}
 
 {{< tao-staff >}}
 

@@ -61,6 +61,10 @@ for (const language of ['en', 'ko']) {
       for (const paragraph of result.original.paragraphs) expect(result.text).toContain(paragraph);
       for (const link of result.original.links) expect(result.reader.links).toContainEqual(link);
       if (route === '') {
+        const headline = language === 'ko' ? '음악은 모두를 위한 자리를 만듭니다.' : 'Music makes room for everyone.';
+        await expect(page.locator('main > article h1')).toHaveText(headline);
+        await expect(page).toHaveTitle('This Ability Network');
+        expect(result.text).toContain(headline);
         expect(result.text).toContain('501(c)(3)');
         const hero = result.reader.images.find(([src]) => src.endsWith('/orchestra-stage-trim.jpg'));
         expect(hero?.[1]).toContain(language === 'ko' ? '지휘자' : 'conductor');
