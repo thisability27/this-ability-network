@@ -32,6 +32,22 @@ npm run test:wcag
 
 자동 검사는 WCAG 준수를 보증하지 않습니다. 매핑에서 `manual`로 남은 기준(대체 텍스트의 적절성, 읽기 순서, 키보드 트랩, 호버 콘텐츠 등)과 스크린리더 낭독은 아래 수동 검사로 사람이 확인해야 합니다. 자체 규칙은 대표 페이지와 UI 상태(모바일 메뉴, 드롭다운)만 다룹니다.
 
+## 읽기 모드 자동 진단
+
+실행 범위와 결과 해석은 [reading-mode-audit 스킬](../.agents/skills/reading-mode-audit/SKILL.md)을 따릅니다.
+
+`npm run test:reading-mode`로 한영 홈, 행사 목록·상세, 국가 목록·상세, 사이트 정보 22개 페이지를 검사합니다. 전체 접근성 워크플로에도 포함됩니다.
+
+- 제목, 본문 문단과 링크, 이미지와 대체 텍스트가 빠지거나 메뉴와 푸터가 본문에 섞이면 테스트가 실패합니다.
+- 로그의 `candidate`는 Mozilla의 읽기 모드 후보 판정이고, `navigation`은 추출에 섞인 탐색 영역입니다. 브라우저별 버튼 표시나 실제 음성 낭독과는 별도 결과입니다.
+- 결과는 각 테스트의 `readability.json` 첨부로도 남습니다. 도구에서 읽을 JSON 파일을 만들려면 `npm run --silent test:reading-mode -- --reporter=json > reading-mode-results.json`을 실행합니다.
+
+## 브라우저 인쇄 비교
+
+`node scripts/audit-home-print.mjs http://127.0.0.1:8780/preview/ /tmp/tao-home-print-audit`로 실행 중인 한영 홈을 Chrome과 Edge에서 각각 인쇄합니다. Node.js, Playwright, Chrome, Edge와 Poppler의 `pdftotext`가 필요합니다. Edge 실행 파일을 따로 지정하려면 `TAO_EDGE_PATH`를 사용합니다.
+
+PDF와 추출한 텍스트, 제목·연락처 보존 여부와 브라우저 간 텍스트 비교 결과를 JSON으로 저장합니다. 애니메이션 타이밍에 따라 장식이 달라지는 것을 피하도록 동작 줄이기를 사용합니다. 이 명령은 일반 페이지 인쇄를 검사합니다.
+
 ## 홈 탐색 항목
 
 메가 메뉴와 메가 푸터의 홈 열은 실제로 렌더링되는 홈의 H2와 H3 제목을 본문 순서로 가져옵니다. H2는 기본 링크, H3는 들여쓴 하위 링크로 표시합니다. 한영 제목에 같은 명시적 앵커 ID를 지정하면 언어별 제목이 자동으로 반영됩니다. 이미 등록된 메뉴 이름은 짧은 표시 이름으로 우선 사용합니다. H4 이하의 행사 카드 제목 등은 홈 탐색에 표시하지 않습니다.
