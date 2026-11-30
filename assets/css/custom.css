@@ -441,6 +441,18 @@ html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
   backdrop-filter: blur(14px);
   box-shadow: 0 10px 22px rgb(0 0 0 / .1);
 }
+.tao-mobile-nav { display: none; }
+@media (max-width: 767px) {
+  .tao-mobile-nav { display: block; }
+  .tao-mobile-nav .tao-mega-column { padding-inline: 0; }
+  .tao-mobile-nav a {
+    display: block;
+    padding: .45rem .5rem;
+    color: var(--tao-ink);
+  }
+  .tao-mobile-nav .tao-mega-column > .tao-mega-sub { padding-inline-start: 1.5rem; }
+  .tao-mobile-nav a:is(:hover, :focus-visible) { background: var(--tao-soft); }
+}
 .tao-mega-column { padding: .5rem clamp(.75rem, 3vw, 2.5rem) .65rem; }
 .tao-mega-title {
   margin: 0 0 .15rem;

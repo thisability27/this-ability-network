@@ -124,6 +124,23 @@ for (const { site, base, preview, logos } of sites) for (const { code, events, c
       }
     });
 
+    test('hamburger uses the same links as the mega menu and footer', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      for (const route of [root, `${root}events/`]) {
+        await page.goto(route);
+        await page.locator('.hextra-hamburger-menu').click();
+        const mobile = page.locator('.tao-mobile-nav');
+        await expect(mobile).toBeVisible();
+        const destinations = (region) => region.locator('a').evaluateAll((anchors) =>
+          anchors.map((anchor) => [anchor.href, anchor.textContent.trim()]));
+        const expected = await destinations(page.locator('#tao-home-links'));
+        expect(await destinations(mobile)).toEqual(expected);
+        expect(await destinations(page.locator('.tao-footer-menu'))).toEqual(expected);
+        await page.keyboard.press('Escape');
+        await expect(mobile).toBeHidden();
+      }
+    });
+
     test('aria-current marks only the current top item', async ({ page }) => {
       for (const route of ['', 'events/', 'events/2024-10th-anniversary/', 'countries/', 'countries/south-korea/']) {
         await page.goto(`${root}${route}`);

@@ -81,7 +81,8 @@ for (const language of ['en', 'ko']) {
     await page.goto(`/${language}/`);
     const sidebar = page.locator('.hextra-sidebar-container');
     const toggle = page.locator('.hextra-hamburger-menu');
-    const firstLink = sidebar.locator('a[href="#network"]');
+    const firstLink = sidebar.locator('.tao-mobile-nav a').first();
+    const networkLink = sidebar.locator('a[href="#network"]');
     await expect(sidebar).toBeHidden();
     await toggle.focus();
     await page.keyboard.press('Tab');
@@ -93,7 +94,7 @@ for (const language of ['en', 'ko']) {
     await expect(sidebar).toBeHidden();
     await expect(toggle).toBeFocused();
     await page.keyboard.press('Enter');
-    await firstLink.press('Enter');
+    await networkLink.press('Enter');
     await expect(page).toHaveURL(/#network$/);
     await expect(sidebar).toBeHidden();
     await page.setViewportSize({ width: 1051, height: 1000 });
