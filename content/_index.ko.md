@@ -49,6 +49,25 @@ This Ability Network는 로스앤젤레스의 501(c)(3) 비영리단체입니다
 단원들은 현악기, 관악기, 피아노 등을 나란히 연주합니다. 연습과 연주회는 각 음악가가 할 수 있는 것과 팀에 가져오는 것을 중심으로 꾸려집니다.
 {{< /tao-split >}}
 
+{{< tao-program class="tao-event" >}}
+{{< tao-program-copy >}}
+### 발달장애 음악가를 위한 2027 국제 행사 {#2027 .section-title}
+
+2027년, 발달장애 음악가들이 함께 배우고 연주하는 국제 행사를 기획하고 알리고 있습니다.
+
+- 개인 및 그룹 레슨을 포함한 마스터클래스
+- 함께 열 지역사회 행사 (검토 중)
+
+날짜, 장소, 등록 방법은 아직 준비 중입니다. 소식을 가장 먼저 받으시려면 이메일로 연락해 주세요.
+
+[행사 소식 받기](mailto:info@thisabilitynetwork.com?subject=2027%20International%20Event)
+{.tao-event-updates}
+
+[2027 행사 자세히 보기](/ko/events/2027-international-event/)
+{.tao-program-detail}
+{{< /tao-program-copy >}}
+{{< /tao-program >}}
+
 {{< tao-program >}}
 {{< tao-program-copy >}}
 ### 나눔으로 이어지는 연주회 {#concerts .section-title}
@@ -92,25 +111,6 @@ Calvary Faith Church에서 열린 공연으로, 로스앤젤레스 어린이병�
 
 {{< tao-program-copy >}}
 [전체 공연 및 행사 보기](/ko/events/)
-{.tao-program-detail}
-{{< /tao-program-copy >}}
-{{< /tao-program >}}
-
-{{< tao-program class="tao-event" >}}
-{{< tao-program-copy >}}
-### 발달장애 음악가를 위한 2027 국제 행사 {#2027 .section-title}
-
-2027년, 발달장애 음악가들이 함께 배우고 연주하는 국제 행사를 기획하고 알리고 있습니다.
-
-- 개인 및 그룹 레슨을 포함한 마스터클래스
-- 함께 열 지역사회 행사 (검토 중)
-
-날짜, 장소, 등록 방법은 아직 준비 중입니다. 소식을 가장 먼저 받으시려면 이메일로 연락해 주세요.
-
-[행사 소식 받기](mailto:info@thisabilitynetwork.com?subject=2027%20International%20Event)
-{.tao-event-updates}
-
-[2027 행사 자세히 보기](/ko/events/2027-international-event/)
 {.tao-program-detail}
 {{< /tao-program-copy >}}
 {{< /tao-program >}}
