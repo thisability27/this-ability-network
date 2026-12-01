@@ -49,6 +49,25 @@ We bring together musicians of all abilities in an inclusive, collaborative spac
 Our members play strings, winds, piano, and more, side by side. Rehearsals and concerts are built around what each musician can do and brings to the group.
 {{< /tao-split >}}
 
+{{< tao-program class="tao-event" >}}
+{{< tao-program-copy >}}
+### 2027 International Event for Musicians with Developmental Disabilities {#2027 .section-title}
+
+We are planning and promoting an international event in 2027 that brings musicians with developmental disabilities together to learn and perform.
+
+- Master classes, including private and group lessons
+- Community events alongside, which we are exploring
+
+Dates, location, and registration are still being planned. Write to us to get updates first.
+
+[Get event updates](mailto:info@thisabilitynetwork.com?subject=2027%20International%20Event)
+{.tao-event-updates}
+
+[View 2027 event details](/en/events/2027-international-event/)
+{.tao-program-detail}
+{{< /tao-program-copy >}}
+{{< /tao-program >}}
+
 {{< tao-program >}}
 {{< tao-program-copy >}}
 ### Concerts that give back {#concerts .section-title}
@@ -92,25 +111,6 @@ Presented at Calvary Faith Church in support of Children’s Hospital Los Angele
 
 {{< tao-program-copy >}}
 [View all events](/en/events/)
-{.tao-program-detail}
-{{< /tao-program-copy >}}
-{{< /tao-program >}}
-
-{{< tao-program class="tao-event" >}}
-{{< tao-program-copy >}}
-### 2027 International Event for Musicians with Developmental Disabilities {#2027 .section-title}
-
-We are planning and promoting an international event in 2027 that brings musicians with developmental disabilities together to learn and perform.
-
-- Master classes, including private and group lessons
-- Community events alongside, which we are exploring
-
-Dates, location, and registration are still being planned. Write to us to get updates first.
-
-[Get event updates](mailto:info@thisabilitynetwork.com?subject=2027%20International%20Event)
-{.tao-event-updates}
-
-[View 2027 event details](/en/events/2027-international-event/)
 {.tao-program-detail}
 {{< /tao-program-copy >}}
 {{< /tao-program >}}
