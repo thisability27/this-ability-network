@@ -13,7 +13,9 @@
       var target = new URL({{ .Permalink }}, location.href);
       var saved = null;
       try { saved = localStorage.getItem('tao-lang'); } catch (e) {}
-      if (saved === 'ko') target.pathname = target.pathname.replace(/\/en\/$/, '/ko/');
+      var preferred = (navigator.language || '').toLowerCase().split('-')[0];
+      var language = saved === 'ko' || saved === 'en' ? saved : preferred;
+      if (language === 'ko') target.pathname = target.pathname.replace(/\/en\/$/, '/ko/');
       if (location.search) target.search = location.search;
       if (location.hash) target.hash = location.hash;
       location.replace(target.href);
