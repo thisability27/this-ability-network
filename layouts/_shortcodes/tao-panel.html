@@ -1,6 +1,6 @@
-<div class="tao-panel not-prose">
-  {{ partial "tao-home-gallery-item.html" (dict "id" "tao-home-panel-gallery" "imageClass" "tao-panel-logo" "src" (strings.TrimPrefix "/" (.Get "logo") | relURL) "alt" (.Get "alt") "caption" (.Get "caption") "width" (.Get "width" | default 360) "height" (.Get "height" | default 506) "asset" (strings.TrimPrefix "/assets/" (.Get "logo")) "padding" (.Get "thumbnailPadding") "background" (.Get "thumbnailBackground")) }}
-  <div class="tao-panel-body">
+<div class="not-prose" data-tao-panel>
+  {{ partial "tao-home-gallery-item.html" (dict "id" "tao-home-panel-gallery" "imageHook" "tao-panel-logo" "src" (strings.TrimPrefix "/" (.Get "logo") | relURL) "alt" (.Get "alt") "caption" (.Get "caption") "width" (.Get "width" | default 360) "height" (.Get "height" | default 506) "asset" (strings.TrimPrefix "/assets/" (.Get "logo")) "padding" (.Get "thumbnailPadding") "background" (.Get "thumbnailBackground")) }}
+  <div data-tao-panel-body>
     {{ .Inner | .Page.RenderString (dict "display" "block") }}
   </div>
 </div>

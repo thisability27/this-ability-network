@@ -13,7 +13,9 @@ menus:
       tao_column: countries
 ---
 
-Find events and information for each country.
+Use this page to find This Ability Network events and local information by country.
+
+The United States page lists concerts and fundraisers in Los Angeles, where the network is based. The Korea page shares local announcements and event dates as they are confirmed. Each page also notes the status of local policy information.
 
 - [United States](./united-states/)
 - [Korea](./south-korea/)

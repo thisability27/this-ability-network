@@ -157,8 +157,15 @@
       change.removedNodes.forEach(function (node) {
         if (node !== activeViewer?.dialog) return;
         var entry = activeViewer.entry;
+        var trigger = viewerEntries.get(entry);
         activeViewer = null;
-        if (history.state?.taoPhotoViewer === entry) history.back();
+        var restoreFocus = function () { if (trigger?.isConnected) trigger.focus({ preventScroll: true }); };
+        if (history.state?.taoPhotoViewer === entry) {
+          window.addEventListener('popstate', function () { setTimeout(restoreFocus, 0); }, { once: true });
+          history.back();
+        } else {
+          restoreFocus();
+        }
       });
 
       change.addedNodes.forEach(function (dialog) {

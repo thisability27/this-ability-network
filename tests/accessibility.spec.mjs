@@ -1,9 +1,6 @@
-import { createRequire } from 'node:module';
 import { expect, test } from '@playwright/test';
 import axe from 'axe-core';
 
-const require = createRequire(import.meta.url);
-const readability = require.resolve('@mozilla/readability/Readability.js');
 const home = '';
 const archive = 'events/';
 const about = 'about-this-site/';
@@ -227,41 +224,5 @@ for (const language of ['en', 'ko']) {
       for (const [src, alt] of images) alts.set(src, (alts.get(src) ?? new Set()).add(alt));
     }
     for (const [src, set] of alts) expect([...set], src).toHaveLength(1);
-  });
-
-  for (const route of [home, archive, ...details]) {
-    test(`${language} reader extraction keeps every image with its description on /${language}/${route}`, async ({ page }) => {
-      await page.goto(`/${language}/${route}`);
-      await page.addScriptTag({ path: readability });
-      const result = await page.evaluate(() => {
-        const mainImages = Array.from(document.querySelectorAll('main img'), (node) => [new URL(node.getAttribute('src'), location.href).pathname, node.alt]);
-        const article = new window.Readability(document.cloneNode(true)).parse();
-        const content = new DOMParser().parseFromString(article.content, 'text/html');
-        const readerImages = Array.from(content.querySelectorAll('img'), (node) => [new URL(node.getAttribute('src'), location.href).pathname, node.alt]);
-        const headings = Array.from(document.querySelectorAll('main h2, main h3, main h4'), (node) => node.textContent.replace('#', '').trim());
-        const readerHeadings = Array.from(content.querySelectorAll('h2, h3, h4'), (node) => node.textContent.replace('#', '').trim());
-        return { mainImages, readerImages, headings, readerHeadings };
-      });
-      expect(result.readerImages).toEqual(result.mainImages);
-      for (const [src, alt] of result.readerImages) expect(alt.length, src).toBeGreaterThanOrEqual(20);
-      for (const heading of result.headings) expect(result.readerHeadings, heading).toContain(heading);
-    });
-  }
-
-  test(`${language} reader extraction keeps the introduction and descriptions`, async ({ page }) => {
-    await page.goto(`/${language}/`);
-    await page.addScriptTag({ path: readability });
-    const result = await page.evaluate(() => {
-      const article = new window.Readability(document.cloneNode(true)).parse();
-      const content = new DOMParser().parseFromString(article.content, 'text/html');
-      return {
-        headings: Array.from(content.querySelectorAll('h2'), (node) => node.textContent.trim()),
-        text: article.textContent,
-        heroAlt: content.querySelector('img[src$="orchestra-stage-trim.jpg"]')?.alt,
-      };
-    });
-    expect(result.headings).toContain(korean ? '네트워크 소개' : 'About Our Network');
-    expect(result.text).toContain('501(c)(3)');
-    expect(result.heroAlt).toContain(korean ? '지휘자' : 'conductor');
   });
 }

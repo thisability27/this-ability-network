@@ -1,0 +1,9 @@
+{{- $image := strings.TrimPrefix "/" (.Get "image") | relURL -}}
+<div class="tao-hero hx:grid hx:sm:max-lg:grid-cols-2 hx:max-sm:grid-cols-1 hx:gap-4 hx:w-full not-prose">
+  <div class="hx:w-full">
+    {{ .Inner }}
+  </div>
+  <div class="hx:mx-auto">
+    <a href="{{ $image }}"><img src="{{ $image }}" width="{{ .Get "imageWidth" }}" height="{{ .Get "imageHeight" }}" alt="{{ .Get "imageTitle" }}"></a>
+  </div>
+</div>

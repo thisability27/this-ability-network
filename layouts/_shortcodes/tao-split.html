@@ -1,6 +1,6 @@
-<div class="tao-split not-prose">
-  {{ partial "tao-home-gallery-item.html" (dict "id" "tao-home-split-gallery" "imageClass" "tao-split-image" "src" (strings.TrimPrefix "/" (.Get "image") | relURL) "alt" (.Get "alt") "caption" (.Get "caption") "width" (.Get "width" | default 1000) "height" (.Get "height" | default 750)) }}
-  <div class="tao-split-body">
+<div class="not-prose" data-tao-split>
+  {{ partial "tao-home-gallery-item.html" (dict "id" "tao-home-split-gallery" "imageHook" "tao-split-image" "src" (strings.TrimPrefix "/" (.Get "image") | relURL) "alt" (.Get "alt") "caption" (.Get "caption") "width" (.Get "width" | default 1000) "height" (.Get "height" | default 750)) }}
+  <div data-tao-split-body>
     {{ .Inner | .Page.RenderString (dict "display" "block") }}
   </div>
 </div>

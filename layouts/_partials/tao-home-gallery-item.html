@@ -19,7 +19,7 @@
   <figure{{ with .id }} id="{{ . }}" data-pswp-gallery="#{{ . }}"{{ end }}{{ with .figureClass }} class="{{ . }}"{{ end }}>
     <a class="tao-photo-preview{{ if $background }} tao-photo-frame{{ end }}"{{ with $background }} style="--tao-thumb-background: {{ . | safeCSS }}"{{ end }} href="{{ $src }}" data-pswp-width="{{ $width }}" data-pswp-height="{{ $height }}" aria-label="{{ T "tao-photo-open" }}: {{ .caption }}">
 {{- end }}
-      <img{{ with .imageClass }} class="{{ . }}"{{ end }} src="{{ $src }}"{{ with .darkSrc }} data-tao-dark-src="{{ . }}"{{ end }} alt="{{ .alt }}" width="{{ $width }}" height="{{ $height }}" loading="lazy" decoding="async">
+      <img{{ with .imageHook }} {{ printf "data-%s" . | safeHTMLAttr }}{{ end }}{{ with .imageClass }} class="{{ . }}"{{ end }} src="{{ $src }}"{{ with .darkSrc }} data-tao-dark-src="{{ . }}"{{ end }} alt="{{ .alt }}" width="{{ $width }}" height="{{ $height }}" loading="lazy" decoding="async">
 {{- if $gallery }}
     </a>
     {{- with .brand }}<span class="tao-about-wordmark" lang="en">{{ . }}</span>{{ end }}
