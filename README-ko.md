@@ -38,6 +38,20 @@ hugo server --bind 127.0.0.1 --port 8774
 
 `hugo --panicOnWarning`으로 영어와 한국어 페이지를 `public/`에 빌드합니다. 변경이 `main`에 반영되면 GitHub Actions에서 같은 명령으로 빌드해 GitHub Pages에 배포합니다.
 
+## Optimization
+
+릴리스 태그 배포 후 GitHub Actions가 한영 홈페이지를 측정합니다. 결과 이미지는 첫 실행이 성공한 뒤 표시되며, 전체 보고서는 [배포 워크플로 아티팩트](https://github.com/thisability27/this-ability-network/actions/workflows/pages.yaml)에서 받을 수 있습니다. `github-pages` 환경에서 `v*.*.*` 릴리스 태그의 배포를 허용해야 합니다.
+
+### 영어
+
+![영어 모바일 Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-en-mobile.svg)
+![영어 데스크톱 Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-en-desktop.svg)
+
+### 한국어
+
+![한국어 모바일 Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-ko-mobile.svg)
+![한국어 데스크톱 Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-ko-desktop.svg)
+
 ## 변경 기록과 버전
 
 Changesets를 사용해 변경 내용을 한글로 기록합니다. 버전별 변경 사항은 [변경 기록](CHANGELOG.md)에서 확인할 수 있습니다.
