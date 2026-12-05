@@ -96,3 +96,9 @@ Use Changesets to record changes in Korean. See [the changelog](/CHANGELOG.md) f
 ## Accessibility
 
 See the [accessibility testing guide](/docs/ACCESSIBILITY-en.md) for local checks and the manual screen reader checklist.
+
+## License
+
+The site implementation and related technical documentation authored by This Ability Network are available under the [MIT License](../LICENSE.md). This includes Hugo templates, stylesheets, scripts, and build and CI configuration.
+
+The MIT License excludes branding such as the organization name and logos, published site copy, concert photos, and posters. Those materials are subject to the terms of their respective rights holders. Third-party dependencies and materials, including Hextra and fonts, retain their own licenses.
