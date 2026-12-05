@@ -102,3 +102,36 @@ Changesets를 사용해 변경 내용을 한글로 기록합니다. 버전별 �
 This Ability Network가 작성한 사이트 구현 코드와 관련 기술 문서에는 [MIT 라이선스](../LICENSE.md)를 적용합니다. Hugo 템플릿, 스타일시트, 스크립트, 빌드 및 CI 설정이 포함됩니다.
 
 기관명과 로고 등 브랜드 자산, 사이트에 게시하는 글, 공연 사진과 포스터는 MIT 적용 범위에서 제외합니다. 해당 자료의 이용 조건은 각 권리자의 고지를 따릅니다. Hextra와 글꼴을 포함한 외부 의존성 및 자료에는 각자의 라이선스가 적용됩니다.
+
+`LICENSE.md`에는 표준 MIT 문구만 둡니다. 적용 범위와 제외 자료는 이 절의 설명을 따르므로, 저장소의 파일을 다시 사용할 때는 함께 확인해 주세요.
+
+다음 템플릿은 [Hextra](https://github.com/imfing/hextra) v0.13.0을 바탕으로 수정했습니다: [`layouts/_partials/navbar.html`](../layouts/_partials/navbar.html), [`layouts/hextra-home.html`](../layouts/hextra-home.html), [`preview-overrides/layouts/_partials/navbar.html`](../preview-overrides/layouts/_partials/navbar.html). Hextra에서 가져온 부분에는 아래 저작권 및 라이선스 고지가 적용됩니다.
+
+<details>
+<summary>Hextra 라이선스 고지</summary>
+
+```text
+MIT License
+
+Copyright (c) 2023 Xin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
