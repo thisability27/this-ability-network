@@ -43,7 +43,7 @@ const updated = languages.map((locale) => {
     const images = devices.map((device) => {
       const name = `lighthouse-${language}-${device}`;
       const alt = `Lighthouse ${language.toUpperCase()} · ${deviceLabels[locale][device]}`;
-      return `<img width="397" alt="${alt}" src="https://raw.githubusercontent.com/thisability27/this-ability-network/${imageRevision}/${name}.svg">`;
+      return `<img width="420" alt="${alt}" src="https://raw.githubusercontent.com/thisability27/this-ability-network/${imageRevision}/${name}.svg">`;
     });
     const gallery = ['<table>', '  <tr>', ...images.map((image) => `    <td>${image}</td>`), '  </tr>', '</table>'].join('\n');
     const rows = reports.get(language).map(({ device, scores, lcp }) =>
