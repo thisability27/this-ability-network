@@ -49,7 +49,7 @@ block = true
 title = true
 
 [params.navbar.logo]
-path = 'assets/image/network-logo-mark.png'
+path = 'assets/image/network-logo-mark-105.webp'
 width = 35
 height = 35
 
