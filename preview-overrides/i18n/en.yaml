@@ -36,3 +36,6 @@ tao-footer-upcoming: "Upcoming Events"
 tao-footer-past: "Past Events"
 tao-footer-upcoming-id: "upcoming"
 tao-footer-past-id: "past-performances"
+
+tao-tab-events: "Events"
+tao-tab-countries: "Countries"
