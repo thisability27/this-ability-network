@@ -46,8 +46,12 @@ hugo server --bind 127.0.0.1 --port 8774
 
 <!-- lighthouse:en -->
 
-<img width="397" alt="Lighthouse EN · 모바일" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-en-mobile.svg">
-<img width="397" alt="Lighthouse EN · 데스크톱" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-en-desktop.svg">
+<table>
+  <tr>
+    <td><img width="397" alt="Lighthouse EN · 모바일" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-en-mobile.svg"></td>
+    <td><img width="397" alt="Lighthouse EN · 데스크톱" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-en-desktop.svg"></td>
+  </tr>
+</table>
 
 | 기기 | 성능 | 접근성 | 권장사항 | 검색엔진 최적화 | LCP |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -60,8 +64,12 @@ hugo server --bind 127.0.0.1 --port 8774
 
 <!-- lighthouse:ko -->
 
-<img width="397" alt="Lighthouse KO · 모바일" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-ko-mobile.svg">
-<img width="397" alt="Lighthouse KO · 데스크톱" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-ko-desktop.svg">
+<table>
+  <tr>
+    <td><img width="397" alt="Lighthouse KO · 모바일" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-ko-mobile.svg"></td>
+    <td><img width="397" alt="Lighthouse KO · 데스크톱" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-ko-desktop.svg"></td>
+  </tr>
+</table>
 
 | 기기 | 성능 | 접근성 | 권장사항 | 검색엔진 최적화 | LCP |
 | --- | ---: | ---: | ---: | ---: | ---: |

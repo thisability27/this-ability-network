@@ -45,11 +45,12 @@ const updated = languages.map((locale) => {
       const alt = `Lighthouse ${language.toUpperCase()} · ${deviceLabels[locale][device]}`;
       return `<img width="397" alt="${alt}" src="https://raw.githubusercontent.com/thisability27/this-ability-network/${imageRevision}/${name}.svg">`;
     });
+    const gallery = ['<table>', '  <tr>', ...images.map((image) => `    <td>${image}</td>`), '  </tr>', '</table>'].join('\n');
     const rows = reports.get(language).map(({ device, scores, lcp }) =>
       [deviceLabels[locale][device], ...scores, lcp + (locale === 'ko' ? '초' : ' s')].join(' | '));
     const table = [labels[locale].join(' | '), '--- | ---: | ---: | ---: | ---: | ---:', ...rows]
       .map((row) => `| ${row} |`).join('\n');
-    content = content.replace(region, (_, start, end) => `${start}\n\n${images.join('\n')}\n\n${table}\n\n${end}`);
+    content = content.replace(region, (_, start, end) => `${start}\n\n${gallery}\n\n${table}\n\n${end}`);
   }
   return { path, content };
 });
