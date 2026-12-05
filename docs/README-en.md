@@ -7,12 +7,12 @@
   <img width="220" src="https://raw.githubusercontent.com/thisability27/this-ability-network/main/assets/image/network-logo-light.png" alt="This Ability Network logo" />
 </picture>
 
-[![Hugo 0.170.1](https://img.shields.io/badge/Hugo-0.170.1-FF4088?logo=hugo&logoColor=white)](.github/workflows/pages.yaml)
-[![Hextra 0.13.0](https://img.shields.io/badge/Hextra-0.13.0-525DDC)](go.mod)
-[![Go 1.27.3](https://img.shields.io/badge/Go-1.27.3-007A96?logo=go&logoColor=white)](go.mod)
-[![GitHub Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](.github/workflows/pages.yaml)
+[![Hugo 0.170.1](https://img.shields.io/badge/Hugo-0.170.1-FF4088?logo=hugo&logoColor=white)](/.github/workflows/pages.yaml)
+[![Hextra 0.13.0](https://img.shields.io/badge/Hextra-0.13.0-525DDC)](/go.mod)
+[![Go 1.27.3](https://img.shields.io/badge/Go-1.27.3-007A96?logo=go&logoColor=white)](/go.mod)
+[![GitHub Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](/.github/workflows/pages.yaml)
 
-**[English](README-en.md)** · [한국어](README-ko.md)
+**[English](/docs/README-en.md)** · [한국어](/docs/README-ko.md)
 
 This bilingual brand site introduces This Ability Network, a Los Angeles nonprofit, and its main program, This Ability Orchestra. It shares the orchestra’s performances, upcoming events, and ways to get involved.
 
@@ -80,7 +80,7 @@ GitHub Actions measures the deployed English and Korean homepages after each rel
 
 ## Changelog and Versioning
 
-Use Changesets to record changes in Korean. See [the changelog](CHANGELOG.md) for release notes.
+Use Changesets to record changes in Korean. See [the changelog](/CHANGELOG.md) for release notes.
 
 1. Run `npm ci` to install the versioning tools.
 2. For each change, run `npm run changeset` and select the appropriate `patch`, `minor`, or `major` bump.
@@ -89,4 +89,4 @@ Use Changesets to record changes in Korean. See [the changelog](CHANGELOG.md) fo
 
 ## Accessibility
 
-See the [accessibility testing guide](docs/accessibility-en.md) for local checks and the manual screen reader checklist.
+See the [accessibility testing guide](/docs/accessibility-en.md) for local checks and the manual screen reader checklist.

@@ -1,6 +1,6 @@
 # Security Policy
 
-**[English](SECURITY-en.md)** · [한국어](SECURITY-ko.md)
+**[English](/docs/SECURITY-en.md)** · [한국어](/docs/SECURITY-ko.md)
 
 ## Supported versions
 

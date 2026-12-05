@@ -125,7 +125,7 @@ jobs:
           git fetch origin refs/heads/main
           git switch --detach FETCH_HEAD
           node "$RUNNER_TEMP/update-lighthouse-readme.mjs" "$RUNNER_TEMP/lighthouse" "$image_revision"
-          git add -- README-en.md README-ko.md
+          git add -- docs/README-en.md docs/README-ko.md
           if ! git diff --cached --quiet; then
             git commit -m "docs(seo): ${GITHUB_REF_NAME} Lighthouse 표 갱신"
           fi

@@ -1,1 +1,1 @@
-SECURITY-en.md
+docs/SECURITY-en.md
