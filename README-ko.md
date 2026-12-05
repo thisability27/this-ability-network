@@ -40,28 +40,43 @@ hugo server --bind 127.0.0.1 --port 8774
 
 ## Optimization
 
-릴리스 태그 배포 후 GitHub Actions가 한영 홈페이지를 측정합니다. 결과 이미지는 첫 실행이 성공한 뒤 표시되며, 전체 보고서는 [배포 워크플로 아티팩트](https://github.com/thisability27/this-ability-network/actions/workflows/pages.yaml)에서 받을 수 있습니다. `github-pages` 환경에서 `v*.*.*` 릴리스 태그의 배포를 허용해야 합니다.
-
-### PageSpeed Insights 기준 측정
-
-한국어 홈(`/ko/`)을 2026년 12월 5일 19:56 KST에 측정했습니다. Lighthouse 13.6.0 실험실 결과이며, PageSpeed Insights에 실사용자 데이터는 표시되지 않았습니다.
-
-| 기기 | 성능 | 접근성 | 권장사항 | 검색엔진 최적화 | LCP | 에이전트형 브라우징 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 모바일 | 73 | 100 | 100 | 100 | 7.1초 | 2/2 |
-| 데스크톱 | 94 | 100 | 100 | 100 | 1.5초 | 2/2 |
-
-[모바일 이미지 전송과 LCP 개선](https://github.com/thisability27/this-ability-network/issues/34)에서 후속 작업을 추적합니다.
+릴리스 태그 배포 후 GitHub Actions가 한영 홈페이지를 측정합니다. 아래 이미지와 표는 최근에 게시한 릴리스 측정값입니다. 전체 보고서는 [배포 워크플로 아티팩트](https://github.com/thisability27/this-ability-network/actions/workflows/pages.yaml)에서 받을 수 있습니다. `github-pages` 환경에서 `v*.*.*` 릴리스 태그의 배포를 허용해야 합니다.
 
 ### 영어
 
-![영어 모바일 Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-en-mobile.svg)
-![영어 데스크톱 Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-en-desktop.svg)
+<!-- lighthouse:en -->
+
+<table>
+  <tr>
+    <td><img width="397" alt="Lighthouse EN · 모바일" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-en-mobile.svg"></td>
+    <td><img width="397" alt="Lighthouse EN · 데스크톱" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-en-desktop.svg"></td>
+  </tr>
+</table>
+
+| 기기 | 성능 | 접근성 | 권장사항 | 검색엔진 최적화 | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 모바일 | 98 | 100 | 100 | 100 | 2.16초 |
+| 데스크톱 | 100 | 100 | 100 | 100 | 0.44초 |
+
+<!-- /lighthouse:en -->
 
 ### 한국어
 
-![한국어 모바일 Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-ko-mobile.svg)
-![한국어 데스크톱 Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-ko-desktop.svg)
+<!-- lighthouse:ko -->
+
+<table>
+  <tr>
+    <td><img width="397" alt="Lighthouse KO · 모바일" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-ko-mobile.svg"></td>
+    <td><img width="397" alt="Lighthouse KO · 데스크톱" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-ko-desktop.svg"></td>
+  </tr>
+</table>
+
+| 기기 | 성능 | 접근성 | 권장사항 | 검색엔진 최적화 | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 모바일 | 98 | 100 | 100 | 100 | 2.04초 |
+| 데스크톱 | 100 | 100 | 100 | 100 | 0.46초 |
+
+<!-- /lighthouse:ko -->
 
 ## 변경 기록과 버전
 
