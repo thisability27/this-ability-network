@@ -101,8 +101,11 @@ jobs:
         with:
           name: lighthouse-${{ github.ref_name }}
           path: ${{ runner.temp }}/lighthouse
-      - name: Publish README images
+      - name: Publish README images and tables
         run: |
+          cp scripts/update-lighthouse-readme.mjs "$RUNNER_TEMP/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if git ls-remote --exit-code origin refs/heads/lighthouse-results; then
             git fetch origin refs/heads/lighthouse-results
             git switch --detach FETCH_HEAD
@@ -113,8 +116,15 @@ jobs:
           fi
           cp "$RUNNER_TEMP"/lighthouse/*.svg .
           git add -- lighthouse-*.svg
-          if git diff --cached --quiet; then exit 0; fi
-          git -c user.name='github-actions[bot]' \
-            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -m "chore(seo): ${GITHUB_REF_NAME} Lighthouse 결과 갱신"
-          git push origin HEAD:refs/heads/lighthouse-results
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(seo): ${GITHUB_REF_NAME} Lighthouse 이미지 갱신"
+          fi
+          image_revision=$(git rev-parse HEAD)
+          git fetch origin refs/heads/main
+          git switch --detach FETCH_HEAD
+          node "$RUNNER_TEMP/update-lighthouse-readme.mjs" "$RUNNER_TEMP/lighthouse" "$image_revision"
+          git add -- README-en.md README-ko.md
+          if ! git diff --cached --quiet; then
+            git commit -m "docs(seo): ${GITHUB_REF_NAME} Lighthouse 표 갱신"
+          fi
+          git push --atomic origin "$image_revision:refs/heads/lighthouse-results" HEAD:refs/heads/main

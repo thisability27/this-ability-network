@@ -40,28 +40,35 @@ Run `hugo --panicOnWarning` to build the English and Korean pages into `public/`
 
 ## Optimization
 
-GitHub Actions measures the deployed English and Korean homepages after each release tag. The cards appear after the first successful run. Full reports are available in the [deployment workflow artifacts](https://github.com/thisability27/this-ability-network/actions/workflows/pages.yaml). The `github-pages` environment must allow release tags matching `v*.*.*`.
-
-### PageSpeed Insights baseline
-
-Korean homepage (`/ko/`), measured on December 5, 2026 at 19:56 KST. These are lab results from Lighthouse 13.6.0. PageSpeed Insights showed no field data.
-
-| Device | Performance | Accessibility | Best Practices | SEO | LCP | Agentic browsing |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mobile | 73 | 100 | 100 | 100 | 7.1 s | 2/2 |
-| Desktop | 94 | 100 | 100 | 100 | 1.5 s | 2/2 |
-
-Track [mobile image delivery and LCP](https://github.com/thisability27/this-ability-network/issues/34) for follow-up.
+GitHub Actions measures the deployed English and Korean homepages after each release tag. The images and tables below show the latest published release audit. Full reports are available in the [deployment workflow artifacts](https://github.com/thisability27/this-ability-network/actions/workflows/pages.yaml). The `github-pages` environment must allow release tags matching `v*.*.*`.
 
 ### English
 
-![English Mobile Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-en-mobile.svg)
-![English Desktop Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-en-desktop.svg)
+<!-- lighthouse:en -->
+
+<img width="397" alt="Lighthouse EN · Mobile" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-en-mobile.svg">
+<img width="397" alt="Lighthouse EN · Desktop" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-en-desktop.svg">
+
+| Device | Performance | Accessibility | Best Practices | SEO | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 98 | 100 | 100 | 100 | 2.16 s |
+| Desktop | 100 | 100 | 100 | 100 | 0.44 s |
+
+<!-- /lighthouse:en -->
 
 ### Korean
 
-![Korean Mobile Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-ko-mobile.svg)
-![Korean Desktop Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-ko-desktop.svg)
+<!-- lighthouse:ko -->
+
+<img width="397" alt="Lighthouse KO · Mobile" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-ko-mobile.svg">
+<img width="397" alt="Lighthouse KO · Desktop" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-ko-desktop.svg">
+
+| Device | Performance | Accessibility | Best Practices | SEO | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 98 | 100 | 100 | 100 | 2.04 s |
+| Desktop | 100 | 100 | 100 | 100 | 0.46 s |
+
+<!-- /lighthouse:ko -->
 
 ## Changelog and Versioning
 
