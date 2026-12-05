@@ -667,6 +667,18 @@ main a[href$="?subject=2027%20International%20Event"] {
   padding: .75rem clamp(1rem, 4vw, 2.5rem) calc(4.5rem + env(safe-area-inset-bottom));
 }
 
+.tao-footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+.tao-footer-legal a {
+  color: var(--tao-navy);
+  font-weight: 650;
+  text-decoration: underline;
+}
+
 @media (max-width: 767px) {
   .tao-footer-menu .tao-footer-menu-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tao-footer-legal {
