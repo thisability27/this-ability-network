@@ -30,6 +30,17 @@ Hextra 패키지가 업데이트되어도 저장소 수정 없이 적용되는 �
 - 마크다운에서 원시 HTML을 켜지 않습니다. HTML이 필요한 요소는 shortcode로 만듭니다.
 - Hextra 업데이트 절차: `hugo mod get -u github.com/imfing/hextra`로 올린 뒤 오버라이드 파일과 내부 클래스 목록을 확인하고, 영문과 한글 페이지를 모두 열어 비교합니다.
 
+## Preview 덮어쓰기 관리
+
+`preview-overrides/`의 파일은 `/preview/` 빌드에서 같은 경로의 운영 파일을 통째로 대신합니다. 마운트는 `config/preview/hugo.toml`에 있습니다.
+
+- 운영 파일을 고치기 전에 `preview-overrides/`에 같은 경로의 파일이 있는지 확인합니다. 있으면 운영의 수정이 preview에 자동으로 반영되지 않고, 빌드 오류도 나지 않습니다.
+- 양쪽에 필요한 수정은 두 파일을 함께 고칩니다. 한쪽에만 필요한 수정이면 변경 설명에 적용 범위를 적습니다.
+- 홈은 `content/_index.{en,ko}.md`와 `preview-overrides/content/_index.{en,ko}.md`가 쌍입니다. 영어 preview 홈도 운영 홈의 사본이므로 함께 확인합니다.
+- 덮어쓰기 파일과 운영 파일의 차이는 의도한 것만 남깁니다. 수정한 뒤 `diff`로 두 파일을 비교합니다.
+- 새 덮어쓰기는 꼭 필요할 때만 만듭니다. `assets/` 파일을 새로 덮어쓰면 `config/preview/hugo.toml`의 운영 `assets` 마운트 제외 목록(`files`)에도 추가합니다.
+- preview 변경을 운영에 반영할 때는 운영 파일로 옮긴 뒤 필요 없어진 덮어쓰기 파일과 제외 항목을 지웁니다.
+
 ## 디자인
 
 ### 메뉴와 푸터의 이름
