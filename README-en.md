@@ -48,8 +48,8 @@ GitHub Actions measures the deployed English and Korean homepages after each rel
 
 <table>
   <tr>
-    <td><img width="397" alt="Lighthouse EN · Mobile" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-en-mobile.svg"></td>
-    <td><img width="397" alt="Lighthouse EN · Desktop" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-en-desktop.svg"></td>
+    <td><img width="420" alt="Lighthouse EN · Mobile" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-en-mobile.svg"></td>
+    <td><img width="420" alt="Lighthouse EN · Desktop" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-en-desktop.svg"></td>
   </tr>
 </table>
 
@@ -66,8 +66,8 @@ GitHub Actions measures the deployed English and Korean homepages after each rel
 
 <table>
   <tr>
-    <td><img width="397" alt="Lighthouse KO · Mobile" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-ko-mobile.svg"></td>
-    <td><img width="397" alt="Lighthouse KO · Desktop" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-ko-desktop.svg"></td>
+    <td><img width="420" alt="Lighthouse KO · Mobile" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-ko-mobile.svg"></td>
+    <td><img width="420" alt="Lighthouse KO · Desktop" src="https://raw.githubusercontent.com/thisability27/this-ability-network/9945c4337e154c7d4de6f82afdbd1da490027130/lighthouse-ko-desktop.svg"></td>
   </tr>
 </table>
 
