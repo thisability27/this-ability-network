@@ -2,6 +2,13 @@ baseURL = 'https://this.ability-net.work/'
 title = 'This Ability Network'
 defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = true
+enableRobotsTXT = true
+enableGitInfo = true
+
+[frontmatter]
+lastmod = ['lastmod', ':git']
+
+[taxonomies]
 
 [languages.en]
 weight = 1
