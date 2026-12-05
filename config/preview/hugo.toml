@@ -18,6 +18,7 @@ target = "assets"
 [[module.mounts]]
 source = "assets"
 target = "assets"
+files = ["! css/custom.css", "! js/tao/mega-menu.js"]
 
 [[module.mounts]]
 source = "preview-overrides/content"
