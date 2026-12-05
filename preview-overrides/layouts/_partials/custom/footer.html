@@ -7,6 +7,7 @@
   </div>
 </nav>
 <div class="tao-footer tao-footer-legal hextra-max-footer-width">{{ T "tao-footer-copyright" }}</div>
+{{ partial "tao-consent.html" .context }}
 {{- with .context.Site.GetPage "countries/south-korea" }}
 <div class="tao-cta-widget">
   <a class="tao-floating-cta" href="{{ .RelPermalink }}#apply">{{ T "tao-korea-join" }}</a>
