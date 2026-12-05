@@ -1,6 +1,6 @@
 # 접근성 검증
 
-[English](accessibility-en.md) · **[한국어](accessibility-ko.md)**
+[English](ACCESSIBILITY-en.md) · **[한국어](ACCESSIBILITY-ko.md)**
 
 ## 자동 검사
 

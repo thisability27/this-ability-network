@@ -9,7 +9,7 @@ permissions:
 jobs:
   accessibility:
     name: Test English and Korean accessibility
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 12
     steps:
       - name: Check out repository
@@ -27,12 +27,12 @@ jobs:
           cache: npm
       - name: Install Hugo
         run: |
-          archive=hugo_0.170.1_linux-amd64.tar.gz
+          archive=hugo_0.170.1_linux-arm64.tar.gz
           cd "$RUNNER_TEMP"
           curl --fail --silent --show-error --location --retry 3 \
             "https://github.com/gohugoio/hugo/releases/download/v0.170.1/$archive" \
             --output "$archive"
-          echo "841a5462853aefc9942e4de1e8a5d75584b6a5181941e6ad3f1d745190e03cd8  $archive" | sha256sum --check
+          echo "6f57f13bc47c000c0d36c7f5a446d6c06f7956d8e102cc2a13735e0c0225b2d2  $archive" | sha256sum --check
           tar -xzf "$archive" hugo
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Install dependencies

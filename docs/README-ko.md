@@ -38,6 +38,12 @@ hugo server --bind 127.0.0.1 --port 8774
 
 `hugo --panicOnWarning`으로 영어와 한국어 페이지를 `public/`에 빌드합니다. 변경이 `main`에 반영되면 GitHub Actions에서 같은 명령으로 빌드해 GitHub Pages에 배포합니다.
 
+## 지속성
+
+CI의 전력 효율을 고려해 GitHub Actions의 `ubuntu-26.04-arm` 러너를 선택했습니다. 사이트 빌드, Pages 게시, 릴리스 Lighthouse 측정, 수동 접근성 검사에 이 ARM64 러너를 사용합니다. GitHub는 일부 클라우드 작업에서 ARM 서버의 전력 효율 이점을 소개합니다. 이 저장소의 작업별 에너지 소비량과 탄소 배출량은 아직 측정하지 않았습니다.
+
+[GitHub ARM64 러너 발표](https://github.blog/news-insights/product-news/arm64-on-github-actions-powering-faster-more-efficient-build-systems/) · [GitHub 호스팅 러너 사양](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) · [GitHub 에너지 효율 연구](https://github.blog/news-insights/research/developers-want-more-efficient-software-heres-what-over-1000-github-users-told-us-they-need/)
+
 ## Optimization
 
 릴리스 태그 배포 후 GitHub Actions가 한영 홈페이지를 측정합니다. 아래 이미지와 표는 최근에 게시한 릴리스 측정값입니다. 전체 보고서는 [배포 워크플로 아티팩트](https://github.com/thisability27/this-ability-network/actions/workflows/pages.yaml)에서 받을 수 있습니다. `github-pages` 환경에서 `v*.*.*` 릴리스 태그의 배포를 허용해야 합니다.
@@ -89,4 +95,4 @@ Changesets를 사용해 변경 내용을 한글로 기록합니다. 버전별 �
 
 ## 접근성
 
-로컬 검사 명령과 화면 낭독 검증 항목은 [접근성 검증 안내](/docs/accessibility-ko.md)에서 확인할 수 있습니다.
+로컬 검사 명령과 화면 낭독 검증 항목은 [접근성 검증 안내](/docs/ACCESSIBILITY-ko.md)에서 확인할 수 있습니다.

@@ -1,1 +1,0 @@
-docs/accessibility-en.md

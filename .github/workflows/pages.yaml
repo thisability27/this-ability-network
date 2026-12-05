@@ -17,7 +17,7 @@ concurrency:
 jobs:
   package:
     name: Build Hugo site
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-arm
     permissions:
       contents: read
     steps:
@@ -41,12 +41,12 @@ jobs:
           node-version: '24'
       - name: Install Hugo
         run: |
-          archive=hugo_0.170.1_linux-amd64.tar.gz
+          archive=hugo_0.170.1_linux-arm64.tar.gz
           cd "$RUNNER_TEMP"
           curl --fail --silent --show-error --location --retry 3 \
             "https://github.com/gohugoio/hugo/releases/download/v0.170.1/$archive" \
             --output "$archive"
-          echo "841a5462853aefc9942e4de1e8a5d75584b6a5181941e6ad3f1d745190e03cd8  $archive" | sha256sum --check
+          echo "6f57f13bc47c000c0d36c7f5a446d6c06f7956d8e102cc2a13735e0c0225b2d2  $archive" | sha256sum --check
           tar -xzf "$archive" hugo
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Build production and preview pages
@@ -62,7 +62,7 @@ jobs:
 
   deploy:
     name: Publish to GitHub Pages
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-arm
     needs: package
     outputs:
       page_url: ${{ steps.deployment.outputs.page_url }}
@@ -81,7 +81,7 @@ jobs:
     name: Measure published release
     if: github.ref_type == 'tag'
     needs: deploy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 15
     permissions:
       contents: write
@@ -92,6 +92,13 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24'
+      - name: Install Chromium for Lighthouse
+        run: |
+          npm ci
+          npx playwright install --with-deps --no-shell chromium
+          chrome_path=$(node -p 'require("@playwright/test").chromium.executablePath()')
+          test -x "$chrome_path"
+          printf 'CHROME_PATH=%s\n' "$chrome_path" >> "$GITHUB_ENV"
       - name: Wait for deployed revision and collect reports
         env:
           SITE_URL: ${{ needs.deploy.outputs.page_url }}

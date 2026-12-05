@@ -38,6 +38,12 @@ Original images and web-ready variants are stored in `assets/image/`. The existi
 
 Run `hugo --panicOnWarning` to build the English and Korean pages into `public/`. When changes reach `main`, GitHub Actions runs the same command and deploys the output to GitHub Pages.
 
+## Sustainability
+
+We chose the `ubuntu-26.04-arm` GitHub Actions runner with energy efficiency in mind. It runs the site build, Pages deployment, release Lighthouse audits, and manually triggered accessibility checks. GitHub reports power-efficiency benefits for some cloud workloads on Arm servers. We have yet to measure this repository’s energy use or carbon emissions per job.
+
+[GitHub’s ARM64 runner announcement](https://github.blog/news-insights/product-news/arm64-on-github-actions-powering-faster-more-efficient-build-systems/) · [GitHub-hosted runner specifications](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) · [GitHub’s energy-efficiency research](https://github.blog/news-insights/research/developers-want-more-efficient-software-heres-what-over-1000-github-users-told-us-they-need/)
+
 ## Optimization
 
 GitHub Actions measures the deployed English and Korean homepages after each release tag. The images and tables below show the latest published release audit. Full reports are available in the [deployment workflow artifacts](https://github.com/thisability27/this-ability-network/actions/workflows/pages.yaml). The `github-pages` environment must allow release tags matching `v*.*.*`.
@@ -89,4 +95,4 @@ Use Changesets to record changes in Korean. See [the changelog](/CHANGELOG.md) f
 
 ## Accessibility
 
-See the [accessibility testing guide](/docs/accessibility-en.md) for local checks and the manual screen reader checklist.
+See the [accessibility testing guide](/docs/ACCESSIBILITY-en.md) for local checks and the manual screen reader checklist.
