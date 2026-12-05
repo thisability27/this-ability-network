@@ -16,6 +16,10 @@ function build(environment, directory, baseURL) {
     ], { stdio: 'inherit' });
 }
 
+if (!process.env.HUGO_GTM_CONTAINER_ID) {
+    console.info('INFO Google Analytics skipped: no GTM container ID configured.');
+}
+
 build('production', destination, productionURL);
 build('preview', previewDirectory, previewURL);
 

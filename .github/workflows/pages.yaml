@@ -50,6 +50,8 @@ jobs:
           tar -xzf "$archive" hugo
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Build production and preview pages
+        env:
+          HUGO_GTM_CONTAINER_ID: ${{ vars.GTM_CONTAINER_ID }}
         run: |
           node scripts/build-pages.mjs
           printf '%s\n' "$GITHUB_SHA" > public/build-revision.txt
