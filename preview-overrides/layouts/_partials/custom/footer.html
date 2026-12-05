@@ -1,41 +1,12 @@
-{{- $page := .context -}}
-{{- $home := site.Home.RelPermalink -}}
 <nav class="tao-footer-menu" aria-label="{{ T "tao-footer-navigation" }}">
   <div class="tao-footer-menu-links hextra-max-footer-width">
-    <div class="tao-footer-group">
-      <a class="tao-mega-title" href="{{ $home }}">{{ T "tao-home-menu" }}</a>
-      <a href="{{ $home }}#network">{{ T "tao-footer-network" }}</a>
-      <a href="{{ $home }}#programs">{{ T "tao-footer-programs" }}</a>
-      <a href="{{ $home }}#contact">{{ T "tao-contact" }}</a>
-    </div>
-    {{- with site.GetPage "/events" }}
-    <div class="tao-footer-group">
-      <a class="tao-mega-title" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
-      <a href="{{ .RelPermalink }}#{{ T "tao-footer-upcoming-id" }}">{{ T "tao-footer-upcoming" }}</a>
-      <a href="{{ .RelPermalink }}#{{ T "tao-footer-past-id" }}">{{ T "tao-footer-past" }}</a>
-    </div>
-    {{- end }}
-    {{- with site.GetPage "/countries" }}
-    <div class="tao-footer-group">
-      <a class="tao-mega-title" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
-      {{- partial "tao-section-links.html" (dict "page" $page "paths" (slice "/countries/united-states" "/countries/south-korea")) }}
-    </div>
-    {{- end }}
-    <div class="tao-footer-group">
-      <p class="tao-mega-title">{{ T "tao-information" }}</p>
-      {{- partial "tao-section-links.html" (dict "page" $page "paths" (slice "/about-this-site")) }}
-    </div>
+    {{- partial "tao-mega-columns.html" (dict "idPrefix" "tao-footer-mega" "page" .context) }}
   </div>
   <div class="tao-footer-tools hextra-max-footer-width">
-    {{- partial "tao-logo-switch.html" $page }}
+    {{- partial "tao-logo-switch.html" .context }}
   </div>
 </nav>
-<div class="tao-footer tao-footer-legal hextra-max-footer-width">
-  <div class="tao-footer-legal-links">
-    {{- partial "tao-section-links.html" (dict "page" $page "paths" (slice "/privacy" "/terms")) }}
-  </div>
-  <div>{{ T "tao-footer-copyright" }}</div>
-</div>
+<div class="tao-footer tao-footer-legal hextra-max-footer-width">{{ T "tao-footer-copyright" }}</div>
 {{- with .context.Site.GetPage "countries/south-korea" }}
 <div class="tao-cta-widget">
   <a class="tao-floating-cta" href="{{ .RelPermalink }}#apply">{{ T "tao-korea-join" }}</a>
