@@ -42,6 +42,17 @@ Run `hugo --panicOnWarning` to build the English and Korean pages into `public/`
 
 GitHub Actions measures the deployed English and Korean homepages after each release tag. The cards appear after the first successful run. Full reports are available in the [deployment workflow artifacts](https://github.com/thisability27/this-ability-network/actions/workflows/pages.yaml). The `github-pages` environment must allow release tags matching `v*.*.*`.
 
+### PageSpeed Insights baseline
+
+Korean homepage (`/ko/`), measured on December 5, 2026 at 19:56 KST. These are lab results from Lighthouse 13.6.0. PageSpeed Insights showed no field data.
+
+| Device | Performance | Accessibility | Best Practices | SEO | LCP | Agentic browsing |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Mobile](https://pagespeed.web.dev/analysis/https-this-ability-net-work-ko/ws5wuiq2lrqwn8koq03owi?form_factor=mobile) | 73 | 100 | 100 | 100 | 7.1 s | 2/2 |
+| [Desktop](https://pagespeed.web.dev/analysis/https-this-ability-net-work-ko/ws5wuiq2lrqwn8koq03owi?form_factor=desktop) | 94 | 100 | 100 | 100 | 1.5 s | 2/2 |
+
+Track [mobile image delivery and LCP](https://github.com/thisability27/this-ability-network/issues/34) for follow-up.
+
 ### English
 
 ![English Mobile Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-en-mobile.svg)
