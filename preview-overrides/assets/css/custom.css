@@ -597,6 +597,8 @@ main:has(> .tao-country-page) > h1::first-line {
 }
 
 @media (max-width: 767px) {
+  footer[inert] .tao-cta-widget:not([hidden]) { display: none; }
+
   footer:has(:focus-visible) .tao-cta-widget:not(:focus-within) {
     opacity: 0;
     pointer-events: none;
