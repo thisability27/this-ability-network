@@ -589,3 +589,15 @@ main:has(> .tao-country-page) > h1::first-line {
 .tao-membership-form > a:is(:hover, :focus-visible) {
   background: var(--tao-soft);
 }
+
+@media (max-width: 767px) {
+  footer:has(:focus-visible) .tao-floating-cta:not(:focus) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+main a[href$="?subject=2027%20International%20Event"] {
+  display: inline-block;
+  min-height: 24px;
+}
