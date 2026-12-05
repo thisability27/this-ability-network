@@ -451,7 +451,6 @@ html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
     color: var(--tao-ink);
   }
   .tao-mobile-nav .tao-mega-column > .tao-mega-sub { padding-inline-start: 1.5rem; }
-  .tao-mobile-nav .tao-countries-group > .tao-mega-sub { padding-inline-start: .5rem; }
   .tao-mobile-nav a:is(:hover, :focus-visible) { background: var(--tao-soft); }
 }
 .tao-mega-column { padding: .5rem clamp(.75rem, 3vw, 2.5rem) .65rem; }
