@@ -1,0 +1,12 @@
+{{- if hugo.IsProduction -}}
+  {{- with os.Getenv "HUGO_GTM_CONTAINER_ID" -}}
+    {{- if not (findRE "^GTM-[A-Z0-9]+$" .) -}}
+      {{- errorf "HUGO_GTM_CONTAINER_ID must be a Google Tag Manager container ID" -}}
+    {{- end -}}
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id={{ . }}"></script>
+  {{- end -}}
+{{- end -}}
