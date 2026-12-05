@@ -1,7 +1,7 @@
 {
   "wcagVersion": "2.2",
   "axeCore": "4.14.1",
-  "note": "WCAG 2.2 A와 AA 성공 기준의 처리 방식입니다. 4.1.1 Parsing은 2.2에서 삭제되어 제외합니다. axe는 axe 규칙 id, script는 scripts/wcag-rules.mjs의 규칙 id, manual은 docs/accessibility.md의 수동 점검, na는 해당 없음 근거(script 단언이 가정을 지킴)입니다.",
+  "note": "WCAG 2.2 A와 AA 성공 기준의 처리 방식입니다. 4.1.1 Parsing은 2.2에서 삭제되어 제외합니다. axe는 axe 규칙 id, script는 scripts/wcag-rules.mjs의 규칙 id, manual은 docs/ACCESSIBILITY.md의 수동 점검, na는 해당 없음 근거(script 단언이 가정을 지킴)입니다.",
   "criteria": [
     {
       "id": "1.1.1",

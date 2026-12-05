@@ -95,4 +95,4 @@ Use Changesets to record changes in Korean. See [the changelog](/CHANGELOG.md) f
 
 ## Accessibility
 
-See the [accessibility testing guide](/docs/accessibility-en.md) for local checks and the manual screen reader checklist.
+See the [accessibility testing guide](/docs/ACCESSIBILITY-en.md) for local checks and the manual screen reader checklist.
