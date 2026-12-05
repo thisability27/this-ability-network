@@ -547,16 +547,22 @@ main:has(> .tao-country-page) > h1::first-line {
   .tao-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.hextra-custom-footer > a.tao-floating-cta {
+.tao-cta-widget:not([hidden]) {
   position: fixed;
   inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
   z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  max-width: calc(100% - 2rem);
+}
+
+.tao-floating-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   box-shadow: 0 3px 12px rgb(0 0 0 / .18);
-  max-width: calc(100% - 2rem);
   padding: .75rem 1.25rem;
   border: 1px solid var(--tao-bg);
   border-radius: 999px;
@@ -566,7 +572,7 @@ main:has(> .tao-country-page) > h1::first-line {
   text-align: center;
 }
 
-.hextra-custom-footer > a.tao-floating-cta:is(:hover, :focus-visible) {
+.tao-floating-cta:is(:hover, :focus-visible) {
   text-decoration: underline;
 }
 
@@ -591,7 +597,9 @@ main:has(> .tao-country-page) > h1::first-line {
 }
 
 @media (max-width: 767px) {
-  footer:has(:focus-visible) .tao-floating-cta:not(:focus) {
+  footer[inert] .tao-cta-widget:not([hidden]) { display: none; }
+
+  footer:has(:focus-visible) .tao-cta-widget:not(:focus-within) {
     opacity: 0;
     pointer-events: none;
   }
@@ -600,4 +608,40 @@ main:has(> .tao-country-page) > h1::first-line {
 main a[href$="?subject=2027%20International%20Event"] {
   display: inline-block;
   min-height: 24px;
+}
+
+.tao-cta-options:not([hidden]),
+.tao-cta-actions button {
+  min-height: 44px;
+  padding: .5rem .75rem;
+  cursor: pointer;
+}
+
+.tao-cta-options:not([hidden]),
+.tao-cta-actions:not([hidden]) {
+  border: 1px solid var(--tao-line);
+  border-radius: .65rem;
+  background: var(--tao-bg);
+  color: var(--tao-ink);
+  box-shadow: 0 3px 12px rgb(0 0 0 / .18);
+}
+
+.tao-cta-options { min-width: 44px; }
+.tao-cta-actions:not([hidden]) {
+  position: absolute;
+  inset: auto 0 calc(100% + .5rem) auto;
+  display: grid;
+  min-width: max-content;
+}
+
+.tao-cta-actions button { text-align: start; }
+.tao-cta-actions button:is(:hover, :focus-visible) { background: var(--tao-soft); }
+
+@media (hover: hover) and (pointer: fine) {
+  .tao-cta-widget:not(:hover, :focus-within) .tao-cta-options[aria-expanded="false"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .tao-cta-widget { flex-direction: row-reverse; }
 }
