@@ -1,4 +1,3 @@
-{{ partial "tao-google-tag-manager.html" . }}
 {{ if eq hugo.Environment "preview" }}
   <meta name="robots" content="noindex">
   {{ range slice "brand/tan-preview.svg" "brand/tan-preview-dark.svg" }}
@@ -66,7 +65,7 @@
 })();
 </script>
 {{- $scripts := slice }}
-{{- range slice "accessible-names" "logo" "mega-menu" "staff" "mobile-menu" "preferences" }}
+{{- range slice "accessible-names" "logo" "mega-menu" "staff" "mobile-menu" "preferences" "consent" }}
   {{- $scripts = $scripts | append (resources.Get (printf "js/tao/%s.js" .)) }}
 {{- end }}
 {{- $bundle := $scripts | resources.Concat "js/tao.js" | minify | fingerprint }}

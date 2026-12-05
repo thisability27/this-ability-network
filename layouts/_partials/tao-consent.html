@@ -1,0 +1,30 @@
+{{- $id := "" -}}
+{{- if hugo.IsProduction -}}
+  {{- $id = os.Getenv "HUGO_GTM_CONTAINER_ID" -}}
+  {{- if and $id (not (findRE "^GTM-[A-Z0-9]+$" $id)) -}}
+    {{- errorf "HUGO_GTM_CONTAINER_ID must be a Google Tag Manager container ID" -}}
+  {{- end -}}
+{{- end -}}
+{{- $enabled := or $id (eq hugo.Environment "preview") -}}
+<div class="tao-privacy-links">
+  {{ if ne hugo.Environment "preview" }}<a href="{{ "privacy/" | relLangURL }}">{{ T "tao-privacy-policy" }}</a>{{ end }}
+  {{- if $enabled }}
+  <button type="button" data-tao-consent-open hidden>{{ T "tao-consent-settings" }}</button>
+  {{- end }}
+</div>
+{{- if $enabled }}
+<section class="tao-consent" data-tao-consent="{{ $id }}" data-tao-consent-version="{{ site.Params.taoConsent.version }}" aria-labelledby="tao-consent-title" hidden>
+  <h2 id="tao-consent-title" tabindex="-1">{{ T "tao-consent-title" }}</h2>
+  <p>{{ T "tao-consent-text" }} {{ T "tao-consent-details-before" }} <a href="{{ "privacy/" | relLangURL }}">{{ T "tao-privacy-policy" }}</a>{{ T "tao-consent-details-after" }}</p>
+  <div id="tao-consent-detail" class="tao-consent-detail" hidden>
+    <label><input type="checkbox" checked disabled> <strong>{{ T "tao-consent-required" }}</strong> <span>{{ T "tao-consent-required-text" }}</span></label>
+    <label><input type="checkbox" data-tao-consent-analytics> <strong>{{ T "tao-consent-optional" }}</strong> <span>{{ T "tao-consent-optional-text" }}</span></label>
+  </div>
+  <div class="tao-consent-actions">
+    <button type="button" data-tao-consent-more aria-expanded="false" aria-controls="tao-consent-detail">{{ T "tao-consent-more" }}</button>
+    <button type="button" data-tao-consent-choice="denied">{{ T "tao-consent-decline" }}</button>
+    <button type="button" data-tao-consent-save hidden>{{ T "tao-consent-save" }}</button>
+    <button type="button" data-tao-consent-choice="granted">{{ T "tao-consent-accept" }}</button>
+  </div>
+</section>
+{{- end }}

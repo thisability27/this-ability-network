@@ -545,3 +545,39 @@ main:has(> .tao-country-page) > h1::first-line {
 @media (min-width: 1024px) {
   .tao-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.tao-privacy-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; padding: 0 1rem 1rem; font-size: .875rem; }
+.tao-privacy-links a, .tao-privacy-links button { min-height: 24px; color: inherit; text-decoration: underline; cursor: pointer; }
+.tao-privacy-links [hidden], .tao-consent[hidden] { display: none; }
+.tao-consent {
+  --tao-consent-bg: #2b3190;
+  --tao-consent-fg: #fff;
+  position: fixed; inset: auto 0 0 0; z-index: 40;
+  display: flex; flex-direction: column; align-items: center; gap: .75rem;
+  max-height: 85vh; overflow-y: auto;
+  padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+  border-top: 6px solid #e0b567; box-shadow: 0 -8px 32px rgb(0 0 0 / .35);
+  background: var(--tao-consent-bg); color: var(--tao-consent-fg); font-size: .875rem;
+}
+.dark .tao-consent { --tao-consent-bg: #f1effb; --tao-consent-fg: #1c1b33; }
+.tao-consent :focus-visible { outline-color: var(--tao-consent-fg) !important; }
+.tao-consent > * { flex-shrink: 0; }
+.tao-consent h2 { text-align: center; font-size: 1.125rem; font-weight: 700; }
+.tao-consent p { max-width: 38rem; }
+.tao-consent a { font-weight: 600; text-decoration: underline; }
+.tao-consent-detail { width: 100%; max-width: 38rem; display: grid; gap: .75rem; }
+.tao-consent-detail[hidden] { display: none; }
+.tao-consent-detail label { display: block; }
+.tao-consent-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 11rem)); justify-content: center; gap: .75rem; width: 100%; }
+.tao-consent-actions button { min-width: 0; min-height: 2.75rem; padding: .5rem 1.25rem; border: 2px solid var(--tao-consent-fg); border-radius: 999px; font-weight: 700; cursor: pointer; }
+.tao-consent-actions [hidden] { display: none; }
+.tao-consent-actions [data-tao-consent-choice], .tao-consent-actions [data-tao-consent-save] { background: var(--tao-consent-fg); color: var(--tao-consent-bg); }
+@media (max-width: 480px) {
+  .tao-consent-actions { grid-template-columns: 1fr 1fr; }
+  .tao-consent-actions button { padding-inline: .5rem; }
+  .tao-consent-actions [data-tao-consent-more] { grid-column: 1 / -1; }
+}
+@media (max-height: 500px) {
+  .tao-consent { max-height: 45vh; }
+}
+@media print { .tao-consent, .tao-privacy-links button { display: none; } }

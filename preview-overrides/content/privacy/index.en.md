@@ -19,7 +19,12 @@ This website provides information about This Ability Network, its concerts and a
 - **Hosting and access logs** - The website is hosted on GitHub Pages. What access data is processed, whether the website operator can access it, and how long it is kept are **[To be confirmed]**.
 - **Browser preferences** - Browser storage remembers your language, theme, and animation preferences. The site also uses a cookie for your theme. The preview remembers your experimental logo selection and your choice to hide the membership announcement for the day. Clear this site's data in your browser to reset these preferences.
 - **External resources** - The site connects to Google Fonts and jsDelivr to display fonts. What data these requests involve and which notices apply are **[To be confirmed]**.
-- **Analytics and advertising** - Whether and how these are used is **[To be confirmed]**.
+- **Required information** - Your consent choice and display settings kept only in this browser, theme and language cookies that also go to the server, and the IP address and browser information that hosting and font providers process to deliver pages. Used even if you do not agree, and includes no visit statistics.
+- **Optional information (visit statistics)** - Google Tag Manager and Google Analytics 4 are loaded only if you agree. To produce visit statistics and improve our activities and the site, cookie identifiers, pages visited and times, actions on the site, device and browser information, and an approximate location are sent to Google LLC. This may be processed outside your country. `_ga` cookies last up to 2 years, event data is kept for 14 months, and user data for 14 months from your last activity (the period starts again when you return). [How Google uses information](https://policies.google.com/technologies/partner-sites)
+- **Choices and withdrawal** - Change your choice at any time with “Cookie settings” at the bottom of the page. Withdrawing removes Google Analytics cookies and reloads the page. With a Global Privacy Control signal, analytics tools are not loaded unless you agree yourself. The preview site sends no visit statistics even if you agree.
+- **How long your choice lasts** - Agreement and refusal last 6 months. We ask again after that or when something important changes.
+- **Transfer and storage** - Information is sent over an encrypted connection (HTTPS) and kept under the recipients' security policies.
+- **Advertising** - Storage and data use for advertising are set to denied.
 
 ## 2. Privacy by country {#country-privacy}
 
