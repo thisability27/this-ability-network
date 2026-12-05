@@ -24,7 +24,7 @@ tao-logo-switch: View new logo (experimental)
 tao-privacy-policy: "Privacy Policy"
 tao-consent-settings: "Cookie settings"
 tao-consent-title: "Cookies and your information"
-tao-consent-text: "Settings are saved in this browser. Visit statistics are sent to Google, encrypted, only if you agree. Your choice lasts 6 months, and we will ask again if something important changes."
+tao-consent-text: "Settings are saved in this browser. Visit statistics are sent to Google, encrypted, only if you agree, and used for statistics and to improve our activities. Your choice lasts 6 months, and we will ask again if something important changes."
 tao-consent-decline: "Required only"
 tao-consent-accept: "Accept all"
 tao-consent-more: "View settings"

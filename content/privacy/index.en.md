@@ -20,7 +20,7 @@ This Ability Network (1721 N Broadway Ave, Los Angeles) runs this website and ha
 
 Google Tag Manager and Google Analytics 4 load only if you agree. If you decline or make no choice, neither tool is loaded and no visit statistics are sent to Google.
 
-- **Purpose**: to learn which pages are used and improve the site.
+- **Purpose**: to produce visit statistics and improve our activities and the site.
 - **Data**: cookie identifiers, pages visited and times, actions on the site, device and browser information, and an approximate location derived from your IP address
 - **Recipient**: Google LLC. Data may be transmitted over the network and processed outside your country, including in the United States.
 - **Retention**: Google Analytics keeps event data for 14 months. User data is kept for 14 months from your last activity, and the period starts again when you return. Aggregated reports that do not single out individuals may be kept longer.

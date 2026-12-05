@@ -690,12 +690,12 @@ main a[href$="?subject=2027%20International%20Event"] {
   max-height: 85vh; overflow-y: auto;
   padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
   border-top: 6px solid #e0b567; box-shadow: 0 -8px 32px rgb(0 0 0 / .35);
-  background: var(--tao-consent-bg); color: var(--tao-consent-fg); font-size: .9375rem;
+  background: var(--tao-consent-bg); color: var(--tao-consent-fg); font-size: .875rem;
 }
 .dark .tao-consent { --tao-consent-bg: #f1effb; --tao-consent-fg: #1c1b33; }
 .tao-consent :focus-visible { outline-color: var(--tao-consent-fg) !important; }
 .tao-consent > * { flex-shrink: 0; }
-.tao-consent h2 { text-align: center; font-size: 1.25rem; font-weight: 700; }
+.tao-consent h2 { text-align: center; font-size: 1.125rem; font-weight: 700; }
 .tao-consent p { max-width: 38rem; }
 .tao-consent a { font-weight: 600; text-decoration: underline; }
 .tao-consent-detail { width: 100%; max-width: 38rem; display: grid; gap: .75rem; }
