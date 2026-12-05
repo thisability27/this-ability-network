@@ -21,3 +21,15 @@ tao-home-menu: 홈
 tao-footer-navigation: 하단 메뉴
 tao-motion-pause: 애니메이션 일시 정지
 tao-logo-switch: 새로운 로고 보기(실험적)
+tao-privacy-policy: "개인정보 처리방침"
+tao-consent-settings: "쿠키 설정"
+tao-consent-title: "쿠키와 정보 이용 동의"
+tao-consent-text: "필수 정보는 사이트 동작에만 사용합니다. 선택 정보(방문 통계)는 동의한 경우에만 전송합니다."
+tao-consent-decline: "필수만"
+tao-consent-accept: "모두 동의"
+tao-consent-more: "설정 보기"
+tao-consent-required: "필수 정보 (항상 사용)"
+tao-consent-required-text: "동의 선택, 화면 테마, 언어 같은 설정을 이 브라우저에 저장합니다. 페이지를 전송하는 호스팅·글꼴 제공자는 IP 주소와 브라우저 정보를 처리합니다."
+tao-consent-optional: "선택 정보: 방문 통계"
+tao-consent-optional-text: "Google Analytics로 방문한 페이지, 사이트 안의 동작, 기기·브라우저 정보, 대략적인 지역을 전송합니다."
+tao-consent-save: "선택 저장"

@@ -16,25 +16,11 @@ function build(environment, directory, baseURL) {
     ], { stdio: 'inherit' });
 }
 
-const tagManagerConfigured = Boolean(process.env.HUGO_GTM_CONTAINER_ID);
-if (!tagManagerConfigured) {
+if (!process.env.HUGO_GTM_CONTAINER_ID) {
     console.info('INFO Google Analytics skipped: no GTM container ID configured.');
 }
 
 build('production', destination, productionURL);
-if (tagManagerConfigured) {
-    // Hextra exposes a head-end hook. Move only the marked scripts to the start.
-    const tagScripts = /<script data-tao-gtm\b[^>]*>[\s\S]*?<\/script>\s*<script data-tao-gtm\b[^>]*>[\s\S]*?<\/script>/;
-    for (const entry of readdirSync(destination, { recursive: true, withFileTypes: true })) {
-        if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
-        const path = join(entry.parentPath, entry.name);
-        const html = readFileSync(path, 'utf8');
-        const scripts = html.match(tagScripts)?.[0];
-        if (!scripts) continue;
-        const moved = html.replace(scripts, '').replace('<head>', () => `<head>\n${scripts}\n`);
-        writeFileSync(path, moved);
-    }
-}
 build('preview', previewDirectory, previewURL);
 
 for (const entry of readdirSync(previewDirectory, { recursive: true, withFileTypes: true })) {

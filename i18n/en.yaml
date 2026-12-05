@@ -21,3 +21,15 @@ tao-home-menu: Home
 tao-footer-navigation: Footer
 tao-motion-pause: Pause animation
 tao-logo-switch: View new logo (experimental)
+tao-privacy-policy: "Privacy Policy"
+tao-consent-settings: "Cookie settings"
+tao-consent-title: "Cookies and your information"
+tao-consent-text: "Required information is used only to make the site work. Optional information (visit statistics) is sent only if you agree."
+tao-consent-decline: "Required only"
+tao-consent-accept: "Accept all"
+tao-consent-more: "View settings"
+tao-consent-required: "Required (always on)"
+tao-consent-required-text: "Your consent choice, color theme, language and similar settings are saved in this browser. The hosting and font providers that deliver pages process your IP address and browser information."
+tao-consent-optional: "Optional: visit statistics"
+tao-consent-optional-text: "Sends pages visited, actions on the site, device and browser information and an approximate location to Google Analytics."
+tao-consent-save: "Save choices"
