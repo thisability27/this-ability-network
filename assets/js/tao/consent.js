@@ -4,7 +4,8 @@
 
   var id = banner.getAttribute('data-tao-consent');
   var settings = document.querySelector('[data-tao-consent-open]');
-  var secure = location.protocol === 'https:' ? '; Secure' : '';
+  var version = banner.getAttribute('data-tao-consent-version');
+  var lifetime = 180 * 24 * 60 * 60 * 1000;
   var loaded = false;
 
   // Keep keyboard and screen reader users from reaching the banner only after the whole page.
@@ -12,8 +13,13 @@
   if (skip) skip.after(banner);
   else document.body.prepend(banner);
 
+  // A choice counts only for the same consent version and for 180 days.
   function saved() {
-    return (document.cookie.match(/(?:^|;\s*)tao-consent=(granted|denied)(?:;|$)/) || [])[1];
+    try {
+      var record = JSON.parse(localStorage.getItem('tao-consent'));
+      var age = Date.now() - record.time;
+      if (record.version === version && age >= 0 && age < lifetime) return record.choice;
+    } catch (e) {}
   }
 
   // Nothing is requested from Google until this runs.
@@ -64,7 +70,9 @@
   }
 
   function choose(choice) {
-    document.cookie = 'tao-consent=' + choice + '; Path=/; Max-Age=15552000; SameSite=Lax' + secure;
+    try {
+      localStorage.setItem('tao-consent', JSON.stringify({ choice: choice, version: version, time: Date.now() }));
+    } catch (e) {}
     show(false);
     if (settings) settings.focus({ preventScroll: true });
     if (choice === 'granted') return load();
@@ -89,6 +97,7 @@
   }
 
   var choice = saved();
-  if (choice === 'granted') load();
-  else if (!choice && !navigator.globalPrivacyControl) show(true);
+  if (choice === 'granted') return load();
+  removeAnalyticsCookies();
+  if (!choice && !navigator.globalPrivacyControl) show(true);
 })();

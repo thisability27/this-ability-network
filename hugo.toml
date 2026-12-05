@@ -33,6 +33,10 @@ target = 'static'
 source = 'brand/tan/index.html'
 target = 'static/design/logo/index.html'
 
+# Raise only for material privacy changes; visitors are then asked again.
+[params.taoConsent]
+version = "2026-12-06"
+
 [params.search]
 enable = false
 

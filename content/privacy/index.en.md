@@ -7,7 +7,7 @@ sidebar:
   exclude: true
 ---
 
-Effective date: December 5, 2026
+Effective date: December 6, 2026
 
 This Ability Network (1721 N Broadway Ave, Los Angeles) runs this website and handles information as described below.
 
@@ -32,12 +32,30 @@ See [how Google uses information from sites that use its services](https://polic
 
 You can change your choice at any time with “Cookie settings” at the bottom of every page. Withdrawing consent removes this site's Google Analytics cookies and reloads the page. You can also block cookies in your browser or use the [Google Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout). If your browser sends a Global Privacy Control signal, analytics tools are not loaded unless you agree yourself.
 
-## Saved site settings {#preferences}
+## Where information is kept {#preferences}
 
-- `tao-consent`: Your analytics choice. Stored in: Cookie. Duration: 180 days.
-- `tao-theme`: Color theme. Stored in: Cookie. Duration: 1 year.
-- `tao-lang`: Language on the error page. Stored in: Cookie, local storage. Duration: Cookie 1 year, local storage until deleted.
-- `color-theme`, `tao-motion` and similar: Color theme, paused motion. Stored in: Local storage. Duration: Until deleted.
+### Only in this browser
+
+Not sent to a server. Clearing this site's data in your browser removes it.
+
+- Consent choice (`tao-consent`, local storage): your choice, the consent version and the time you chose. Valid for 6 months.
+- `color-theme`, `tao-motion` and similar (local storage): color theme, paused motion. Kept until deleted.
+
+### Also sent to the server
+
+Sent to the server that delivers the site when you open a page.
+
+- `tao-theme` (cookie): color theme, 1 year
+- `tao-lang` (cookie and local storage): language on the error page. The cookie lasts 1 year.
+- IP address and browser information
+
+## How long your choice lasts {#renewal}
+
+Both agreement and refusal last 6 months. We ask again after that, or when something important changes, such as more data, purposes or recipients, or longer retention. Fixing wording or typos does not trigger a new request.
+
+## Transfer and storage {#security}
+
+Information is sent over an encrypted connection (HTTPS). Those who receive it (such as GitHub and Google) keep it under their own security policies.
 
 ## Hosting and external resources {#hosting}
 
