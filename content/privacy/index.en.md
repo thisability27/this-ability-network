@@ -23,7 +23,7 @@ Google Tag Manager and Google Analytics 4 load only if you agree. If you decline
 - **Purpose**: to learn which pages are used and improve the site.
 - **Data**: cookie identifiers, pages visited and times, actions on the site, device and browser information, and an approximate location derived from your IP address
 - **Recipient**: Google LLC. Data may be transmitted over the network and processed outside your country, including in the United States.
-- **Retention**: Google Analytics keeps user and event data for up to 14 months, depending on settings. Aggregated reports that do not single out individuals may be kept longer.
+- **Retention**: Google Analytics keeps event data for 14 months. User data is kept for 14 months from your last activity, and the period starts again when you return. Aggregated reports that do not single out individuals may be kept longer.
 - **Cookies**: `_ga`, `_ga_*` (up to 2 years)
 
 See [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).
