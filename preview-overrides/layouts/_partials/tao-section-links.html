@@ -1,0 +1,7 @@
+{{- $page := .page -}}
+{{- range .paths }}
+  {{- $nested := hasPrefix . "/countries/" }}
+  {{- with site.GetPage . }}
+  <a href="{{ .RelPermalink }}"{{ if $nested }} class="tao-mega-sub"{{ end }}{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+  {{- end }}
+{{- end }}

@@ -1,0 +1,5 @@
+{{- with site.Params.tao.koreaContactEmail -}}
+<a href="mailto:{{ . }}">{{ . }}</a>
+{{- else -}}
+  {{- errorf "Set params.tao.koreaContactEmail for %s" .Page.Path -}}
+{{- end -}}
