@@ -48,8 +48,8 @@ Korean homepage (`/ko/`), measured on December 5, 2026 at 19:56 KST. These are l
 
 | Device | Performance | Accessibility | Best Practices | SEO | LCP | Agentic browsing |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Mobile](https://pagespeed.web.dev/analysis/https-this-ability-net-work-ko/ws5wuiq2lrqwn8koq03owi?form_factor=mobile) | 73 | 100 | 100 | 100 | 7.1 s | 2/2 |
-| [Desktop](https://pagespeed.web.dev/analysis/https-this-ability-net-work-ko/ws5wuiq2lrqwn8koq03owi?form_factor=desktop) | 94 | 100 | 100 | 100 | 1.5 s | 2/2 |
+| Mobile | 73 | 100 | 100 | 100 | 7.1 s | 2/2 |
+| Desktop | 94 | 100 | 100 | 100 | 1.5 s | 2/2 |
 
 Track [mobile image delivery and LCP](https://github.com/thisability27/this-ability-network/issues/34) for follow-up.
 

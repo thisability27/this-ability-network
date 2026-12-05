@@ -48,8 +48,8 @@ hugo server --bind 127.0.0.1 --port 8774
 
 | 기기 | 성능 | 접근성 | 권장사항 | 검색엔진 최적화 | LCP | 에이전트형 브라우징 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [모바일](https://pagespeed.web.dev/analysis/https-this-ability-net-work-ko/ws5wuiq2lrqwn8koq03owi?form_factor=mobile) | 73 | 100 | 100 | 100 | 7.1초 | 2/2 |
-| [데스크톱](https://pagespeed.web.dev/analysis/https-this-ability-net-work-ko/ws5wuiq2lrqwn8koq03owi?form_factor=desktop) | 94 | 100 | 100 | 100 | 1.5초 | 2/2 |
+| 모바일 | 73 | 100 | 100 | 100 | 7.1초 | 2/2 |
+| 데스크톱 | 94 | 100 | 100 | 100 | 1.5초 | 2/2 |
 
 [모바일 이미지 전송과 LCP 개선](https://github.com/thisability27/this-ability-network/issues/34)에서 후속 작업을 추적합니다.
 
