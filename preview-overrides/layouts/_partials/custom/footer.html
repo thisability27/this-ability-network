@@ -1,0 +1,10 @@
+<nav class="tao-footer-menu" aria-label="{{ T "tao-footer-navigation" }}">
+  <div class="tao-footer-menu-links hextra-max-footer-width">
+    {{- partial "tao-mega-columns.html" (dict "idPrefix" "tao-footer-mega" "page" .context) }}
+  </div>
+  {{- partial "tao-logo-switch.html" .context }}
+</nav>
+<div class="tao-footer hextra-max-footer-width">{{ T "tao-footer-copyright" }}</div>
+{{- with .context.Site.GetPage "countries/south-korea" }}
+<a class="tao-floating-cta" href="{{ .RelPermalink }}#apply">{{ T "tao-korea-join" }}</a>
+{{- end }}
