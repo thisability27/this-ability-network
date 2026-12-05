@@ -3,10 +3,11 @@
     {{- if not (findRE "^GTM-[A-Z0-9]+$" .) -}}
       {{- errorf "HUGO_GTM_CONTAINER_ID must be a Google Tag Manager container ID" -}}
     {{- end -}}
-    <script>
+    <script data-tao-gtm async src="https://www.googletagmanager.com/gtm.js?id={{ . }}"></script>
+    <script data-tao-gtm>
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
     </script>
-    <script async src="https://www.googletagmanager.com/gtm.js?id={{ . }}"></script>
   {{- end -}}
 {{- end -}}
