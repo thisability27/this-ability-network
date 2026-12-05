@@ -1,4 +1,16 @@
 document.addEventListener('DOMContentLoaded', function () {
+  var brand = document.querySelector('.tao-navbar nav > a:first-child');
+  var brandPress;
+  brand?.addEventListener('pointerdown', function (event) {
+    brandPress = [event.clientX, event.clientY];
+  });
+  brand?.addEventListener('click', function (event) {
+    var selection = window.getSelection();
+    if (event.detail && brandPress && Math.hypot(event.clientX - brandPress[0], event.clientY - brandPress[1]) > 4 &&
+        selection && !selection.isCollapsed && selection.containsNode(brand, true)) {
+      event.preventDefault();
+    }
+  });
   var panel = document.querySelector('.tao-home-nav');
   var information = document.querySelector('.tao-information-trigger');
   var triggers = document.querySelectorAll('[data-tao-menu-trigger]');

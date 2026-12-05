@@ -694,3 +694,7 @@ main a[href$="?subject=2027%20International%20Event"] {
     padding-block-end: calc(5rem + env(safe-area-inset-bottom));
   }
 }
+
+.tao-navbar nav > a:first-child > span {
+  user-select: text;
+}
