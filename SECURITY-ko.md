@@ -1,6 +1,6 @@
 # 보안 정책
 
-**[한국어](SECURITY-ko.md)** · [English](SECURITY-en.md)
+[English](SECURITY-en.md) · **[한국어](SECURITY-ko.md)**
 
 ## 지원 범위
 

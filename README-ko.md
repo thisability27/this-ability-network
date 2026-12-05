@@ -12,7 +12,7 @@
 [![Go 1.27.3](https://img.shields.io/badge/Go-1.27.3-007A96?logo=go&logoColor=white)](go.mod)
 [![GitHub Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](.github/workflows/pages.yaml)
 
-**[한국어](README-ko.md)** · [English](README-en.md)
+[English](README-en.md) · **[한국어](README-ko.md)**
 
 로스앤젤레스 비영리단체 This Ability Network와 주요 프로그램인 This Ability Orchestra를 소개하는 한·영 브랜드 페이지입니다. 오케스트라의 공연 기록과 예정 행사, 참여 방법을 안내합니다.
 
@@ -89,4 +89,4 @@ Changesets를 사용해 변경 내용을 한글로 기록합니다. 버전별 �
 
 ## 접근성
 
-로컬 검사 명령과 화면 낭독 검증 항목은 [접근성 검증 안내](docs/accessibility.md)에서 확인할 수 있습니다.
+로컬 검사 명령과 화면 낭독 검증 항목은 [접근성 검증 안내](docs/accessibility-ko.md)에서 확인할 수 있습니다.

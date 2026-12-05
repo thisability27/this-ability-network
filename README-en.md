@@ -12,7 +12,7 @@
 [![Go 1.27.3](https://img.shields.io/badge/Go-1.27.3-007A96?logo=go&logoColor=white)](go.mod)
 [![GitHub Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](.github/workflows/pages.yaml)
 
-[한국어](README-ko.md) · **[English](README-en.md)**
+**[English](README-en.md)** · [한국어](README-ko.md)
 
 This bilingual brand site introduces This Ability Network, a Los Angeles nonprofit, and its main program, This Ability Orchestra. It shares the orchestra’s performances, upcoming events, and ways to get involved.
 
@@ -89,4 +89,4 @@ Use Changesets to record changes in Korean. See [the changelog](CHANGELOG.md) fo
 
 ## Accessibility
 
-See the [accessibility testing guide](docs/accessibility.md) for local checks and the manual screen reader checklist.
+See the [accessibility testing guide](docs/accessibility-en.md) for local checks and the manual screen reader checklist.
