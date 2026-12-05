@@ -26,10 +26,10 @@
     {{- end }}
     {{ $brand | safeHTML }}
     {{- with site.GetPage "/events" }}
-    <a href="{{ .RelPermalink }}" class="tao-top-link" data-tao-menu-trigger{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a>
+    <a href="{{ .RelPermalink }}" class="tao-top-link" data-tao-menu-trigger{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>{{ T "tao-tab-events" }}</a>
     {{- end }}
     {{- with site.GetPage "/countries" }}
-    <a href="{{ .RelPermalink }}" class="tao-top-link" data-tao-menu-trigger{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+    <a href="{{ .RelPermalink }}" class="tao-top-link" data-tao-menu-trigger{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>{{ T "tao-tab-countries" }}</a>
     {{- end }}
     <button type="button" class="tao-top-link tao-information-trigger" data-tao-menu-trigger aria-controls="tao-home-links" aria-expanded="false">{{ T "tao-information" }}</button>
     <div id="tao-home-links" class="tao-home-nav" role="group" aria-label="{{ T "tao-home-navigation" }}" inert>

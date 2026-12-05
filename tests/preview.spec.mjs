@@ -40,6 +40,7 @@ for (const { site, base } of sites) {
 for (const { site, base, preview, logos } of sites) for (const { code, events, countries, firstMention } of languages) {
   const root = `${base}${code}/`;
   const detail = `${root}events/2024-10th-anniversary/`;
+  const eventsTab = preview && code === 'ko' ? '행사' : events;
 
   test.describe(`${code} ${site} header`, () => {
     for (const width of [1280, 827, 320]) {
@@ -105,8 +106,8 @@ for (const { site, base, preview, logos } of sites) for (const { code, events, c
       expect((await links(panel.locator('.tao-mega-title > a'))).map(([, href]) => href))
         .toEqual([root, `${root}events/`, `${root}countries/`]);
       await page.locator('[data-tao-menu-trigger]').first().hover();
-      const column = panel.getByRole('group', { name: events, exact: true });
-      await expect(column.getByRole('link')).toHaveText([events, ...years]);
+      const column = panel.getByRole('group', { name: eventsTab, exact: true });
+      await expect(column.getByRole('link')).toHaveText([eventsTab, ...years]);
       await column.getByRole('link', { name: '2024', exact: true }).click();
       await page.waitForURL(`**${root}events/#2024`);
       await expect(page.locator('[id="2024"]')).toHaveCount(1);
