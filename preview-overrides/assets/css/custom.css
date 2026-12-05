@@ -645,3 +645,52 @@ main a[href$="?subject=2027%20International%20Event"] {
 
   .tao-cta-widget { flex-direction: row-reverse; }
 }
+
+.tao-footer-menu .tao-footer-menu-links {
+  gap: 1.25rem clamp(.75rem, 3vw, 2rem);
+  padding: 1.5rem clamp(1rem, 4vw, 2.5rem) .75rem;
+}
+
+.tao-footer-group {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tao-footer-group > .tao-mega-title { padding: .3rem .5rem; }
+.tao-footer-menu .tao-footer-group > .tao-mega-sub { padding-inline-start: .5rem; }
+
+.tao-footer-tools {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 clamp(1rem, 4vw, 2.5rem) .75rem;
+}
+
+.tao-footer-tools .tao-logo-switch { position: static; }
+
+.tao-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  padding: .75rem clamp(1rem, 4vw, 2.5rem) calc(4.5rem + env(safe-area-inset-bottom));
+}
+
+.tao-footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+.tao-footer-legal a {
+  color: var(--tao-navy);
+  font-weight: 650;
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .tao-footer-menu .tao-footer-menu-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tao-footer-legal {
+    display: grid;
+    padding-block-end: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
