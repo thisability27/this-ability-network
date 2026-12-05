@@ -34,7 +34,7 @@ for (const language of languages) {
 }
 
 const updated = languages.map((locale) => {
-  const path = `README-${locale}.md`;
+  const path = join('docs', `README-${locale}.md`);
   let content = readFileSync(path, 'utf8');
   for (const language of languages) {
     const region = new RegExp(`(<!-- lighthouse:${language} -->)[\\s\\S]*?(<!-- /lighthouse:${language} -->)`, 'g');

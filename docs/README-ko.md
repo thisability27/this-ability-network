@@ -7,12 +7,12 @@
   <img width="220" src="https://raw.githubusercontent.com/thisability27/this-ability-network/main/assets/image/network-logo-light.png" alt="This Ability Network 로고" />
 </picture>
 
-[![Hugo 0.170.1](https://img.shields.io/badge/Hugo-0.170.1-FF4088?logo=hugo&logoColor=white)](.github/workflows/pages.yaml)
-[![Hextra 0.13.0](https://img.shields.io/badge/Hextra-0.13.0-525DDC)](go.mod)
-[![Go 1.27.3](https://img.shields.io/badge/Go-1.27.3-007A96?logo=go&logoColor=white)](go.mod)
-[![GitHub Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](.github/workflows/pages.yaml)
+[![Hugo 0.170.1](https://img.shields.io/badge/Hugo-0.170.1-FF4088?logo=hugo&logoColor=white)](/.github/workflows/pages.yaml)
+[![Hextra 0.13.0](https://img.shields.io/badge/Hextra-0.13.0-525DDC)](/go.mod)
+[![Go 1.27.3](https://img.shields.io/badge/Go-1.27.3-007A96?logo=go&logoColor=white)](/go.mod)
+[![GitHub Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](/.github/workflows/pages.yaml)
 
-**[한국어](README-ko.md)** · [English](README-en.md)
+[English](/docs/README-en.md) · **[한국어](/docs/README-ko.md)**
 
 로스앤젤레스 비영리단체 This Ability Network와 주요 프로그램인 This Ability Orchestra를 소개하는 한·영 브랜드 페이지입니다. 오케스트라의 공연 기록과 예정 행사, 참여 방법을 안내합니다.
 
@@ -80,7 +80,7 @@ hugo server --bind 127.0.0.1 --port 8774
 
 ## 변경 기록과 버전
 
-Changesets를 사용해 변경 내용을 한글로 기록합니다. 버전별 변경 사항은 [변경 기록](CHANGELOG.md)에서 확인할 수 있습니다.
+Changesets를 사용해 변경 내용을 한글로 기록합니다. 버전별 변경 사항은 [변경 기록](/CHANGELOG.md)에서 확인할 수 있습니다.
 
 1. `npm ci`로 버전 관리에 필요한 개발 도구를 설치합니다.
 2. 변경이 있을 때 `npm run changeset`을 실행하고 변경에 맞는 `patch`, `minor`, `major`를 선택합니다.
@@ -89,4 +89,4 @@ Changesets를 사용해 변경 내용을 한글로 기록합니다. 버전별 �
 
 ## 접근성
 
-로컬 검사 명령과 화면 낭독 검증 항목은 [접근성 검증 안내](docs/accessibility.md)에서 확인할 수 있습니다.
+로컬 검사 명령과 화면 낭독 검증 항목은 [접근성 검증 안내](/docs/accessibility-ko.md)에서 확인할 수 있습니다.
