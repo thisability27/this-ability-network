@@ -38,6 +38,20 @@ Original images and web-ready variants are stored in `assets/image/`. The existi
 
 Run `hugo --panicOnWarning` to build the English and Korean pages into `public/`. When changes reach `main`, GitHub Actions runs the same command and deploys the output to GitHub Pages.
 
+## Optimization
+
+GitHub Actions measures the deployed English and Korean homepages after each release tag. The cards appear after the first successful run. Full reports are available in the [deployment workflow artifacts](https://github.com/thisability27/this-ability-network/actions/workflows/pages.yaml). The `github-pages` environment must allow release tags matching `v*.*.*`.
+
+### English
+
+![English Mobile Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-en-mobile.svg)
+![English Desktop Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-en-desktop.svg)
+
+### Korean
+
+![Korean Mobile Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-ko-mobile.svg)
+![Korean Desktop Lighthouse](https://raw.githubusercontent.com/thisability27/this-ability-network/lighthouse-results/lighthouse-ko-desktop.svg)
+
 ## Changelog and Versioning
 
 Use Changesets to record changes in Korean. See [the changelog](CHANGELOG.md) for release notes.

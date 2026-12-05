@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
   workflow_dispatch:
 
 permissions: {}
@@ -24,6 +26,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Validate release tag
+        if: github.ref_type == 'tag'
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
@@ -43,7 +50,9 @@ jobs:
           tar -xzf "$archive" hugo
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Build production and preview pages
-        run: node scripts/build-pages.mjs
+        run: |
+          node scripts/build-pages.mjs
+          printf '%s\n' "$GITHUB_SHA" > public/build-revision.txt
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
@@ -53,6 +62,8 @@ jobs:
     name: Publish to GitHub Pages
     runs-on: ubuntu-latest
     needs: package
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     permissions:
       pages: write
       id-token: write
@@ -63,3 +74,47 @@ jobs:
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  lighthouse:
+    name: Measure published release
+    if: github.ref_type == 'tag'
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Check out release
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Wait for deployed revision and collect reports
+        env:
+          SITE_URL: ${{ needs.deploy.outputs.page_url }}
+          LIGHTHOUSE_OUTPUT: ${{ runner.temp }}/lighthouse
+        run: node scripts/audit-release.mjs
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: lighthouse-${{ github.ref_name }}
+          path: ${{ runner.temp }}/lighthouse
+      - name: Publish README images
+        run: |
+          if git ls-remote --exit-code origin refs/heads/lighthouse-results; then
+            git fetch origin refs/heads/lighthouse-results
+            git switch --detach FETCH_HEAD
+          else
+            status=$?
+            [[ "$status" == 2 ]] || exit "$status"
+            git switch --orphan lighthouse-results
+          fi
+          cp "$RUNNER_TEMP"/lighthouse/*.svg .
+          git add -- lighthouse-*.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "chore(seo): ${GITHUB_REF_NAME} Lighthouse 결과 갱신"
+          git push origin HEAD:refs/heads/lighthouse-results
