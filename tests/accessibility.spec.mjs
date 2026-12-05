@@ -134,24 +134,24 @@ for (const language of ['en', 'ko']) {
     const logo = preview.locator('img');
     await logo.scrollIntoViewIfNeeded();
     await expect(logo).toHaveAttribute('alt', /\S/);
-    await expect(logo).toHaveAttribute('src', /network-logo-light\.png$/);
-    await expect.poll(() => logo.evaluate((image) => image.naturalWidth)).toBe(1578);
+    await expect(logo).toHaveAttribute('src', /network-logo-light.*\.webp$/);
+    await expect.poll(() => logo.evaluate((image) => image.naturalWidth)).toBe(640);
     await expect(footer.locator('.hextra-language-switcher')).toHaveAccessibleName(korean ? /^한국어,/ : /^English,/);
     const theme = footer.locator('.hextra-theme-toggle');
     await expect(theme).toHaveAccessibleName(korean ? /^밝은 테마,/ : /^Light,/);
     await theme.click();
     await footer.locator('[data-item="dark"]').click();
     await expect(theme).toHaveAccessibleName(korean ? /^어두운 테마,/ : /^Dark,/);
-    await expect(logo).toHaveAttribute('src', /network-logo-dark\.png$/);
+    await expect(logo).toHaveAttribute('src', /network-logo-dark.*\.webp$/);
     await expect(preview).toHaveAttribute('href', /network-logo-dark\.png$/);
-    await expect.poll(() => logo.evaluate((image) => image.naturalWidth)).toBe(1578);
+    await expect.poll(() => logo.evaluate((image) => image.naturalWidth)).toBe(640);
 
     await expect.poll(async () => (await page.context().cookies()).find((cookie) => cookie.name === 'tao-theme')?.value).toBe('dark');
     await page.reload();
-    await expect(logo).toHaveAttribute('src', /network-logo-dark\.png$/);
+    await expect(logo).toHaveAttribute('src', /network-logo-dark.*\.webp$/);
     await theme.click();
     await footer.locator('[data-item="light"]').click();
-    await expect(logo).toHaveAttribute('src', /network-logo-light\.png$/);
+    await expect(logo).toHaveAttribute('src', /network-logo-light.*\.webp$/);
   });
 
   for (const route of [home, archive, details[2]]) {

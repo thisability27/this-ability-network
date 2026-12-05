@@ -16,11 +16,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.querySelectorAll('img[data-tao-dark-src]').forEach(function (logo) {
     var lightSrc = logo.getAttribute('src');
+    var preview = logo.closest('a.tao-photo-preview');
+    var lightOriginal = preview?.getAttribute('href');
     var syncLogo = function () {
-      var next = document.documentElement.classList.contains('dark') ? logo.dataset.taoDarkSrc : lightSrc;
+      var dark = document.documentElement.classList.contains('dark');
+      var next = dark ? logo.dataset.taoDarkSrc : lightSrc;
       if (logo.getAttribute('src') !== next) logo.setAttribute('src', next);
-      var preview = logo.closest('a.tao-photo-preview');
-      if (preview) preview.setAttribute('href', next);
+      if (preview) preview.setAttribute('href', dark ? (preview.dataset.taoDarkOriginal || next) : lightOriginal);
     };
     new MutationObserver(syncLogo).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     syncLogo();

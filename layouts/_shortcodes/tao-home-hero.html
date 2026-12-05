@@ -1,9 +1,22 @@
-{{- $image := strings.TrimPrefix "/" (.Get "image") | relURL -}}
+{{- $path := strings.TrimPrefix "/" (.Get "image") -}}
+{{- $image := $path | relURL -}}
+{{- $source := resources.Get (strings.TrimPrefix "assets/" $path) -}}
+{{- $candidates := slice -}}
+{{- $sizes := "(max-width: 639px) calc(100vw - 3rem), (max-width: 1200px) calc(50vw - 3rem), 560px" -}}
+{{- range slice 384 640 768 960 $source.Width -}}
+  {{- $variant := $source.Resize (printf "%dx webp q82" .) -}}
+  {{- $candidates = $candidates | append (printf "%s %dw" $variant.RelPermalink $variant.Width) -}}
+{{- end -}}
 <div class="tao-hero hx:grid hx:sm:max-lg:grid-cols-2 hx:max-sm:grid-cols-1 hx:gap-4 hx:w-full not-prose">
   <div class="hx:w-full">
     {{ .Inner }}
   </div>
   <div class="hx:mx-auto">
-    <a href="{{ $image }}"><img src="{{ $image }}" width="{{ .Get "imageWidth" }}" height="{{ .Get "imageHeight" }}" alt="{{ .Get "imageTitle" }}"></a>
+    <a href="{{ $image }}">
+      <picture>
+        <source type="image/webp" srcset="{{ delimit $candidates ", " | safeHTMLAttr }}" sizes="{{ $sizes }}">
+        <img src="{{ $image }}" fetchpriority="high" width="{{ .Get "imageWidth" }}" height="{{ .Get "imageHeight" }}" alt="{{ .Get "imageTitle" }}">
+      </picture>
+    </a>
   </div>
 </div>
