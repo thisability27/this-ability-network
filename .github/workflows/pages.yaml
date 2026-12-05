@@ -62,7 +62,7 @@ jobs:
 
   deploy:
     name: Publish to GitHub Pages
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-arm
     needs: package
     outputs:
       page_url: ${{ steps.deployment.outputs.page_url }}
@@ -81,7 +81,7 @@ jobs:
     name: Measure published release
     if: github.ref_type == 'tag'
     needs: deploy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 15
     permissions:
       contents: write
@@ -92,6 +92,13 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24'
+      - name: Install Chromium for Lighthouse
+        run: |
+          npm ci
+          npx playwright install --with-deps --no-shell chromium
+          chrome_path=$(node -p 'require("@playwright/test").chromium.executablePath()')
+          test -x "$chrome_path"
+          printf 'CHROME_PATH=%s\n' "$chrome_path" >> "$GITHUB_ENV"
       - name: Wait for deployed revision and collect reports
         env:
           SITE_URL: ${{ needs.deploy.outputs.page_url }}
