@@ -28,7 +28,7 @@
   {{- range $pastEvents.GroupByDate "2006" "desc" }}
     {{- if ne .Key "0001" }}
     {{- $url := $eventsPage.RelPermalink }}
-    {{- if in $eventsPage.Fragments.Identifiers .Key }}
+    {{- if in $eventsPage.Content (printf `id="%s"` .Key) }}
       {{- $url = printf "%s#%s" $url .Key }}
     {{- end }}
     <a href="{{ $url }}">{{ .Key }}</a>
@@ -44,5 +44,5 @@
 {{- end }}
 <div class="tao-mega-column tao-information-group" role="group" aria-labelledby="{{ $idPrefix }}-information-title">
   <p class="tao-mega-title" id="{{ $idPrefix }}-information-title">{{ T "tao-information" }}</p>
-  {{- partial "tao-section-links.html" (dict "page" .page "paths" (slice "/about-this-site" "/privacy")) }}
+  {{- partial "tao-section-links.html" (dict "page" .page "paths" (slice "/about-this-site" "/privacy" "/terms")) }}
 </div>
