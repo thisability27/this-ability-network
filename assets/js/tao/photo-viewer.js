@@ -3,8 +3,7 @@
     link.dataset.cropped = 'true';
   });
 
-  var link = document.querySelector('.tao-hero a[href] > img');
-  link = link && link.parentElement;
+  var link = document.querySelector('.tao-hero a[href]:has(> img, > picture > img)');
   if (!link) return;
   var img = link.querySelector('img');
   var holder = link.parentElement;
