@@ -436,6 +436,7 @@ html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
   overflow: clip;
   width: 100%;
   margin-inline: auto;
+  padding-inline: max(0px, calc((100% - var(--hextra-max-navbar-width)) / 2));
   column-gap: clamp(.25rem, 4vw, 2rem);
   background: color-mix(in srgb, var(--tao-bg) 86%, transparent);
   backdrop-filter: blur(14px);
