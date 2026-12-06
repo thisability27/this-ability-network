@@ -99,7 +99,7 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Cache Chromium for Lighthouse
         id: playwright-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-lighthouse-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
@@ -113,6 +113,12 @@ jobs:
           chrome_path=$(node -p 'require("@playwright/test").chromium.executablePath()')
           test -x "$chrome_path"
           printf 'CHROME_PATH=%s\n' "$chrome_path" >> "$GITHUB_ENV"
+      - name: Save Chromium cache for Lighthouse
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ steps.playwright-cache.outputs.cache-primary-key }}
       - name: Wait for deployed revision and collect reports
         env:
           SITE_URL: ${{ needs.deploy.outputs.page_url }}
