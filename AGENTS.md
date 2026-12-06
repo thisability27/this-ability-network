@@ -15,6 +15,7 @@
 - Corepack과 pnpm을 사용합니다. `package.json`의 `packageManager`와 `pnpm-lock.yaml`이 버전을 고정하며, 최신 Corepack과 pnpm을 권장합니다.
 - 의존성 설치는 `pnpm install --frozen-lockfile`, 갱신은 `corepack use pnpm@latest`와 `pnpm` 명령으로 합니다. 안내는 [패키지 관리](docs/README-ko.md#패키지-관리)를 따릅니다.
 - npm은 Corepack이나 pnpm을 쓸 수 없는 부득이한 경우에 로컬 검사에 한해 `npm install --no-package-lock`으로 씁니다. `package-lock.json`은 커밋하지 않고, 릴리스와 의존성 갱신에는 쓰지 않습니다.
+- Hugo는 `tools/go.mod`에 버전을 고정한 지역 도구입니다. 전역 Hugo를 쓰지 않고 `pnpm hugo`(`go tool -modfile=tools/go.mod hugo`)로 실행하며, 버전을 올릴 때는 `tools/go.mod`를 갱신합니다. Go가 필요합니다.
 - 패키지 관리 방식을 바꾸면 워크플로, 문서, 스킬 문서를 함께 고칩니다.
 
 ## Hextra 확장 원칙
@@ -35,7 +36,7 @@ Hextra 패키지가 업데이트되어도 저장소 수정 없이 적용되는 �
 - 스킬이 보관한 공식 `llms.txt`는 수정하지 않고, 갱신할 때 `references/SOURCE.md`의 날짜, 기준 커밋, 해시를 함께 바꿉니다.
 - 메뉴 이름은 공통 `identifier`와 `i18n` 키로 번역합니다. 목적지의 언어 식별자가 달라지면 Hugo의 언어별 메뉴에 같은 식별자와 구조를 사용하고 URL을 지정합니다. 키는 Hextra 자체 키와 겹치지 않게 `tao-` 접두사를 씁니다.
 - 마크다운에서 원시 HTML을 켜지 않습니다. HTML이 필요한 요소는 shortcode로 만듭니다.
-- Hextra 업데이트 절차: `hugo mod get -u github.com/imfing/hextra`로 올린 뒤 오버라이드 파일과 내부 클래스 목록을 확인하고, 영문과 한글 페이지를 모두 열어 비교합니다.
+- Hextra 업데이트 절차: `pnpm hugo mod get -u github.com/imfing/hextra`로 올린 뒤 오버라이드 파일과 내부 클래스 목록을 확인하고, 영문과 한글 페이지를 모두 열어 비교합니다.
 
 ## Preview 구성
 
