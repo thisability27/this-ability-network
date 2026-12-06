@@ -43,7 +43,10 @@ document.addEventListener('DOMContentLoaded', function () {
       if (event.detail && !panel.inert && information.matches(':hover')) return;
       var open = panel.inert;
       setMenu(open);
-      if (open && !event.detail) panel.querySelector('.tao-information-group a')?.focus();
+      // Focus fails until the panel has rendered once, so wait two frames.
+      if (open && !event.detail) requestAnimationFrame(function () {
+        requestAnimationFrame(function () { panel.querySelector('.tao-information-group a')?.focus(); });
+      });
     });
     setMenu(false);
     header.addEventListener('pointerenter', function () { clearTimeout(hoverCloseTimer); });

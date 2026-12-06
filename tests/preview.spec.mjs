@@ -86,6 +86,39 @@ for (const { site, base, preview, logos } of sites) for (const { code, events, c
       });
     }
 
+    for (const width of [1280, 320]) {
+      test(`about button toggles the shared menu with the keyboard at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(detail);
+        const about = page.locator('.tao-information-trigger');
+        const panel = page.locator('#tao-home-links');
+        await expect(about).toHaveAttribute('aria-controls', 'tao-home-links');
+        await expect(about).toHaveAttribute('aria-expanded', 'false');
+
+        await about.focus();
+        await page.keyboard.press('Enter');
+        await expect(about).toHaveAttribute('aria-expanded', 'true');
+        await expect(panel).not.toHaveAttribute('inert');
+        await expect(panel.locator('.tao-information-group a').first()).toBeFocused();
+
+        await page.keyboard.press('Escape');
+        await expect(about).toHaveAttribute('aria-expanded', 'false');
+        await expect(panel).toHaveAttribute('inert');
+        await expect(about).toBeFocused();
+
+        await page.keyboard.press('Enter');
+        await expect(about).toHaveAttribute('aria-expanded', 'true');
+        await page.keyboard.press('Enter');
+        await expect(about).toHaveAttribute('aria-expanded', 'false');
+
+        await page.keyboard.press('Enter');
+        await expect(about).toHaveAttribute('aria-expanded', 'true');
+        await page.mouse.click(5, 790);
+        await expect(about).toHaveAttribute('aria-expanded', 'false');
+        await expect(panel).toHaveAttribute('inert');
+      });
+    }
+
     test('touch taps follow the top item link', async ({ browser, baseURL }) => {
       const context = await browser.newContext({ baseURL, viewport: { width: 320, height: 680 }, hasTouch: true, isMobile: true });
       const page = await context.newPage();
