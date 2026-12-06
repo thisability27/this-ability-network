@@ -2,10 +2,11 @@
   "name": "this-ability-network",
   "version": "0.1.1",
   "private": true,
+  "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9",
   "scripts": {
     "changeset": "changeset add",
     "changeset:status": "changeset status",
-    "release:version": "changeset version && npm install --package-lock-only --ignore-scripts",
+    "release:version": "changeset version && pnpm install --lockfile-only --ignore-scripts",
     "test:accessibility": "playwright test",
     "test:reading-mode": "playwright test reading-mode",
     "test:wcag": "playwright test wcag"

@@ -84,14 +84,40 @@ GitHub Actions measures the deployed English and Korean homepages after each rel
 
 <!-- /lighthouse:ko -->
 
+## Package Management
+
+Use Corepack and pnpm. The `packageManager` field in `package.json` pins the pnpm version, and `pnpm-lock.yaml` pins the dependencies.
+
+```sh
+npm install --global corepack@latest
+corepack enable
+pnpm install --frozen-lockfile
+```
+
+- Node.js 24 ships Corepack, but Node.js 25 and later do not. Installing the latest Corepack with the first command works on every version.
+- Keep pnpm current with `corepack use pnpm@latest`. It updates `packageManager` and `pnpm-lock.yaml` together. Review and commit both.
+- Run `pnpm add -D <package>@<version>` to add a dependency, and keep `package.json` versions exact.
+
+If you cannot use Corepack or pnpm, such as in a locked-down environment, npm works for local checks.
+
+```sh
+npm install --no-package-lock
+npx playwright install chromium
+npm run test:accessibility
+```
+
+- npm ignores `pnpm-lock.yaml`, so transitive dependency versions can differ from CI. Treat results as a reference and rerun with pnpm before you report them.
+- Do not commit `package-lock.json`. It is listed in `.gitignore`.
+- Run releases (`release:version`) and dependency updates with pnpm only.
+
 ## Changelog and Versioning
 
 Use Changesets to record changes in Korean. See [the changelog](/CHANGELOG.md) for release notes.
 
-1. Run `npm ci` to install the versioning tools.
-2. For each change, run `npm run changeset` and select the appropriate `patch`, `minor`, or `major` bump.
-3. Run `npm run changeset:status` to check the planned version.
-4. At release time, run `npm run release:version` to update the version, lockfile, and `CHANGELOG.md`. Review the generated changes, then create the release commit and version tag.
+1. Install the versioning tools as described in [Package Management](#package-management).
+2. For each change, run `pnpm changeset` and select the appropriate `patch`, `minor`, or `major` bump.
+3. Run `pnpm changeset:status` to check the planned version.
+4. At release time, run `pnpm release:version` to update the version, lockfile, and `CHANGELOG.md`. Review the generated changes, then create the release commit and version tag.
 
 ## Accessibility
 

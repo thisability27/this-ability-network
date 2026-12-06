@@ -9,3 +9,4 @@ playwright-report/
 .agents/skills/accessibility-inspect/
 .agents/skills/shared/
 .DS_Store
+package-lock.json

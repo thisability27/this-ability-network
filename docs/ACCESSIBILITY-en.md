@@ -4,12 +4,13 @@
 
 ## Automated checks
 
-Run these commands from the repository root with Hugo, Go, Node.js, and Python 3 available.
+Run these commands from the repository root with Hugo, Go, Node.js, and Python 3 available. See [package management](README-en.md#package-management) for Corepack setup and the npm fallback.
 
 ```sh
-npm ci
-npx playwright install chromium
-npm run test:accessibility
+corepack enable
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
+pnpm test:accessibility
 ```
 
 The tests use `scripts/build-pages.mjs` to build and serve the production site and the `/preview/` site on port 8776. Set `TAO_TEST_PORT` if that port is in use. The tests cover the home page, event listing, and event detail pages in both languages. `tests/preview.spec.mjs` checks the mega menu, mega footer, and country pages in both builds, plus logo switching in the preview. `tests/home.spec.mjs` checks link emphasis, pausing the musical staff animation, and reduced motion on the home page. The checks also cover the home page and event listing at 320 px and in dark mode. CI runs these checks on demand through the **Accessibility checks** workflow (`gh workflow run accessibility.yaml --ref <branch>`).
@@ -19,10 +20,10 @@ The tests use `scripts/build-pages.mjs` to build and serve the production site a
 The checks use the Level A and AA success criteria in the W3C WCAG 2.2 Recommendation (2024-12-12). WCAG 2.2 removed criterion 4.1.1. WCAG 3.0 is still a draft.
 
 ```sh
-npm run test:wcag
+pnpm test:wcag
 ```
 
-The same checks run with `npm run test:accessibility` and the manually triggered accessibility workflow.
+The same checks run with `pnpm test:accessibility` and the manually triggered accessibility workflow.
 
 - `docs/wcag-coverage.json` maps all 55 criteria to one or more approaches: an axe-core rule, a custom rule (`script`), a manual check (`manual`), or a finding that the criterion does not apply (`na`).
 - `scripts/wcag-rules.mjs` uses Playwright to check behavior outside axe-core's coverage. It checks focus ring contrast (1.4.11, 2.4.7), focus obscured by fixed content (2.4.11), touch target size with menus open (2.5.8), reflow at 320 px (1.4.10), and clipping when text spacing changes (1.4.12). Failures report the criterion number, selector, and measured value.
@@ -38,11 +39,11 @@ Automated checks cannot establish WCAG conformance on their own. Use the manual 
 
 See the [reading-mode-audit skill](../.agents/skills/reading-mode-audit/SKILL.md) for the test scope and how to interpret results.
 
-Run `npm run test:reading-mode` to check 22 pages across both languages, covering the home pages, event listings and details, country listings and details, and the about-this-site pages. The full accessibility workflow includes these tests.
+Run `pnpm test:reading-mode` to check 22 pages across both languages, covering the home pages, event listings and details, country listings and details, and the about-this-site pages. The full accessibility workflow includes these tests.
 
 - A test fails if extraction omits a title, body paragraph, link, image, or alternative text, or includes menu or footer content in the article.
 - In the logs, `candidate` records whether Mozilla considers a page eligible for reading mode. `navigation` records navigation content included in the extraction. These results concern text extraction, while browser controls and actual spoken output require manual checks.
-- Each test attaches its results as `readability.json`. To save a JSON report for other tools, run `npm run --silent test:reading-mode -- --reporter=json > reading-mode-results.json`.
+- Each test attaches its results as `readability.json`. To save a JSON report for other tools, run `pnpm --silent test:reading-mode --reporter=json > reading-mode-results.json`.
 
 ## Compare browser print output
 

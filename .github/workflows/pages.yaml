@@ -88,17 +88,37 @@ jobs:
     steps:
       - name: Check out release
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Enable Corepack
+        run: corepack enable
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Cache Chromium for Lighthouse
+        id: playwright-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-lighthouse-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
       - name: Install Chromium for Lighthouse
         run: |
-          npm ci
-          npx playwright install --with-deps --no-shell chromium
+          if [[ '${{ steps.playwright-cache.outputs.cache-hit }}' == 'true' ]]; then
+            pnpm exec playwright install-deps chromium
+          else
+            pnpm exec playwright install --with-deps --no-shell chromium
+          fi
           chrome_path=$(node -p 'require("@playwright/test").chromium.executablePath()')
           test -x "$chrome_path"
           printf 'CHROME_PATH=%s\n' "$chrome_path" >> "$GITHUB_ENV"
+      - name: Save Chromium cache for Lighthouse
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ steps.playwright-cache.outputs.cache-primary-key }}
       - name: Wait for deployed revision and collect reports
         env:
           SITE_URL: ${{ needs.deploy.outputs.page_url }}
