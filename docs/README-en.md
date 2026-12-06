@@ -7,10 +7,10 @@
   <img width="220" src="https://raw.githubusercontent.com/thisability27/this-ability-network/main/assets/image/network-logo-light.png" alt="This Ability Network logo" />
 </picture>
 
-[![Hugo 0.170.1](https://img.shields.io/badge/Hugo-0.170.1-FF4088?logo=hugo&logoColor=white)](/.github/workflows/pages.yaml)
+[![Hugo 0.170.1](https://img.shields.io/badge/Hugo-0.170.1-FF4088?logo=hugo&logoColor=white)](/tools/go.mod)
 [![Hextra 0.13.0](https://img.shields.io/badge/Hextra-0.13.0-525DDC)](/go.mod)
 [![Go 1.27.3](https://img.shields.io/badge/Go-1.27.3-007A96?logo=go&logoColor=white)](/go.mod)
-[![GitHub Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](/.github/workflows/pages.yaml)
+[![GitHub Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](/tools/go.mod)
 
 **[English](/docs/README-en.md)** · [한국어](/docs/README-ko.md)
 
@@ -20,10 +20,10 @@ This bilingual brand site introduces This Ability Network, a Los Angeles nonprof
 
 ## Run Locally
 
-Use Hugo 0.170.1 and Go 1.27.3 to match the deployment workflow. Start the development server from the repository root.
+Hugo is pinned in `tools/go.mod` and runs through Go, so install Go 1.27.3 and no global Hugo. `pnpm hugo` runs the pinned version (`go tool -modfile=tools/go.mod hugo`), and the first run builds it. Start the development server from the repository root.
 
 ```sh
-hugo server --bind 127.0.0.1 --port 8774
+pnpm hugo server --bind 127.0.0.1 --port 8774
 ```
 
 Open the [English](http://127.0.0.1:8774/en/) or [Korean](http://127.0.0.1:8774/ko/) site.

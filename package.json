@@ -6,6 +6,7 @@
   "scripts": {
     "changeset": "changeset add",
     "changeset:status": "changeset status",
+    "hugo": "go tool -modfile=tools/go.mod hugo",
     "release:version": "changeset version && pnpm install --lockfile-only --ignore-scripts",
     "test:accessibility": "playwright test",
     "test:reading-mode": "playwright test reading-mode",

@@ -35,20 +35,13 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
+          cache-dependency-path: |
+            go.sum
+            tools/go.sum
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
-      - name: Install Hugo
-        run: |
-          archive=hugo_0.170.1_linux-arm64.tar.gz
-          cd "$RUNNER_TEMP"
-          curl --fail --silent --show-error --location --retry 3 \
-            "https://github.com/gohugoio/hugo/releases/download/v0.170.1/$archive" \
-            --output "$archive"
-          echo "6f57f13bc47c000c0d36c7f5a446d6c06f7956d8e102cc2a13735e0c0225b2d2  $archive" | sha256sum --check
-          tar -xzf "$archive" hugo
-          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Build production and preview pages
         env:
           HUGO_GTM_CONTAINER_ID: ${{ vars.GTM_CONTAINER_ID }}

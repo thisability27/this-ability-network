@@ -7,10 +7,10 @@
   <img width="220" src="https://raw.githubusercontent.com/thisability27/this-ability-network/main/assets/image/network-logo-light.png" alt="This Ability Network 로고" />
 </picture>
 
-[![Hugo 0.170.1](https://img.shields.io/badge/Hugo-0.170.1-FF4088?logo=hugo&logoColor=white)](/.github/workflows/pages.yaml)
+[![Hugo 0.170.1](https://img.shields.io/badge/Hugo-0.170.1-FF4088?logo=hugo&logoColor=white)](/tools/go.mod)
 [![Hextra 0.13.0](https://img.shields.io/badge/Hextra-0.13.0-525DDC)](/go.mod)
 [![Go 1.27.3](https://img.shields.io/badge/Go-1.27.3-007A96?logo=go&logoColor=white)](/go.mod)
-[![GitHub Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](/.github/workflows/pages.yaml)
+[![GitHub Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](/tools/go.mod)
 
 [English](/docs/README-en.md) · **[한국어](/docs/README-ko.md)**
 
@@ -20,10 +20,10 @@
 
 ## 로컬 실행
 
-배포 환경과 같은 Hugo 0.170.1과 Go 1.27.3을 준비한 뒤 저장소 루트에서 실행합니다.
+Hugo는 `tools/go.mod`에 고정되어 Go로 실행하므로 Go 1.27.3만 준비하고 Hugo는 전역에 설치하지 않습니다. `pnpm hugo`가 고정된 버전(`go tool -modfile=tools/go.mod hugo`)을 실행하며, 처음 실행할 때 빌드합니다. 저장소 루트에서 개발 서버를 실행합니다.
 
 ```sh
-hugo server --bind 127.0.0.1 --port 8774
+pnpm hugo server --bind 127.0.0.1 --port 8774
 ```
 
 [영어](http://127.0.0.1:8774/en/)와 [한국어](http://127.0.0.1:8774/ko/) 페이지에서 확인할 수 있습니다.
