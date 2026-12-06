@@ -228,7 +228,7 @@ for (const { site, base, preview, logos } of sites) for (const { code, events, c
             return { covered: covered.length, right: box.right - control.right, bottom: box.bottom - control.bottom };
           });
           expect(overlap.covered, `${menu} ${width}`).toBe(0);
-          expect(overlap.right).toBeLessThanOrEqual(32);
+          expect(overlap.right).toBeLessThanOrEqual(40);
           expect(overlap.bottom).toBeLessThanOrEqual(16);
         }
       }

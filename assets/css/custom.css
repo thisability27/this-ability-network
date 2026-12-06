@@ -511,10 +511,13 @@ html.tao-new-logo .tao-about:has(.tao-logo-new) > :is(img, figure:not(.tao-about
   .tao-navbar nav { gap: 0; padding-inline: .5rem; }
   .tao-top-link { padding-inline: .2rem; font-size: .8rem; }
 }
-@media (max-width: 590px) {
+@media (max-width: 360px) {
+  .tao-top-link { padding-inline: .1rem; font-size: .75rem; }
+}
+@media (max-width: 620px) {
   .tao-navbar nav > a:first-child > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-@media (max-width: 660px) {
+@media (max-width: 680px) {
   html.tao-new-logo .tao-navbar nav > a:first-child > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 .tao-site-title {
@@ -527,10 +530,10 @@ html.tao-new-logo .tao-about:has(.tao-logo-new) > :is(img, figure:not(.tao-about
   line-height: 1.15;
   text-wrap: balance;
 }
-@media (max-width: 590px) {
+@media (max-width: 620px) {
   .tao-site-title { display: block; }
 }
-@media (max-width: 660px) {
+@media (max-width: 680px) {
   html.tao-new-logo .tao-site-title { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
