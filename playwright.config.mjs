@@ -17,7 +17,7 @@ export default defineConfig({
   webServer: {
     command: `node scripts/build-pages.mjs public ${baseURL}/ && python3 -m http.server ${port} --bind 127.0.0.1 --directory public`,
     url: baseURL,
-    timeout: 60_000,
+    timeout: 180_000,
     stderr: 'ignore',
   },
 });

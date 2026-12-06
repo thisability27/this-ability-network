@@ -30,6 +30,8 @@ jobs:
         with:
           node-version: '24'
           cache: pnpm
+      - name: Build pinned Hugo
+        run: go tool -modfile=tools/go.mod hugo version
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Cache Chromium
