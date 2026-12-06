@@ -38,7 +38,7 @@ target = 'static/design/logo/index.html'
 version = "2026-12-06"
 
 [params.tao]
-koreaContactEmail = "thisability27@gmail.com"
+koreaContactEmail = "thisability26@gmail.com"
 
 [params.search]
 enable = false
