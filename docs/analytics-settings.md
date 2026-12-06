@@ -47,6 +47,6 @@ API 인증 키 파일은 저장소에 커밋하지 않습니다.
 ## 개인정보 처리방침 갱신일
 
 한영 처리방침의 최종 갱신일은 GitHub Actions 저장소 변수 `PRIVACY_UPDATED_DATE`로 관리합니다.
-값은 `YYYY-MM-DD` 형식이며, 변경한 뒤 GitHub Pages 배포 워크플로를 다시 실행하면 일반 사이트와 미리보기에 함께 반영됩니다.
-로컬 빌드에서는 `HUGO_PRIVACY_UPDATED_DATE`를 설정합니다. 값이 없으면 최초 시행일인 2026년 12월 6일을 표시합니다.
+날짜(`YYYY-MM-DD`) 또는 UTC 오프셋을 포함한 RFC 3339 시각을 설정합니다. 시각은 `America/Los_Angeles`의 날짜로 표시되며 겨울에는 UTC-08:00, 여름에는 UTC-07:00입니다. 변경한 뒤 GitHub Pages 배포 워크플로를 다시 실행하면 일반 사이트와 미리보기에 함께 반영됩니다.
+로컬에서는 `scripts/build-pages.mjs`를 실행할 때 `HUGO_PRIVACY_UPDATED_DATE`를 설정합니다. 값이 없으면 최초 시행일인 2026년 12월 6일을 표시합니다.
 최종 갱신일은 시행일과 동의 재요청 버전과 별개입니다.

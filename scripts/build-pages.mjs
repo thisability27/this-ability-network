@@ -2,6 +2,23 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
+const privacyUpdatedAt = process.env.HUGO_PRIVACY_UPDATED_DATE;
+if (privacyUpdatedAt && !/^\d{4}-\d{2}-\d{2}$/.test(privacyUpdatedAt)) {
+    const hasOffset = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+    const instant = new Date(privacyUpdatedAt);
+    if (!hasOffset.test(privacyUpdatedAt) || Number.isNaN(instant.getTime())) {
+        throw new Error('HUGO_PRIVACY_UPDATED_DATE must use YYYY-MM-DD or an RFC 3339 timestamp with a UTC offset.');
+    }
+    const formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Los_Angeles',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    });
+    const parts = Object.fromEntries(formatter.formatToParts(instant).map(({ type, value }) => [type, value]));
+    process.env.HUGO_PRIVACY_UPDATED_DATE = `${parts.year}-${parts.month}-${parts.day}`;
+}
+
 const destination = resolve(process.argv[2] ?? 'public');
 const [hugo, ...hugoPrefix] = process.env.HUGO_BIN
     ? [process.env.HUGO_BIN]
