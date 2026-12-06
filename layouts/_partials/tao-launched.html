@@ -1,2 +1,2 @@
-{{- /* Non-production builds stay open for developers and reviewers. Production opens at params.tao.launchDate (evaluated at build time, so deploy after it). */ -}}
-{{- return (or (ne hugo.Environment "production") (not (now.Before (time.AsTime site.Params.tao.launchDate)))) -}}
+{{- /* Non-production builds stay open for developers and reviewers. Production opens at params.tao.analyticsLaunchDate (evaluated at build time, so deploy after it). */ -}}
+{{- return (or (ne hugo.Environment "production") (not (now.Before (time.AsTime site.Params.tao.analyticsLaunchDate)))) -}}

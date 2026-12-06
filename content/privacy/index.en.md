@@ -9,6 +9,8 @@ sidebar:
 
 Effective date: December 6, 2026
 
+Last updated: {{< tao-privacy-updated >}}
+
 This Ability Network (1721 N Broadway Ave, Los Angeles) runs this website and handles information as described below.
 
 ## Required and optional information {#categories}
