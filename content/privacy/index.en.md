@@ -61,9 +61,33 @@ Information is sent over an encrypted connection (HTTPS). Those who receive it (
 
 The site is served by GitHub Pages, and fonts are loaded from Google Fonts and jsDelivr. Whether or not you agree to analytics, these providers may process your IP address and browser information to deliver pages and fonts.
 
+## Korea Chapter membership {#membership-privacy}
+
+The Korea Chapter receives membership applications through Google Forms. The following summarizes the notice on the application form.
+
+- **Purpose** - Receive and verify membership applications, manage membership, and share information about chapter activities and events.
+- **Required information** - Name, membership type, phone number, email address, and area of residence at city, county, or district level.
+- **Optional information** - How you heard about the chapter, activities you are interested in, preferred contact method, support you need to participate, and your reasons for joining or any message you choose to share.
+- **Retention** - The form says information is kept until you end your membership or withdraw consent, and deleted promptly after it has served its purpose. Information that applicable law requires us to keep is retained for the legally required period. Retention periods for applications that are declined or withdrawn, and for downloaded response files, are undecided (TBA). We will announce them on this page once confirmed.
+- **Right to decline** - Declining consent for required information may make it difficult to process your application. You can still apply without answering optional questions. The form asks separately whether you want to receive chapter news and event announcements.
+- **Information in support requests** - Describe the accommodations you need to participate. If membership type or a support request can reveal disability or health information, please do not include diagnoses or medical history. The legal basis for processing such information and any separate consent process are undecided (TBA). We will announce them on this page and on the application form once confirmed.
+
+For general membership questions, email {{< tao-korea-contact >}}. For access, correction, or deletion requests, use the email in the Contact section below.
+
 ## Email {#email}
 
 If you email us, we use your address and message to reply and handle your request.
+
+## Privacy rights and additional information {#additional-privacy}
+
+- **Operator and responsible party** - This Ability Network. The U.S. headquarters is at 1721 N Broadway Ave, Los Angeles. The Korea Chapter address is undecided (TBA).
+- **No transfers** - Korea Chapter membership information is not transferred or disclosed to third parties before the Terms of Use take effect on January 1, 2027.
+- **Access, correction, deletion, restriction, and withdrawal of consent** - You may make requests under applicable law by writing to the email in the Contact section below. How identity and representatives are verified, and the request procedure, are undecided (TBA).
+- **Privacy contact and complaints** - U.S. headquarters accepts requests at the email in the Contact section below. The Korea Chapter's responsible person, contact details, and external complaint channels are undecided (TBA).
+- **Third-party disclosure, service providers, and international transfers** - The Google Forms account and contract, who can access responses, any sharing with U.S. headquarters, and the transfer destinations, data, purposes, retention periods, legal basis, and options to decline are undecided (TBA).
+- **Deletion and safeguards** - Deletion of original responses, exports, and backups, access controls, and the safeguards actually in use are undecided (TBA).
+- **Children's information** - The eligibility age, whether the Korea Chapter accepts applications from children under 14, and how legal guardian consent is obtained and verified are undecided (TBA).
+- **Policy updates** - We post changes and their effective dates on this page. Where previous versions can be found is undecided (TBA).
 
 ## Contact {#contact-privacy}
 

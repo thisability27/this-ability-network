@@ -1,8 +1,8 @@
 ---
 title: |-
   This Ability Network
-  United States
-linkTitle: United States
+  U.S. Headquarters
+linkTitle: U.S. headquarters
 toc: false
 sidebar:
   hide: true
@@ -13,7 +13,7 @@ menus:
     weight: 1
 ---
 
-This Ability Network is based in Los Angeles, California. This Ability Orchestra brings musicians of all abilities together to rehearse and perform.
+The U.S. headquarters of **This Ability Network** is based in Los Angeles, California. This Ability Orchestra brings musicians of all abilities together to rehearse and perform.
 
 ## Events
 

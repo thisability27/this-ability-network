@@ -431,7 +431,7 @@ html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
 }
 .tao-home-nav-links {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   min-height: 0;
   overflow: clip;
   width: 100%;
@@ -469,7 +469,7 @@ html:has(.tao-home-nav) { scroll-padding-top: var(--hextra-navbar-height); }
 .tao-footer-menu { border-bottom: 1px solid var(--tao-line); color: var(--tao-ink); }
 .tao-footer-menu-links {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-inline: auto;
   padding: 1.5rem .5rem;
   column-gap: clamp(.25rem, 4vw, 2rem);
@@ -547,6 +547,150 @@ main:has(> .tao-country-page) > h1::first-line {
   .tao-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+.tao-cta-widget:not([hidden]) {
+  position: fixed;
+  inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  max-width: calc(100% - 2rem);
+}
+
+.tao-floating-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  box-shadow: 0 3px 12px rgb(0 0 0 / .18);
+  padding: .75rem 1.25rem;
+  border: 1px solid var(--tao-bg);
+  border-radius: 999px;
+  background: var(--tao-navy);
+  color: var(--tao-bg);
+  font-weight: 650;
+  text-align: center;
+}
+
+.tao-floating-cta:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.tao-information-trigger { cursor: pointer; }
+.tao-information-group > .tao-mega-title { padding: .3rem .5rem; }
+:is(.tao-information-group, .tao-countries-group) a[aria-current="page"] { font-weight: 700; }
+
+.tao-membership-form { text-align: center; }
+
+.tao-membership-form > a {
+  display: inline-block;
+  max-width: 100%;
+  padding: .6rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  color: var(--tao-navy);
+  font-weight: 600;
+}
+
+.tao-membership-form > a:is(:hover, :focus-visible) {
+  background: var(--tao-soft);
+}
+
+@media (max-width: 767px) {
+  footer[inert] .tao-cta-widget:not([hidden]) { display: none; }
+
+  footer:has(:focus-visible) .tao-cta-widget:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+main a[href$="?subject=2027%20International%20Event"] {
+  display: inline-block;
+  min-height: 24px;
+}
+
+.tao-cta-options:not([hidden]),
+.tao-cta-actions button {
+  min-height: 44px;
+  padding: .5rem .75rem;
+  cursor: pointer;
+}
+
+.tao-cta-options:not([hidden]),
+.tao-cta-actions:not([hidden]) {
+  border: 1px solid var(--tao-line);
+  border-radius: .65rem;
+  background: var(--tao-bg);
+  color: var(--tao-ink);
+  box-shadow: 0 3px 12px rgb(0 0 0 / .18);
+}
+
+.tao-cta-options { min-width: 44px; }
+.tao-cta-actions:not([hidden]) {
+  position: absolute;
+  inset: auto 0 calc(100% + .5rem) auto;
+  display: grid;
+  min-width: max-content;
+}
+
+.tao-cta-actions button { text-align: start; }
+.tao-cta-actions button:is(:hover, :focus-visible) { background: var(--tao-soft); }
+
+@media (hover: hover) and (pointer: fine) {
+  .tao-cta-widget:not(:hover, :focus-within) .tao-cta-options[aria-expanded="false"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .tao-cta-widget { flex-direction: row-reverse; }
+}
+
+.tao-footer-menu .tao-footer-menu-links {
+  gap: 1.25rem clamp(.75rem, 3vw, 2rem);
+  padding: 1.5rem clamp(1rem, 4vw, 2.5rem) .75rem;
+}
+
+.tao-footer-tools {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 clamp(1rem, 4vw, 2.5rem) .75rem;
+}
+
+.tao-footer-tools .tao-logo-switch { position: static; }
+
+.tao-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  padding: .75rem clamp(1rem, 4vw, 2.5rem) calc(4.5rem + env(safe-area-inset-bottom));
+}
+
+.tao-footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+.tao-footer-legal a {
+  color: var(--tao-navy);
+  font-weight: 650;
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .tao-footer-menu .tao-footer-menu-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tao-footer-legal {
+    display: grid;
+    padding-block-end: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+
+.tao-navbar nav > a:first-child > span {
+  user-select: text;
+}
+
 .tao-privacy-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; padding: 0 1rem 1rem; font-size: .875rem; }
 .tao-privacy-links a, .tao-privacy-links button { min-height: 24px; color: inherit; text-decoration: underline; cursor: pointer; }
 .tao-privacy-links [hidden], .tao-consent[hidden] { display: none; }
@@ -582,3 +726,4 @@ main:has(> .tao-country-page) > h1::first-line {
   .tao-consent { max-height: 45vh; }
 }
 @media print { .tao-consent, .tao-privacy-links button { display: none; } }
+body:has(.tao-consent:not([hidden])) .tao-cta-widget { display: none; }

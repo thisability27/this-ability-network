@@ -1,0 +1,28 @@
+---
+title: Terms of Use
+toc: false
+sidebar:
+  hide: true
+---
+
+- Website operator: This Ability Network
+- Effective date: 12:00 a.m. on January 1, 2027 (Los Angeles local time)
+- Questions about these terms: [thisability26@gmail.com](mailto:thisability26@gmail.com)
+
+## Scope
+
+These terms cover access to information about This Ability Network, its activities by country, and its concerts and events.
+
+## Membership applications and external services
+
+The Korea Chapter receives membership applications through the Google Forms link on this website. Submitting the form is a request to join. Membership eligibility, approval criteria, and how applicants are notified are undecided (TBA) and being finalized. They will be announced on this page and on the application form once confirmed. If you have questions before then, email [thisability26@gmail.com](mailto:thisability26@gmail.com).
+
+When using an external service, review its terms and privacy information. See the [Privacy Policy](../privacy/#membership-privacy) for how the Korea Chapter handles application information.
+
+## Use of content
+
+The respective rights holders retain the rights to text and images published on this website. Ask the rights holder for permission before using material beyond what applicable law or the terms displayed with the material allow.
+
+## Changes to these terms
+
+We will post changes and their effective dates on this page. We post changes at least 7 days before they take effect. For changes that are unfavorable to users or otherwise significant, we post them at least 30 days before.

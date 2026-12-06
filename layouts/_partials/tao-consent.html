@@ -5,7 +5,7 @@
     {{- errorf "HUGO_GTM_CONTAINER_ID must be a Google Tag Manager container ID" -}}
   {{- end -}}
 {{- end -}}
-{{- $enabled := or $id (eq hugo.Environment "preview") -}}
+{{- $enabled := and (partial "tao-launched.html" .) (or $id (eq hugo.Environment "preview")) -}}
 <div class="tao-privacy-links">
   {{ if ne hugo.Environment "preview" }}<a href="{{ "privacy/" | relLangURL }}">{{ T "tao-privacy-policy" }}</a>{{ end }}
   {{- if $enabled }}

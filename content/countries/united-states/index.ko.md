@@ -1,8 +1,8 @@
 ---
 title: |-
   This Ability Network
-  미국
-linkTitle: 미국
+  미국 본부
+linkTitle: 미국 본부
 toc: false
 sidebar:
   hide: true
@@ -13,7 +13,7 @@ menus:
     weight: 1
 ---
 
-This Ability Network는 미국 캘리포니아주 로스앤젤레스에 기반을 두고 있습니다. This Ability Orchestra에서는 다양한 능력의 음악가들이 함께 연습하고 공연합니다.
+**This Ability Network** 미국 본부는 캘리포니아주 로스앤젤레스를 중심으로 활동합니다. This Ability Orchestra에서는 다양한 능력의 음악가들이 함께 연습하고 공연합니다.
 
 ## 행사
 

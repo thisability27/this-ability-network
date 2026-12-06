@@ -29,6 +29,10 @@ Use the pause button beside the musical staff on the home page to stop the anima
 
 We use the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA as our target and check these ways of using the site as we improve it.
 
+## Terms of Use and Privacy Policy {#site-policies}
+
+Read the [Terms of Use](../terms/) for the conditions of using this site and the [Privacy Policy](../privacy/) for information about how personal data is handled.
+
 ## Having trouble using the site? {#feedback}
 
 [Email us](mailto:info@thisabilitynetwork.com) with the page and what you were trying to do. A message such as “I had trouble reading the concert date on my phone” helps us understand what to check.

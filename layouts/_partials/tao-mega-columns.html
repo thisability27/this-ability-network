@@ -24,11 +24,11 @@
 {{- $eventsPage := . }}
 {{- $pastEvents := where .RegularPages "Date" "le" now }}
 <div class="tao-mega-column" role="group" aria-labelledby="{{ $idPrefix }}-events-title">
-  <p class="tao-mega-title" id="{{ $idPrefix }}-events-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+  <p class="tao-mega-title" id="{{ $idPrefix }}-events-title"><a href="{{ .RelPermalink }}">{{ T "tao-tab-events" }}</a></p>
   {{- range $pastEvents.GroupByDate "2006" "desc" }}
     {{- if ne .Key "0001" }}
     {{- $url := $eventsPage.RelPermalink }}
-    {{- if in $eventsPage.Fragments.Identifiers .Key }}
+    {{- if in $eventsPage.Content (printf `id="%s"` .Key) }}
       {{- $url = printf "%s#%s" $url .Key }}
     {{- end }}
     <a href="{{ $url }}">{{ .Key }}</a>
@@ -36,11 +36,13 @@
   {{- end }}
 </div>
 {{- end }}
-{{- range where site.Menus.main "Params.tao_column" "countries" }}
-<div class="tao-mega-column" role="group" aria-labelledby="{{ $idPrefix }}-countries-title">
-  <p class="tao-mega-title" id="{{ $idPrefix }}-countries-title"><a href="{{ .URL }}">{{ or (T .Identifier) .Name }}</a></p>
-  {{- range .Children }}
-  <a href="{{ .URL }}">{{ or (T .Identifier) .Name }}</a>
-  {{- end }}
+{{- with site.GetPage "/countries" }}
+<div class="tao-mega-column tao-countries-group" role="group" aria-labelledby="{{ $idPrefix }}-countries-title">
+  <p class="tao-mega-title" id="{{ $idPrefix }}-countries-title"><a href="{{ .RelPermalink }}">{{ T "tao-tab-countries" }}</a></p>
+  {{- partial "tao-section-links.html" (dict "page" $.page "paths" (slice "/countries/united-states" "/countries/south-korea")) }}
 </div>
 {{- end }}
+<div class="tao-mega-column tao-information-group" role="group" aria-labelledby="{{ $idPrefix }}-information-title">
+  <p class="tao-mega-title" id="{{ $idPrefix }}-information-title">{{ T "tao-information" }}</p>
+  {{- partial "tao-section-links.html" (dict "page" .page "paths" (slice "/about-this-site" "/privacy" "/terms")) }}
+</div>

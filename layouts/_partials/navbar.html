@@ -19,26 +19,22 @@
 
   <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
     {{- /* Mark Hextra's brand link as a menu trigger without overriding the partial. */}}
-    {{- $brand := replaceRE `<a ` `<a data-tao-menu-trigger ` (partial "navbar-title.html" .) 1 }}
+    {{- $brand := replaceRE `<a ` `<a draggable="false" data-tao-menu-trigger ` (partial "navbar-title.html" .) 1 }}
     {{- if $preview }}
     {{- $newLogo := printf `<img class="tao-logo-new hx:mr-2 hx:block hx:dark:hidden" src="%s" alt="" height="32" width="100"><img class="tao-logo-new hx:mr-2 hx:hidden hx:dark:block" src="%s" alt="" height="32" width="100">` (resources.Get "brand/tan-preview.svg").RelPermalink (resources.Get "brand/tan-preview-dark.svg").RelPermalink }}
     {{- $brand = replaceRE `(<span)` (printf `%s${1}` $newLogo) $brand 1 }}
     {{- end }}
     {{ $brand | safeHTML }}
-    {{- $countries := where .Site.Menus.main "Params.tao_column" "countries" }}
-    {{- $topLinks := slice }}
     {{- with site.GetPage "/events" }}
-      {{- $topLinks = $topLinks | append (dict "name" .Title "url" .RelPermalink "page" .) }}
+    <a href="{{ .RelPermalink }}" class="tao-top-link" data-tao-menu-trigger{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>{{ T "tao-tab-events" }}</a>
     {{- end }}
-    {{- range $countries }}
-      {{- $topLinks = $topLinks | append (dict "name" (or (T .Identifier) .Name) "url" .URL "page" .Page) }}
+    {{- with site.GetPage "/countries" }}
+    <a href="{{ .RelPermalink }}" class="tao-top-link" data-tao-menu-trigger{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>{{ T "tao-tab-countries" }}</a>
     {{- end }}
-    {{- range $topLinks }}
-    <a href="{{ .url }}" class="tao-top-link" data-tao-menu-trigger{{ with .page }}{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}{{ end }}>{{ .name }}</a>
-    {{- end }}
+    <button type="button" class="tao-top-link tao-information-trigger" data-tao-menu-trigger aria-controls="tao-home-links" aria-expanded="false">{{ T "tao-information" }}</button>
     <div id="tao-home-links" class="tao-home-nav" role="group" aria-label="{{ T "tao-home-navigation" }}" inert>
       <div class="tao-home-nav-links">
-        {{- partial "tao-mega-columns.html" (dict "idPrefix" "tao-mega") }}
+        {{- partial "tao-mega-columns.html" (dict "idPrefix" "tao-mega" "page" .) }}
       </div>
       {{- partial "tao-logo-switch.html" . }}
     </div>

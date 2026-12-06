@@ -39,7 +39,7 @@ Google Analytics와 Google Tag Manager의 설정 중 개인정보 처리방침�
 ## 값이 바뀌면
 
 1. 이 문서의 값과 확인일을 갱신합니다.
-2. 한영 개인정보 처리방침(`content/privacy/`, `preview-overrides/content/privacy/`)을 맞춥니다.
+2. 한영 개인정보 처리방침(`content/privacy/`)을 맞춥니다.
 3. 수집 항목, 목적, 받는 곳이 늘거나 보관 기간이 길어지면 `params.taoConsent.version`을 올립니다.
 
 API 인증 키 파일은 저장소에 커밋하지 않습니다.
