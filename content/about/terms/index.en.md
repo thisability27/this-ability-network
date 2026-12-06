@@ -1,6 +1,8 @@
 ---
 title: Terms of Use
 toc: false
+aliases:
+  - /terms/
 sidebar:
   hide: true
 ---

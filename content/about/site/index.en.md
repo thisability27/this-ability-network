@@ -2,6 +2,8 @@
 title: About this site
 description: Accessibility information for the This Ability Network website.
 toc: false
+aliases:
+  - /about-this-site/
 sidebar:
   hide: true
   exclude: true
@@ -13,11 +15,11 @@ This site introduces This Ability Network, its programs, and its events in Engli
 
 ### Find concert information without a mouse {#keyboard}
 
-Press `Tab` to move between links and buttons, and `Enter` to select one. For example, choose a poster in the [home concert list](../#concerts) to open a larger view. Press `Esc` to close it and return to the poster you selected.
+Press `Tab` to move between links and buttons, and `Enter` to select one. For example, choose a poster in the [home concert list](../../#concerts) to open a larger view. Press `Esc` to close it and return to the poster you selected.
 
 ### Hear what’s in a photo or on a poster {#image-descriptions}
 
-A screen reader can read the description of a photo aloud. For example, the orchestra photo description tells you that the conductor and musicians are performing on stage. On the [event details page](../events/2026-chla-fundraiser/), you can also find the concert date and the purpose of the fundraiser in the page text.
+A screen reader can read the description of a photo aloud. For example, the orchestra photo description tells you that the conductor and musicians are performing on stage. On the [event details page](../../events/2026-chla-fundraiser/), you can also find the concert date and the purpose of the fundraiser in the page text.
 
 ### Make text larger or dim the screen {#reading}
 

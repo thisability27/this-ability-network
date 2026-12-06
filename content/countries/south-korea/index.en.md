@@ -28,7 +28,7 @@ This Ability Network Korea supports arts and cultural activities for people with
 
 {{< tao-korea-form >}}
 
-Before submitting the form, read the [membership privacy notice](../../privacy/#membership-privacy) to see what information we collect and how long we keep it. For questions about membership or Korea Chapter activities, email {{< tao-korea-contact >}}.
+Before submitting the form, read the [membership privacy notice](../../about/privacy/#membership-privacy) to see what information we collect and how long we keep it. For questions about membership or Korea Chapter activities, email {{< tao-korea-contact >}}.
 
 ## Policies
 

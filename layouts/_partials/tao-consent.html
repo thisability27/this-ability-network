@@ -12,7 +12,7 @@
 </div>
 <section class="tao-consent" data-tao-consent="{{ $id }}" data-tao-consent-version="{{ site.Params.taoConsent.version }}" aria-labelledby="tao-consent-title" hidden>
   <h2 id="tao-consent-title" tabindex="-1">{{ T "tao-consent-title" }}</h2>
-  <p>{{ T "tao-consent-text" }} {{ T "tao-consent-details-before" }} <a href="{{ "privacy/" | relLangURL }}">{{ T "tao-privacy-policy" }}</a>{{ T "tao-consent-details-after" }}</p>
+  <p>{{ T "tao-consent-text" }} {{ T "tao-consent-details-before" }} <a href="{{ "about/privacy/" | relLangURL }}">{{ T "tao-privacy-policy" }}</a>{{ T "tao-consent-details-after" }}</p>
   <div id="tao-consent-detail" class="tao-consent-detail" hidden>
     <label><input type="checkbox" checked disabled> <strong>{{ T "tao-consent-required" }}</strong> <span>{{ T "tao-consent-required-text" }}</span></label>
     <label><input type="checkbox" data-tao-consent-analytics> <strong>{{ T "tao-consent-optional" }}</strong> <span>{{ T "tao-consent-optional-text" }}</span></label>

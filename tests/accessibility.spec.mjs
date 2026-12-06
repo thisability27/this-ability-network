@@ -3,7 +3,7 @@ import axe from 'axe-core';
 
 const home = '';
 const archive = 'events/';
-const about = 'about-this-site/';
+const about = 'about/site/';
 const details = [
   '2017-celebrating-supermoms',
   '2018-celebrating-supermoms',

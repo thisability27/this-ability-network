@@ -130,5 +130,5 @@ These details are for the U.S. headquarters. For other countries, see [Countries
 
 Explore This Ability Network, its inclusive orchestra, and upcoming and past events in English and Korean. We follow web accessibility guidelines to help everyone use the site.
 
-[View site information](./about-this-site/)
+[View site information](./about/site/)
 {.tao-program-detail}

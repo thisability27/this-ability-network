@@ -2,6 +2,8 @@
 title: Privacy Policy
 description: What information and cookies the This Ability Network website handles, and the choices you have.
 toc: false
+aliases:
+  - /privacy/
 sidebar:
   hide: true
   exclude: true

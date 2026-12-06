@@ -2,6 +2,8 @@
 title: 개인정보 처리방침
 description: This Ability Network 웹사이트가 처리하는 정보와 쿠키, 선택 방법을 안내합니다.
 toc: false
+aliases:
+  - /privacy/
 sidebar:
   hide: true
   exclude: true
