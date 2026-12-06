@@ -16,6 +16,8 @@ const routes = [
   'countries/south-korea/',
   'countries/united-states/',
   'about-this-site/',
+  'privacy/',
+  'terms/',
 ];
 
 for (const language of ['en', 'ko']) {
