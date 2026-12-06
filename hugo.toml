@@ -40,7 +40,6 @@ version = "2026-12-06"
 [params.tao]
 koreaContactEmail = "thisability26@gmail.com"
 koreaFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLScjS10b9u_acwjGaIWD43LHx3wv6qlFjPzmPRoEH0JI4InSIw/viewform"
-koreaMembershipOpensAt = "2026-12-07T00:00:00-08:00"
 analyticsLaunchDate = "2027-01-01T00:00:00-08:00"
 
 [params.search]
