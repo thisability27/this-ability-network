@@ -6,7 +6,7 @@ sidebar:
 ---
 
 - Website operator: This Ability Network
-- Effective date: 12:00 a.m. on December 7, 2027 (Los Angeles local time)
+- Effective date: 12:00 a.m. on January 1, 2027 (Los Angeles local time)
 - Questions about these terms: [thisability26@gmail.com](mailto:thisability26@gmail.com)
 
 ## Scope
@@ -15,7 +15,7 @@ These terms cover access to information about This Ability Network, its activiti
 
 ## Membership applications and external services
 
-The Korea Chapter receives membership applications through the Google Forms link on this website. Submitting the form is a request to join. Membership eligibility, approval criteria, and how applicants are notified are being finalized and will be announced on this page and on the application form once confirmed. If you have questions before then, email [thisability26@gmail.com](mailto:thisability26@gmail.com).
+The Korea Chapter receives membership applications through the Google Forms link on this website. Submitting the form is a request to join. Membership eligibility, approval criteria, and how applicants are notified are undecided (TBA) and being finalized. They will be announced on this page and on the application form once confirmed. If you have questions before then, email [thisability26@gmail.com](mailto:thisability26@gmail.com).
 
 When using an external service, review its terms and privacy information. See the [Privacy Policy](../privacy/#membership-privacy) for how the Korea Chapter handles application information.
 

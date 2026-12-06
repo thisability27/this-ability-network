@@ -6,7 +6,7 @@ sidebar:
 ---
 
 - 운영 주체: This Ability Network (디스어빌리티네트워크)
-- 시행일: 2027년 12월 7일 0시 (미국 로스앤젤레스 현지 시각)
+- 시행일: 2027년 1월 1일 0시 (미국 로스앤젤레스 현지 시각)
 - 약관 문의: [thisability26@gmail.com](mailto:thisability26@gmail.com)
 
 ## 적용 범위
@@ -15,7 +15,7 @@ sidebar:
 
 ## 회원가입 신청과 외부 서비스
 
-한국 지부 회원가입 신청은 사이트에서 연결하는 Google Forms에서 접수합니다. 신청서 제출은 가입을 신청하는 절차입니다. 가입 대상, 승인 기준, 결과 안내 방법은 곧 확정될 예정이며, 확정되면 이 페이지와 신청 양식에 안내합니다. 확정 전에 궁금한 점이 있으면 [thisability26@gmail.com](mailto:thisability26@gmail.com)으로 문의해 주세요.
+한국 지부 회원가입 신청은 사이트에서 연결하는 Google Forms에서 접수합니다. 신청서 제출은 가입을 신청하는 절차입니다. 가입 대상, 승인 기준, 결과 안내 방법은 미결(TBA)이며 곧 확정될 예정입니다. 확정되면 이 페이지와 신청 양식에 안내합니다. 확정 전에 궁금한 점이 있으면 [thisability26@gmail.com](mailto:thisability26@gmail.com)으로 문의해 주세요.
 
 외부 서비스 이용 시 해당 서비스의 이용 조건과 개인정보 보호 안내를 확인해 주세요. 한국 지부의 신청 정보 처리에 관한 내용은 [개인정보 처리방침](../privacy/#membership-privacy)에서 확인할 수 있습니다.
 
