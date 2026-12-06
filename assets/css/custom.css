@@ -526,7 +526,10 @@ html.tao-new-logo .tao-about:has(.tao-logo-new) > :is(img, figure:not(.tao-about
 }
 @media (max-width: 420px) {
   .tao-navbar nav { gap: 0; padding-inline: .5rem; }
-  .tao-top-link { padding-inline: .2rem; font-size: .8rem; }
+  .tao-top-link { padding-inline: .5rem; font-size: .8rem; }
+}
+@media (max-width: 390px) {
+  .tao-top-link { padding-inline: .35rem; }
 }
 @media (max-width: 360px) {
   .tao-top-link { min-width: 24px; padding-inline: .1rem; font-size: .75rem; text-align: center; }
