@@ -43,6 +43,8 @@
 </div>
 {{- end }}
 <div class="tao-mega-column tao-information-group" role="group" aria-labelledby="{{ $idPrefix }}-information-title">
-  <p class="tao-mega-title" id="{{ $idPrefix }}-information-title">{{ T "tao-information" }}</p>
+  <p class="tao-mega-title" id="{{ $idPrefix }}-information-title">
+    {{- with site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ T "tao-information" }}</a>{{ else }}{{ T "tao-information" }}{{ end -}}
+  </p>
   {{- partial "tao-section-links.html" (dict "page" .page "paths" (slice "/about-this-site" "/privacy" "/terms")) }}
 </div>

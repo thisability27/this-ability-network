@@ -1,0 +1,30 @@
+{{- $paths := slice "/about-this-site" "/privacy" "/terms" -}}
+<ul class="tao-about-tree">
+  {{- range $paths }}
+  {{- with site.GetPage . }}
+  {{- $page := . }}
+  {{- $headings := $page.Fragments.Headings }}
+  {{- /* Content without an H1 is wrapped in one untitled root heading. */ -}}
+  {{- if and (eq (len $headings) 1) (eq (index $headings 0).Title "") }}{{ $headings = (index $headings 0).Headings }}{{ end }}
+  <li>
+    <a href="{{ $page.RelPermalink }}">{{ $page.LinkTitle }}</a>
+    {{- with $headings }}
+    <ul>
+      {{- range . }}
+      <li>
+        <a href="{{ $page.RelPermalink }}#{{ .ID }}">{{ .Title | plainify }}</a>
+        {{- with .Headings }}
+        <ul>
+          {{- range . }}
+          <li><a href="{{ $page.RelPermalink }}#{{ .ID }}">{{ .Title | plainify }}</a></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </li>
+  {{- end }}
+  {{- end }}
+</ul>
