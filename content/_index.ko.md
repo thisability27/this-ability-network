@@ -130,5 +130,5 @@ Calvary Faith Church에서 열린 공연으로, 로스앤젤레스 어린이병�
 
 이 사이트에서는 This Ability Network와 오케스트라 활동, 예정 행사와 지난 공연을 한국어와 영어로 살펴볼 수 있습니다. 누구나 이용할 수 있도록 웹 접근성 지침을 따릅니다.
 
-[사이트 정보 자세히 보기](./about-this-site/)
+[사이트 정보 자세히 보기](./about/site/)
 {.tao-program-detail}

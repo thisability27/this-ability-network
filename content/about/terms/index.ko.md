@@ -1,6 +1,8 @@
 ---
 title: 이용약관
 toc: false
+aliases:
+  - /terms/
 sidebar:
   hide: true
 ---

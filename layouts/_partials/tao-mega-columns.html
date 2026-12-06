@@ -46,5 +46,5 @@
   <p class="tao-mega-title" id="{{ $idPrefix }}-information-title">
     {{- with site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ T "tao-information" }}</a>{{ else }}{{ T "tao-information" }}{{ end -}}
   </p>
-  {{- partial "tao-section-links.html" (dict "page" .page "paths" (slice "/about-this-site" "/privacy" "/terms")) }}
+  {{- partial "tao-section-links.html" (dict "page" .page "paths" (slice "/about/site" "/about/privacy" "/about/terms")) }}
 </div>

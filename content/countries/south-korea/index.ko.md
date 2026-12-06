@@ -28,7 +28,7 @@ This Ability Network 한국 지부는 ‘**디스빌리티 네트워크 코리�
 
 {{< tao-korea-form >}}
 
-신청서를 제출하기 전에 [회원가입 개인정보 수집·이용 안내](../../privacy/#membership-privacy)에서 수집 항목과 보유 기간을 확인해 주세요. 회원가입이나 한국 지부 활동에 관한 문의는 {{< tao-korea-contact >}}으로 보내주세요.
+신청서를 제출하기 전에 [회원가입 개인정보 수집·이용 안내](../../about/privacy/#membership-privacy)에서 수집 항목과 보유 기간을 확인해 주세요. 회원가입이나 한국 지부 활동에 관한 문의는 {{< tao-korea-contact >}}으로 보내주세요.
 
 ## 정책
 

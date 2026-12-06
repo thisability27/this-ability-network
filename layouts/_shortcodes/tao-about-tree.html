@@ -1,4 +1,4 @@
-{{- $paths := slice "/about-this-site" "/privacy" "/terms" -}}
+{{- $paths := slice "/about/site" "/about/privacy" "/about/terms" -}}
 <ul class="tao-about-tree">
   {{- range $paths }}
   {{- with site.GetPage . }}
