@@ -13,7 +13,7 @@
   <div>{{ T "tao-footer-copyright" }}</div>
 </div>
 {{ partial "tao-consent.html" .context }}
-{{- with .context.Site.GetPage "countries/south-korea" }}
+{{- with and (partial "tao-launched.html" .context) (.context.Site.GetPage "countries/south-korea") }}
 <div class="tao-cta-widget">
   <a class="tao-floating-cta" href="{{ .RelPermalink }}#apply">{{ T "tao-korea-join" }}</a>
   <button class="tao-cta-options" type="button" aria-label="{{ T "tao-cta-options" }}" aria-controls="tao-cta-actions" aria-expanded="false" hidden>⋯</button>

@@ -26,8 +26,7 @@ There are no confirmed event dates in the Republic of Korea (South Korea; hereaf
 
 This Ability Network Korea supports arts and cultural activities for people with developmental disabilities. Through the arts, we create opportunities for people with different abilities to make things together and connect with one another.
 
-[Apply for membership on Google Forms (in Korean)](https://docs.google.com/forms/d/e/1FAIpQLScjS10b9u_acwjGaIWD43LHx3wv6qlFjPzmPRoEH0JI4InSIw/viewform)
-{.tao-membership-form}
+{{< tao-korea-form >}}
 
 Before submitting the form, read the [membership privacy notice](../../privacy/#membership-privacy) to see what information we collect and how long we keep it. For questions about membership or Korea Chapter activities, email {{< tao-korea-contact >}}.
 

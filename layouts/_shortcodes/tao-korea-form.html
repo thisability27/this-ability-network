@@ -1,0 +1,5 @@
+{{- if partial "tao-launched.html" . -}}
+<p class="tao-membership-form"><a href="{{ site.Params.tao.koreaFormUrl }}">{{ T "tao-korea-form-open" }}</a></p>
+{{- else -}}
+<p class="tao-membership-form tao-membership-form-closed">{{ T "tao-korea-form-closed" }}</p>
+{{- end -}}
