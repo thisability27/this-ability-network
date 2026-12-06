@@ -384,6 +384,23 @@ main :where(p, li) > a:where(:not([class], .content *, .tao-event-updates *)) {
 }
 
 .hextra-card-subtitle { color: var(--tao-muted); }
+.tao-event-list { display: grid; gap: 1rem; }
+.tao-event-list > * { grid-column: 1 / -1; }
+@media (min-width: 768px) {
+  .tao-event-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tao-event-list > :is(.tao-event-year, .tao-event-entry) { grid-column: auto; }
+}
+.tao-event-entry {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--tao-line);
+  border-radius: .5rem;
+}
+.tao-event-entry img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+.tao-event-entry p { margin: .65rem 1rem; }
+.tao-event-entry a { color: inherit; font-family: var(--tao-font-display); }
+.tao-event-entry a::after { position: absolute; inset: 0; content: ""; }
+.tao-event-entry:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
 .tao-event-years a { color: var(--tao-navy); }
 
 @media (max-width: 767px) {

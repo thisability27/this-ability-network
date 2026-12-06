@@ -1,0 +1,9 @@
+<div class="tao-event-entry">
+  {{ with .Get "image" }}
+    {{ $poster := resources.Get (strings.TrimPrefix "/assets/" .) }}
+    <img src="{{ strings.TrimPrefix "/" . | relURL }}" alt="{{ $.Get "alt" }}" width="{{ $poster.Width }}" height="{{ $poster.Height }}">
+  {{ end }}
+  <p><strong><a href="{{ (.Page.GetPage (.Get "link")).RelPermalink }}">{{ .Get "title" }}</a></strong></p>
+  <p>{{ .Get "subtitle" }}</p>
+  {{ with .Get "tag" }}<p><small>{{ . }}</small></p>{{ end }}
+</div>

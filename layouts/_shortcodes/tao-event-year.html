@@ -1,4 +1,4 @@
-<section>
+<section class="tao-event-year">
   {{ printf "### %s {#%s}" (.Get "heading") (.Get "year") | .Page.RenderString (dict "display" "block") }}
   {{ .Inner }}
 </section>
