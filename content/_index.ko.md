@@ -121,10 +121,12 @@ Calvary Faith Church에서 열린 공연으로, 로스앤젤레스 어린이병�
 
 - **이메일**: [info@thisabilitynetwork.com](mailto:info@thisabilitynetwork.com)
 - **전화**: [323-979-3388](tel:+13239793388)
-- **주소**: 1721 N Broadway Ave, Los Angeles
+- **주소**: 1721 N Broadway Ave, Los Angeles (미국 본부)
 - **비영리단체**: This Ability Network, 501(c)(3), 고유번호(EIN) 93-1977627
 
-## 이 사이트에 대하여 {#about-this-site .section-title}
+위 연락처는 미국 본부의 정보입니다. 다른 국가의 안내는 [국가](./countries/) 페이지를 참고해 주세요.
+
+## 사이트 정보 {#about-this-site .section-title}
 
 이 사이트에서는 This Ability Network와 오케스트라 활동, 예정 행사와 지난 공연을 한국어와 영어로 살펴볼 수 있습니다. 누구나 이용할 수 있도록 웹 접근성 지침을 따릅니다.
 

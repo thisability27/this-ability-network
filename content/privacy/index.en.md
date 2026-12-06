@@ -61,6 +61,19 @@ Information is sent over an encrypted connection (HTTPS). Those who receive it (
 
 The site is served by GitHub Pages, and fonts are loaded from Google Fonts and jsDelivr. Whether or not you agree to analytics, these providers may process your IP address and browser information to deliver pages and fonts.
 
+## Korea Chapter membership {#membership-privacy}
+
+The Korea Chapter receives membership applications through Google Forms. The following summarizes the notice on the application form.
+
+- **Purpose** - Receive and verify membership applications, manage membership, and share information about chapter activities and events.
+- **Required information** - Name, membership type, phone number, email address, and area of residence at city, county, or district level.
+- **Optional information** - How you heard about the chapter, activities you are interested in, preferred contact method, support you need to participate, and your reasons for joining or any message you choose to share.
+- **Retention** - The form says information is kept until you end your membership or withdraw consent, and deleted promptly after it has served its purpose. Information that applicable law requires us to keep is retained for the legally required period. Retention periods for applications that are declined or withdrawn, and for downloaded response files, are **[To be confirmed]**.
+- **Right to decline** - Declining consent for required information may make it difficult to process your application. You can still apply without answering optional questions. The form asks separately whether you want to receive chapter news and event announcements.
+- **Information in support requests** - Describe the accommodations you need to participate. If membership type or a support request can reveal disability or health information, the need to process it, the legal basis, and any separate consent process are **[To be confirmed]**.
+
+For general membership questions, email {{< tao-korea-contact >}}. For access, correction, or deletion requests, use the email in the Contact section below.
+
 ## Email {#email}
 
 If you email us, we use your address and message to reply and handle your request.

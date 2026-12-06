@@ -35,3 +35,14 @@ tao-consent-optional-text: "Sends pages visited, actions on the site, device typ
 tao-consent-save: "Save choices"
 tao-consent-details-before: "For details, see the"
 tao-consent-details-after: "."
+
+tao-korea-join: "Join the Korea Chapter"
+
+tao-information: "About"
+
+tao-cta-options: "Membership announcement options"
+tao-cta-dismiss-page: "Dismiss"
+tao-cta-dismiss-today: "Hide for today"
+
+tao-tab-events: "Events"
+tao-tab-countries: "Countries"

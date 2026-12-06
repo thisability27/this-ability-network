@@ -1,8 +1,27 @@
 <nav class="tao-footer-menu" aria-label="{{ T "tao-footer-navigation" }}">
   <div class="tao-footer-menu-links hextra-max-footer-width">
-    {{- partial "tao-mega-columns.html" (dict "idPrefix" "tao-footer-mega") }}
+    {{- partial "tao-mega-columns.html" (dict "idPrefix" "tao-footer-mega" "page" .context) }}
   </div>
-  {{- partial "tao-logo-switch.html" .context }}
+  <div class="tao-footer-tools hextra-max-footer-width">
+    {{- partial "tao-logo-switch.html" .context }}
+  </div>
 </nav>
-<div class="tao-footer hextra-max-footer-width">{{ T "tao-footer-copyright" }}</div>
+<div class="tao-footer tao-footer-legal hextra-max-footer-width">
+  <div class="tao-footer-legal-links">
+    {{- partial "tao-section-links.html" (dict "page" .context "paths" (slice "/privacy" "/terms")) }}
+  </div>
+  <div>{{ T "tao-footer-copyright" }}</div>
+</div>
 {{ partial "tao-consent.html" .context }}
+{{- with .context.Site.GetPage "countries/south-korea" }}
+<div class="tao-cta-widget">
+  <a class="tao-floating-cta" href="{{ .RelPermalink }}#apply">{{ T "tao-korea-join" }}</a>
+  <button class="tao-cta-options" type="button" aria-label="{{ T "tao-cta-options" }}" aria-controls="tao-cta-actions" aria-expanded="false" hidden>⋯</button>
+  <div id="tao-cta-actions" class="tao-cta-actions" hidden>
+    <button type="button" data-tao-cta-dismiss="page">{{ T "tao-cta-dismiss-page" }}</button>
+    <button type="button" data-tao-cta-dismiss="today">{{ T "tao-cta-dismiss-today" }}</button>
+  </div>
+</div>
+{{- $script := resources.Get "js/tao/cta-options.js" | minify | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+{{- end }}

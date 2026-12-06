@@ -6,12 +6,12 @@ const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag2
 const languages = [
   {
     code: 'en', events: 'Events',
-    countries: { 'united-states': 'United States', 'south-korea': 'Korea' },
+    countries: { 'united-states': 'U.S. headquarters', 'south-korea': 'Korea chapter' },
     firstMention: 'the Republic of Korea (South Korea; hereafter “Korea”)',
   },
   {
-    code: 'ko', events: '공연 및 행사',
-    countries: { 'united-states': '미국', 'south-korea': '한국' },
+    code: 'ko', events: '행사',
+    countries: { 'united-states': '미국 본부', 'south-korea': '한국 지부' },
     firstMention: '대한민국(이하 한국)',
   },
 ];
@@ -40,7 +40,6 @@ for (const { site, base } of sites) {
 for (const { site, base, preview, logos } of sites) for (const { code, events, countries, firstMention } of languages) {
   const root = `${base}${code}/`;
   const detail = `${root}events/2024-10th-anniversary/`;
-  const eventsTab = preview && code === 'ko' ? '행사' : events;
 
   test.describe(`${code} ${site} header`, () => {
     for (const width of [1280, 827, 320]) {
@@ -106,8 +105,8 @@ for (const { site, base, preview, logos } of sites) for (const { code, events, c
       expect((await links(panel.locator('.tao-mega-title > a'))).map(([, href]) => href))
         .toEqual([root, `${root}events/`, `${root}countries/`]);
       await page.locator('[data-tao-menu-trigger]').first().hover();
-      const column = panel.getByRole('group', { name: eventsTab, exact: true });
-      await expect(column.getByRole('link')).toHaveText([eventsTab, ...years]);
+      const column = panel.getByRole('group', { name: events, exact: true });
+      await expect(column.getByRole('link')).toHaveText([events, ...years]);
       await column.getByRole('link', { name: '2024', exact: true }).click();
       await page.waitForURL(`**${root}events/#2024`);
       await expect(page.locator('[id="2024"]')).toHaveCount(1);

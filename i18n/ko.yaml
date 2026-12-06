@@ -35,3 +35,14 @@ tao-consent-optional-text: "방문한 페이지, 사이트에서 한 동작, 기
 tao-consent-save: "선택 저장"
 tao-consent-details-before: "자세한 내용은"
 tao-consent-details-after: " 확인."
+
+tao-korea-join: "한국 지부 가입하기"
+
+tao-information: "정보"
+
+tao-cta-options: "가입 안내 옵션"
+tao-cta-dismiss-page: "닫기"
+tao-cta-dismiss-today: "오늘 보지 않기"
+
+tao-tab-events: "행사"
+tao-tab-countries: "국가"
