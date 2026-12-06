@@ -5,11 +5,9 @@ sidebar:
   hide: true
 ---
 
-**Draft for review. Items that need confirmation before these terms take effect are marked [To be confirmed].**
-
-- Website operator: [To be confirmed: official name of the organization operating this website]
-- Effective date: [To be confirmed: YYYY-MM-DD]
-- Questions about these terms: [To be confirmed: responsible team and email address]
+- Website operator: This Ability Network
+- Effective date: 12:00 a.m. on December 7, 2027 (Los Angeles local time)
+- Questions about these terms: [thisability26@gmail.com](mailto:thisability26@gmail.com)
 
 ## Scope
 
@@ -17,7 +15,7 @@ These terms cover access to information about This Ability Network, its activiti
 
 ## Membership applications and external services
 
-The Korea Chapter receives membership applications through the Google Forms link on this website. Submitting the form is a request to join. Membership eligibility, approval criteria, and how applicants are notified are [To be confirmed: Korea Chapter procedures].
+The Korea Chapter receives membership applications through the Google Forms link on this website. Submitting the form is a request to join. Membership eligibility, approval criteria, and how applicants are notified are being finalized and will be announced on this page and on the application form once confirmed. If you have questions before then, email [thisability26@gmail.com](mailto:thisability26@gmail.com).
 
 When using an external service, review its terms and privacy information. See the [Privacy Policy](../privacy/#membership-privacy) for how the Korea Chapter handles application information.
 
@@ -27,4 +25,4 @@ The respective rights holders retain the rights to text and images published on 
 
 ## Changes to these terms
 
-We will post changes and their effective dates on this page. The method and timing of advance notice are [To be confirmed: applicable law and operating procedures].
+We will post changes and their effective dates on this page. We post changes at least 7 days before they take effect. For changes that are unfavorable to users or otherwise significant, we post them at least 30 days before.
