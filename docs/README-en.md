@@ -88,10 +88,10 @@ GitHub Actions measures the deployed English and Korean homepages after each rel
 
 Use Changesets to record changes in Korean. See [the changelog](/CHANGELOG.md) for release notes.
 
-1. Run `npm ci` to install the versioning tools.
-2. For each change, run `npm run changeset` and select the appropriate `patch`, `minor`, or `major` bump.
-3. Run `npm run changeset:status` to check the planned version.
-4. At release time, run `npm run release:version` to update the version, lockfile, and `CHANGELOG.md`. Review the generated changes, then create the release commit and version tag.
+1. Run `corepack enable` once, then `pnpm install --frozen-lockfile` to install the versioning tools.
+2. For each change, run `pnpm changeset` and select the appropriate `patch`, `minor`, or `major` bump.
+3. Run `pnpm changeset:status` to check the planned version.
+4. At release time, run `pnpm release:version` to update the version, lockfile, and `CHANGELOG.md`. Review the generated changes, then create the release commit and version tag.
 
 ## Accessibility
 

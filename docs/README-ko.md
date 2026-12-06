@@ -88,10 +88,10 @@ CI의 전력 효율을 고려해 GitHub Actions의 `ubuntu-26.04-arm` 러너를 
 
 Changesets를 사용해 변경 내용을 한글로 기록합니다. 버전별 변경 사항은 [변경 기록](/CHANGELOG.md)에서 확인할 수 있습니다.
 
-1. `npm ci`로 버전 관리에 필요한 개발 도구를 설치합니다.
-2. 변경이 있을 때 `npm run changeset`을 실행하고 변경에 맞는 `patch`, `minor`, `major`를 선택합니다.
-3. `npm run changeset:status`로 예정된 버전을 확인합니다.
-4. 릴리스할 때만 `npm run release:version`을 실행해 버전, 잠금 파일, `CHANGELOG.md`를 갱신합니다. 생성된 변경을 검토한 뒤 릴리스 커밋과 버전 태그를 만듭니다.
+1. `corepack enable`을 한 번 실행한 뒤 `pnpm install --frozen-lockfile`로 버전 관리에 필요한 개발 도구를 설치합니다.
+2. 변경이 있을 때 `pnpm changeset`을 실행하고 변경에 맞는 `patch`, `minor`, `major`를 선택합니다.
+3. `pnpm changeset:status`로 예정된 버전을 확인합니다.
+4. 릴리스할 때만 `pnpm release:version`을 실행해 버전, 잠금 파일, `CHANGELOG.md`를 갱신합니다. 생성된 변경을 검토한 뒤 릴리스 커밋과 버전 태그를 만듭니다.
 
 ## 접근성
 

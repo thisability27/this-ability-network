@@ -7,9 +7,10 @@
 저장소 루트에서 Hugo, Go, Node.js, Python 3를 사용할 수 있는 상태로 실행합니다.
 
 ```sh
-npm ci
-npx playwright install chromium
-npm run test:accessibility
+corepack enable
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
+pnpm test:accessibility
 ```
 
 검사는 `scripts/build-pages.mjs`로 운영 빌드와 `/preview/` 미리보기를 만들어 8776 포트에서 제공합니다. 포트를 이미 쓰고 있으면 `TAO_TEST_PORT`로 바꿉니다. 한·영 홈·행사 목록·상세 페이지를 검사합니다. `tests/preview.spec.mjs`는 운영과 미리보기의 메가 메뉴, 메가 푸터, 국가 페이지와 미리보기의 로고 전환을, `tests/home.spec.mjs`는 홈의 링크 강조와 오선 애니메이션 정지, 동작 줄이기를 확인합니다. 모바일 320px와 어두운 테마의 홈·행사 목록도 확인합니다. CI에서는 자동으로 실행하지 않으며, 필요할 때 GitHub Actions의 `Accessibility checks`를 수동으로 실행합니다(`gh workflow run accessibility.yaml --ref <브랜치>`).
@@ -19,10 +20,10 @@ npm run test:accessibility
 기준은 W3C 권고안 WCAG 2.2(2024-12-12)의 A와 AA 성공 기준입니다(4.1.1은 삭제되어 제외). WCAG 3.0은 초안이라 쓰지 않습니다.
 
 ```sh
-npm run test:wcag
+pnpm test:wcag
 ```
 
-`npm run test:accessibility`와 수동으로 실행하는 접근성 CI도 같은 테스트를 포함합니다.
+`pnpm test:accessibility`와 수동으로 실행하는 접근성 CI도 같은 테스트를 포함합니다.
 
 - `docs/wcag-coverage.json`은 55개 기준 각각의 처리 방식을 기록합니다. axe-core 규칙, 자체 규칙(`script`), 수동 점검(`manual`), 해당 없음(`na`) 중 하나 이상이 있어야 합니다.
 - `scripts/wcag-rules.mjs`는 axe-core가 잡지 못하는 항목을 Playwright로 검사합니다. 포커스 링 대비(1.4.11, 2.4.7), 고정 내용에 가려진 포커스(2.4.11), 메뉴가 열린 상태의 터치 대상 크기(2.5.8), 320px 리플로(1.4.10), 글자 간격 조정 시 잘림(1.4.12)을 확인하고, 위반하면 기준 번호, selector, 측정값을 출력합니다.
@@ -38,11 +39,11 @@ npm run test:wcag
 
 실행 범위와 결과 해석은 [reading-mode-audit 스킬](../.agents/skills/reading-mode-audit/SKILL.md)을 따릅니다.
 
-`npm run test:reading-mode`로 한영 홈, 행사 목록·상세, 국가 목록·상세, 사이트 정보 22개 페이지를 검사합니다. 전체 접근성 워크플로에도 포함됩니다.
+`pnpm test:reading-mode`로 한영 홈, 행사 목록·상세, 국가 목록·상세, 사이트 정보 22개 페이지를 검사합니다. 전체 접근성 워크플로에도 포함됩니다.
 
 - 제목, 본문 문단과 링크, 이미지와 대체 텍스트가 빠지거나 메뉴와 푸터가 본문에 섞이면 테스트가 실패합니다.
 - 로그의 `candidate`는 Mozilla의 읽기 모드 후보 판정이고, `navigation`은 추출에 섞인 탐색 영역입니다. 브라우저별 버튼 표시나 실제 음성 낭독과는 별도 결과입니다.
-- 결과는 각 테스트의 `readability.json` 첨부로도 남습니다. 도구에서 읽을 JSON 파일을 만들려면 `npm run --silent test:reading-mode -- --reporter=json > reading-mode-results.json`을 실행합니다.
+- 결과는 각 테스트의 `readability.json` 첨부로도 남습니다. 도구에서 읽을 JSON 파일을 만들려면 `pnpm --silent test:reading-mode --reporter=json > reading-mode-results.json`을 실행합니다.
 
 ## 브라우저 인쇄 비교
 

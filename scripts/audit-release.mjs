@@ -43,8 +43,8 @@ for (const language of ['en', 'ko']) {
     url.searchParams.set('release', GITHUB_SHA);
     const reportPath = join(LIGHTHOUSE_OUTPUT, `lighthouse-${language}-${device}`);
     const preset = device === 'desktop' ? ['--preset=desktop'] : [];
-    execFileSync('npx', [
-      '--yes', 'lighthouse@13.7.0', url.href, ...preset,
+    execFileSync('pnpm', [
+      'dlx', 'lighthouse@13.7.0', url.href, ...preset,
       '--only-categories=performance,accessibility,best-practices,seo',
       '--chrome-flags=--headless', '--output=json', '--output=html',
       `--output-path=${reportPath}`,
