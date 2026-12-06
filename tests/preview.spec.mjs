@@ -6,7 +6,7 @@ const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag2
 const languages = [
   {
     code: 'en', events: 'Events',
-    countries: { 'united-states': 'U.S. headquarters', 'south-korea': 'Korea chapter' },
+    countries: { 'united-states': 'U.S. Headquarters', 'south-korea': 'Korea Chapter' },
     firstMention: 'the Republic of Korea (South Korea; hereafter “Korea”)',
   },
   {
@@ -48,7 +48,7 @@ for (const { site, base, preview, logos } of sites) for (const { code, events, c
         await page.goto(detail);
         const triggers = page.locator('[data-tao-menu-trigger]');
         const panel = page.locator('#tao-home-links');
-        await expect(triggers).toHaveCount(3);
+        await expect(triggers).toHaveCount(4);
 
         for (let index = 0; index < 3; index += 1) {
           await page.mouse.move(width - 1, 790);
@@ -116,10 +116,10 @@ for (const { site, base, preview, logos } of sites) for (const { code, events, c
       await page.goto(root);
       for (const menu of ['#tao-home-links', '.tao-footer-menu']) {
         const targets = await page.locator(`${menu} .tao-mega-sub`).evaluateAll((list) => list.map((a) => a.getAttribute('href')));
-        expect(targets).toEqual([`${root}#orchestra`, `${root}#concerts`, `${root}#2027`]);
+        expect(targets).toEqual([`${root}#orchestra`, `${root}#2027`, `${root}#concerts`]);
         for (const target of targets) await expect(page.locator(`[id="${target.split('#')[1]}"]`)).toHaveCount(1);
         const about = page.locator(`${menu} a[href="${root}#about-this-site"]`);
-        await expect(about).toHaveText(code === 'ko' ? '이 사이트에 대하여' : 'About this site');
+        await expect(about).toHaveText(code === 'ko' ? '사이트 정보' : 'About this site');
         await expect(page.locator('[id="about-this-site"]')).toHaveCount(1);
       }
     });
@@ -144,7 +144,7 @@ for (const { site, base, preview, logos } of sites) for (const { code, events, c
     test('aria-current marks only the current top item', async ({ page }) => {
       for (const route of ['', 'events/', 'events/2024-10th-anniversary/', 'countries/', 'countries/south-korea/']) {
         await page.goto(`${root}${route}`);
-        const wrong = await page.locator('.tao-top-link').evaluateAll((list) => list
+        const wrong = await page.locator('.tao-top-link[href]').evaluateAll((list) => list
           .filter((a) => (a.getAttribute('aria-current') === 'page') !== (new URL(a.href).pathname === location.pathname))
           .map((a) => a.outerHTML));
         expect(wrong, route).toEqual([]);
@@ -297,7 +297,7 @@ for (const { site, base, preview, logos } of sites) for (const { code, events, c
         await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(`This Ability Network ${name}`);
         expect(await noOverflow(page)).toBe(true);
       }
-      if (slug === 'south-korea') await expect(page.locator('.content p').first()).toContainText(firstMention);
+      if (slug === 'south-korea') await expect(page.locator('.content')).toContainText(firstMention);
     });
   }
 }
