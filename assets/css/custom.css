@@ -398,7 +398,7 @@ main :where(p, li) > a:where(:not([class], .content *, .tao-event-updates *)) {
 }
 .tao-event-entry img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
 .tao-event-entry p { margin: .65rem 1rem; }
-.tao-event-entry a { color: inherit; font-family: var(--tao-font-display); }
+.tao-event-entry a { display: inline-block; min-height: 24px; color: inherit; font-family: var(--tao-font-display); }
 .tao-event-entry a::after { position: absolute; inset: 0; content: ""; }
 .tao-event-entry:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
 .tao-event-years a { color: var(--tao-navy); }
@@ -529,7 +529,7 @@ html.tao-new-logo .tao-about:has(.tao-logo-new) > :is(img, figure:not(.tao-about
   .tao-top-link { padding-inline: .2rem; font-size: .8rem; }
 }
 @media (max-width: 360px) {
-  .tao-top-link { padding-inline: .1rem; font-size: .75rem; }
+  .tao-top-link { min-width: 24px; padding-inline: .1rem; font-size: .75rem; text-align: center; }
 }
 @media (max-width: 620px) {
   .tao-navbar nav > a:first-child > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

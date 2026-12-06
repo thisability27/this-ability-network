@@ -45,7 +45,7 @@ for (const language of ['en', 'ko']) {
           if (route === archive && width !== 320) {
             const target = color === 'dark'
               ? page.locator('.tao-event-years a').first()
-              : page.locator('.hextra-card').first();
+              : page.locator('.tao-event-entry a').first();
             for (const state of ['hover', 'focus']) {
               if (state === 'hover') {
                 await target.hover();
