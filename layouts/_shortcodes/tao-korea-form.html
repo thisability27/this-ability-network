@@ -1,5 +1,13 @@
-{{- if partial "tao-launched.html" . -}}
-<p class="tao-membership-form"><a href="{{ site.Params.tao.koreaFormUrl }}">{{ T "tao-korea-form-open" }}</a></p>
+{{- $opensAt := time.AsTime site.Params.tao.koreaMembershipOpensAt -}}
+{{- if now.Before $opensAt -}}
+<div data-tao-membership-opens="{{ $opensAt.Format "2006-01-02T15:04:05Z07:00" }}">
+  <p class="tao-membership-form tao-membership-form-closed">{{ T "tao-korea-form-closed" }}</p>
+  <template>
+    <p class="tao-membership-form"><a href="{{ site.Params.tao.koreaFormUrl }}">{{ T "tao-korea-form-open" }}</a></p>
+  </template>
+</div>
+{{- $script := resources.Get "js/tao/membership-launch.js" | minify | fingerprint -}}
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
 {{- else -}}
-<p class="tao-membership-form tao-membership-form-closed">{{ T "tao-korea-form-closed" }}</p>
+<p class="tao-membership-form"><a href="{{ site.Params.tao.koreaFormUrl }}">{{ T "tao-korea-form-open" }}</a></p>
 {{- end -}}

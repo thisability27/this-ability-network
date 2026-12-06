@@ -9,6 +9,8 @@ sidebar:
 
 시행일: 2026년 12월 6일
 
+최종 갱신일: {{< tao-privacy-updated >}}
+
 This Ability Network(1721 N Broadway Ave, Los Angeles)는 이 웹사이트를 운영하며 아래와 같이 정보를 처리합니다.
 
 ## 필수 정보와 선택 정보 {#categories}

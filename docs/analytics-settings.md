@@ -43,3 +43,10 @@ Google Analytics와 Google Tag Manager의 설정 중 개인정보 처리방침�
 3. 수집 항목, 목적, 받는 곳이 늘거나 보관 기간이 길어지면 `params.taoConsent.version`을 올립니다.
 
 API 인증 키 파일은 저장소에 커밋하지 않습니다.
+
+## 개인정보 처리방침 갱신일
+
+한영 처리방침의 최종 갱신일은 GitHub Actions 저장소 변수 `PRIVACY_UPDATED_DATE`로 관리합니다.
+값은 `YYYY-MM-DD` 형식이며, 변경한 뒤 GitHub Pages 배포 워크플로를 다시 실행하면 일반 사이트와 미리보기에 함께 반영됩니다.
+로컬 빌드에서는 `HUGO_PRIVACY_UPDATED_DATE`를 설정합니다. 값이 없으면 최초 시행일인 2026년 12월 6일을 표시합니다.
+최종 갱신일은 시행일과 동의 재요청 버전과 별개입니다.

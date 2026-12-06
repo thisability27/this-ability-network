@@ -44,6 +44,7 @@ jobs:
           node-version: '24'
       - name: Build production and preview pages
         env:
+          HUGO_PRIVACY_UPDATED_DATE: ${{ vars.PRIVACY_UPDATED_DATE }}
           HUGO_GTM_CONTAINER_ID: ${{ vars.GTM_CONTAINER_ID }}
         run: |
           node scripts/build-pages.mjs

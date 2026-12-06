@@ -1,0 +1,7 @@
+{{- $date := os.Getenv "HUGO_PRIVACY_UPDATED_DATE" | default "2026-12-06" -}}
+{{- if not (findRE "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" $date) -}}
+  {{- errorf "HUGO_PRIVACY_UPDATED_DATE must use YYYY-MM-DD" -}}
+{{- end -}}
+{{- $formatted := time.AsTime $date "UTC" | time.Format ":date_long" -}}
+<time datetime="{{ $date }}">{{ $formatted }}</time>
+{{- "" -}}
