@@ -10,6 +10,13 @@
 
 - 접근성 검사는 개발 속도를 위해 CI에서 자동 실행하지 않습니다. 로컬 전체 검사와 접근성 CI는 사용자가 요청하거나 비정기 점검할 때 실행하고, PR 병합의 조건으로 기다리지 않습니다. 실행하지 않았으면 미확인으로 알립니다.
 
+## 패키지 관리
+
+- Corepack과 pnpm을 사용합니다. `package.json`의 `packageManager`와 `pnpm-lock.yaml`이 버전을 고정하며, 최신 Corepack과 pnpm을 권장합니다.
+- 의존성 설치는 `pnpm install --frozen-lockfile`, 갱신은 `corepack use pnpm@latest`와 `pnpm` 명령으로 합니다. 안내는 [패키지 관리](docs/README-ko.md#패키지-관리)를 따릅니다.
+- npm은 Corepack이나 pnpm을 쓸 수 없는 부득이한 경우에 로컬 검사에 한해 `npm install --no-package-lock`으로 씁니다. `package-lock.json`은 커밋하지 않고, 릴리스와 의존성 갱신에는 쓰지 않습니다.
+- 패키지 관리 방식을 바꾸면 워크플로, 문서, 스킬 문서를 함께 고칩니다.
+
 ## Hextra 확장 원칙
 
 Hextra 패키지가 업데이트되어도 저장소 수정 없이 적용되는 것을 목표로 합니다.

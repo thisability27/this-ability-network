@@ -4,7 +4,7 @@
 
 ## 자동 검사
 
-저장소 루트에서 Hugo, Go, Node.js, Python 3를 사용할 수 있는 상태로 실행합니다.
+저장소 루트에서 Hugo, Go, Node.js, Python 3를 사용할 수 있는 상태로 실행합니다. Corepack 설정과 npm 대체 방법은 [패키지 관리](README-ko.md#패키지-관리)를 참고합니다.
 
 ```sh
 corepack enable
