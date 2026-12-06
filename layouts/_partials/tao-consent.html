@@ -6,13 +6,10 @@
   {{- end -}}
 {{- end -}}
 {{- $enabled := and (partial "tao-launched.html" .) (or $id (eq hugo.Environment "preview")) -}}
-<div class="tao-privacy-links">
-  {{ if ne hugo.Environment "preview" }}<a href="{{ "privacy/" | relLangURL }}">{{ T "tao-privacy-policy" }}</a>{{ end }}
-  {{- if $enabled }}
-  <button type="button" data-tao-consent-open hidden>{{ T "tao-consent-settings" }}</button>
-  {{- end }}
-</div>
 {{- if $enabled }}
+<div class="tao-privacy-links">
+  <button type="button" data-tao-consent-open hidden>{{ T "tao-consent-settings" }}</button>
+</div>
 <section class="tao-consent" data-tao-consent="{{ $id }}" data-tao-consent-version="{{ site.Params.taoConsent.version }}" aria-labelledby="tao-consent-title" hidden>
   <h2 id="tao-consent-title" tabindex="-1">{{ T "tao-consent-title" }}</h2>
   <p>{{ T "tao-consent-text" }} {{ T "tao-consent-details-before" }} <a href="{{ "privacy/" | relLangURL }}">{{ T "tao-privacy-policy" }}</a>{{ T "tao-consent-details-after" }}</p>

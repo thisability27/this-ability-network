@@ -695,7 +695,7 @@ main a[href$="?subject=2027%20International%20Event"] {
 }
 
 .tao-privacy-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; padding: 0 1rem 1rem; font-size: .875rem; }
-.tao-privacy-links a, .tao-privacy-links button { min-height: 24px; color: inherit; text-decoration: underline; cursor: pointer; }
+.tao-privacy-links button { min-height: 24px; color: inherit; text-decoration: underline; cursor: pointer; }
 .tao-privacy-links [hidden], .tao-consent[hidden] { display: none; }
 .tao-consent {
   --tao-consent-bg: #2b3190;

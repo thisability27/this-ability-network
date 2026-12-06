@@ -124,6 +124,13 @@ for (const { site, base, preview, logos } of sites) for (const { code, events, c
       }
     });
 
+    test('footer shows the privacy policy link only once', async ({ page }) => {
+      await page.goto(root);
+      await expect(page.locator(`footer a[href="${root}privacy/"]`)).toHaveCount(2);
+      await expect(page.locator('.tao-footer-legal a[href$="/privacy/"]')).toHaveCount(1);
+      await expect(page.locator('.tao-privacy-links a')).toHaveCount(0);
+    });
+
     test('hamburger uses the same links as the mega menu and footer', async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       for (const route of [root, `${root}events/`]) {
