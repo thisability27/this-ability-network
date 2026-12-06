@@ -3,14 +3,17 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const destination = resolve(process.argv[2] ?? 'public');
-const hugo = process.env.HUGO_BIN ?? 'hugo';
-const config = JSON.parse(execFileSync(hugo, ['config', '--format', 'json'], { encoding: 'utf8' }));
+const [hugo, ...hugoPrefix] = process.env.HUGO_BIN
+    ? [process.env.HUGO_BIN]
+    : ['go', 'tool', '-modfile=tools/go.mod', 'hugo'];
+const run = (args, options) => execFileSync(hugo, [...hugoPrefix, ...args], options);
+const config = JSON.parse(run(['config', '--format', 'json'], { encoding: 'utf8' }));
 const productionURL = new URL(process.argv[3] ?? config.baseurl);
 const previewURL = new URL('preview/', productionURL);
 const previewDirectory = join(destination, 'preview');
 
 function build(environment, directory, baseURL) {
-    execFileSync(hugo, [
+    run([
         '--panicOnWarning', '--environment', environment,
         '--destination', directory, '--baseURL', baseURL.href,
     ], { stdio: 'inherit' });

@@ -4,7 +4,7 @@
 
 ## Automated checks
 
-Run these commands from the repository root with Hugo, Go, Node.js, and Python 3 available. See [package management](README-en.md#package-management) for Corepack setup and the npm fallback.
+Run these commands from the repository root with Go (which runs the pinned Hugo), Node.js, and Python 3 available. See [package management](README-en.md#package-management) for Corepack setup and the npm fallback.
 
 ```sh
 corepack enable
