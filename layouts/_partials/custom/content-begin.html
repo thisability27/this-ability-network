@@ -1,0 +1,5 @@
+{{ if and .IsSection (eq .Section "events") }}
+<article itemscope itemtype="https://schema.org/Article">
+  <div class="tao-event-list" itemprop="articleBody">
+    <p>{{ .Description }}</p>
+{{ end }}
