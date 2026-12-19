@@ -750,3 +750,25 @@ main a[href$="?subject=2027%20International%20Event"] {
 }
 @media print { .tao-consent, .tao-privacy-links button { display: none; } }
 body:has(.tao-consent:not([hidden])) .tao-cta-widget { display: none; }
+
+.tao-embed {
+  width: 100%;
+  max-width: 48rem;
+  margin-block: 1.25rem;
+}
+
+.tao-embed iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.tao-embed a {
+  text-decoration: underline;
+}
+
+.tao-embed-host {
+  overflow-wrap: anywhere;
+}

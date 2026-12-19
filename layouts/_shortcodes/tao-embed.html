@@ -1,0 +1,36 @@
+{{- $url := .Get "url" | default "" | strings.TrimSpace -}}
+{{- $title := .Get "title" | default "" | strings.TrimSpace -}}
+{{- $parsed := urls.Parse $url -}}
+{{- if or (ne $parsed.Scheme "https") (not $parsed.Hostname) $parsed.User (not $title) -}}
+  {{- errorf "tao-embed requires an HTTPS URL without credentials and a descriptive title: %s" .Position -}}
+{{- else -}}
+  {{- $host := lower $parsed.Hostname -}}
+  {{- $path := strings.TrimSuffix "/" $parsed.Path -}}
+  {{- $id := "" -}}
+  {{- $src := "" -}}
+  {{- if in (slice "youtube.com" "www.youtube.com" "m.youtube.com") $host -}}
+    {{- if eq $path "/watch" -}}
+      {{- $id = $parsed.Query.Get "v" -}}
+    {{- else if findRE "^/(shorts|live|embed)/[^/]+$" $path -}}
+      {{- $id = path.Base $path -}}
+    {{- end -}}
+  {{- else if and (eq $host "youtu.be") (findRE "^/[^/]+$" $path) -}}
+    {{- $id = path.Base $path -}}
+  {{- end -}}
+  {{- if findRE "^[A-Za-z0-9_-]{11}$" $id -}}
+    {{- $src = printf "https://www.youtube-nocookie.com/embed/%s" $id -}}
+  {{- else if or (and (in (slice "vimeo.com" "www.vimeo.com") $host) (findRE "^/[0-9]+$" $path)) (and (eq $host "player.vimeo.com") (findRE "^/video/[0-9]+$" $path)) -}}
+    {{- $src = printf "https://player.vimeo.com/video/%s" (path.Base $path) -}}
+    {{- with $parsed.Query.Get "h" -}}
+      {{- if findRE "^[A-Za-z0-9]+$" . -}}
+        {{- $src = printf "%s?h=%s" $src . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end }}
+  <div class="tao-embed">
+    {{- with $src }}
+    <iframe src="{{ . }}" title="{{ $title }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+    {{- end }}
+    <p><a href="{{ $url }}">{{ $title }}</a> <span class="tao-embed-host">({{ $host }})</span></p>
+  </div>
+{{- end -}}
