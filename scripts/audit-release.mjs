@@ -46,7 +46,7 @@ for (const language of ['en', 'ko']) {
     execFileSync('pnpm', [
       'dlx', 'lighthouse@13.7.0', url.href, ...preset,
       '--only-categories=performance,accessibility,best-practices,seo',
-      '--chrome-flags=--headless', '--output=json', '--output=html',
+      '--chrome-flags=--headless --no-sandbox', '--output=json', '--output=html',
       `--output-path=${reportPath}`,
     ], { stdio: 'inherit' });
 
