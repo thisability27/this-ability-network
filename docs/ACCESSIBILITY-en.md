@@ -39,17 +39,17 @@ Automated checks cannot establish WCAG conformance on their own. Use the manual 
 
 See the [reading-mode-audit skill](../.agents/skills/reading-mode-audit/SKILL.md) for the test scope and how to interpret results.
 
-Run `pnpm test:reading-mode` to check 22 pages across both languages, covering the home pages, event listings and details, country listings and details, and the about-this-site pages. The full accessibility workflow includes these tests.
+Run `pnpm test:reading-mode` to check every page in the English and Korean sitemaps and the bilingual 404 page. The full accessibility workflow includes these tests.
 
 - A test fails if extraction omits a title, body paragraph, link, image, or alternative text, or includes menu or footer content in the article.
 - In the logs, `candidate` records whether Mozilla considers a page eligible for reading mode. `navigation` records navigation content included in the extraction. These results concern text extraction, while browser controls and actual spoken output require manual checks.
-- Each test attaches its results as `readability.json`. To save a JSON report for other tools, run `pnpm --silent test:reading-mode --reporter=json > reading-mode-results.json`.
+- Each page attaches its results as `readability.json`. To save a JSON report for other tools, run `pnpm --silent test:reading-mode --reporter=json > reading-mode-results.json`.
 
 ## Compare browser print output
 
 Run `node scripts/audit-home-print.mjs http://127.0.0.1:8780/preview/ /tmp/tao-home-print-audit` against a running preview to print the English and Korean home pages in Chrome and Edge. It requires Node.js, Playwright, Chrome, Edge, and Poppler's `pdftotext`. Use `TAO_EDGE_PATH` to specify a separate Edge executable.
 
-The script saves PDFs, extracted text, and a JSON report with title and contact retention, text differences between browsers, and the positions of text outside page bounds. It prints on A4 with 12 mm margins on all sides and enables reduced motion to keep decorative elements consistent. The command checks standard browser printing.
+The script saves PDFs, extracted text, and a JSON report with title and contact retention, text differences between browsers, and the positions of text outside page bounds. It prints on A4 with 12 mm margins on all sides and enables reduced motion to keep decorative elements consistent. Complete the audit only when both CLI checks pass, including all four browser and language combinations for printing. Record any manual browser reader mode or screen reader checks separately.
 
 ## Home navigation
 

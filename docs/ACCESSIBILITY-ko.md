@@ -39,17 +39,17 @@ pnpm test:wcag
 
 실행 범위와 결과 해석은 [reading-mode-audit 스킬](../.agents/skills/reading-mode-audit/SKILL.md)을 따릅니다.
 
-`pnpm test:reading-mode`로 한영 홈, 행사 목록·상세, 국가 목록·상세, 사이트 정보 22개 페이지를 검사합니다. 전체 접근성 워크플로에도 포함됩니다.
+`pnpm test:reading-mode`로 영어와 한국어 사이트맵에 있는 모든 페이지와 한영 공용 404 페이지를 검사합니다. 전체 접근성 워크플로에도 포함됩니다.
 
 - 제목, 본문 문단과 링크, 이미지와 대체 텍스트가 빠지거나 메뉴와 푸터가 본문에 섞이면 테스트가 실패합니다.
 - 로그의 `candidate`는 Mozilla의 읽기 모드 후보 판정이고, `navigation`은 추출에 섞인 탐색 영역입니다. 브라우저별 버튼 표시나 실제 음성 낭독과는 별도 결과입니다.
-- 결과는 각 테스트의 `readability.json` 첨부로도 남습니다. 도구에서 읽을 JSON 파일을 만들려면 `pnpm --silent test:reading-mode --reporter=json > reading-mode-results.json`을 실행합니다.
+- 페이지별 결과는 해당 테스트의 `readability.json` 첨부로도 남습니다. 도구에서 읽을 JSON 파일을 만들려면 `pnpm --silent test:reading-mode --reporter=json > reading-mode-results.json`을 실행합니다.
 
 ## 브라우저 인쇄 비교
 
 `node scripts/audit-home-print.mjs http://127.0.0.1:8780/preview/ /tmp/tao-home-print-audit`로 실행 중인 한영 홈을 Chrome과 Edge에서 각각 인쇄합니다. Node.js, Playwright, Chrome, Edge와 Poppler의 `pdftotext`가 필요합니다. Edge 실행 파일을 따로 지정하려면 `TAO_EDGE_PATH`를 사용합니다.
 
-PDF와 추출한 텍스트, 제목·연락처 보존 여부, 브라우저 간 텍스트 비교, 페이지 경계를 벗어난 글자의 위치를 JSON으로 저장합니다. A4 인쇄에는 사방 12mm 여백을 사용합니다. 애니메이션 타이밍에 따라 장식이 달라지는 것을 피하도록 동작 줄이기를 사용합니다. 이 명령은 일반 페이지 인쇄를 검사합니다.
+PDF와 추출한 텍스트, 제목·연락처 보존 여부, 브라우저 간 텍스트 비교, 페이지 경계를 벗어난 글자의 위치를 JSON으로 저장합니다. A4 인쇄에는 사방 12mm 여백을 사용합니다. 애니메이션 타이밍에 따라 장식이 달라지는 것을 피하도록 동작 줄이기를 사용합니다. 본문 추출과 한영 홈 인쇄 4개 조합이 모두 통과해야 검증을 완료합니다. 브라우저 내장 읽기 모드와 화면 낭독은 필요할 때 수동으로 확인하고 별도로 기록합니다.
 
 ## 홈 탐색 항목
 
