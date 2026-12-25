@@ -137,3 +137,5 @@ This Ability Network가 작성한 사이트 구현 코드와 관련 기술 문�
 - [PhotoSwipe](https://github.com/dimsemenov/PhotoSwipe)
 - [Fraunces](https://github.com/undercasetype/Fraunces)
 - [Pretendard](https://github.com/orioncactus/pretendard)
+
+Hextra를 수정해 쓰는 파일과 저작권 고지 전문은 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)에 있습니다.

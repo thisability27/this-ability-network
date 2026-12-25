@@ -137,3 +137,5 @@ The MIT License excludes branding such as the organization name and logos, publi
 - [PhotoSwipe](https://github.com/dimsemenov/PhotoSwipe)
 - [Fraunces](https://github.com/undercasetype/Fraunces)
 - [Pretendard](https://github.com/orioncactus/pretendard)
+
+See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) for the files modified from Hextra and its full copyright notice.
