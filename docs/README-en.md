@@ -131,33 +131,9 @@ The MIT License excludes branding such as the organization name and logos, publi
 
 `LICENSE.md` contains only the standard MIT text. This section defines what it covers and what it excludes, so please read both before reusing files from this repository.
 
-These templates are modified from [Hextra](https://github.com/imfing/hextra) v0.13.0: [`layouts/_partials/navbar.html`](../layouts/_partials/navbar.html), [`layouts/hextra-home.html`](../layouts/hextra-home.html), [`preview-overrides/layouts/_partials/navbar.html`](../preview-overrides/layouts/_partials/navbar.html). The copyright and license notice below applies to the portions taken from Hextra.
+### Third-party libraries and fonts
 
-<details>
-<summary>Hextra license notice</summary>
-
-```text
-MIT License
-
-Copyright (c) 2023 Xin
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-</details>
+- [Hextra](https://github.com/imfing/hextra) ([MIT license](https://github.com/imfing/hextra/blob/HEAD/LICENSE))
+- [PhotoSwipe](https://github.com/dimsemenov/PhotoSwipe)
+- [Fraunces](https://github.com/undercasetype/Fraunces)
+- [Pretendard](https://github.com/orioncactus/pretendard)
