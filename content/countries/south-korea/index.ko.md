@@ -13,7 +13,7 @@ menus:
     weight: 2
 ---
 
-This Ability Network 한국 지부는 ‘**디스빌리티 네트워크 코리아**’입니다.
+This Ability Network 한국 지부는 ‘**디스어빌리티 네트워크 코리아**’입니다.
 
 ## 행사
 

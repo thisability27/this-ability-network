@@ -1,5 +1,6 @@
 ---
 title: Terms of Use
+description: The conditions for using the This Ability Network website, applying to the Korea Chapter, and using published content.
 toc: false
 aliases:
   - /terms/

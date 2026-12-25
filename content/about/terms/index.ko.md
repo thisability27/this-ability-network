@@ -1,5 +1,6 @@
 ---
 title: 이용약관
+description: This Ability Network 웹사이트를 이용하는 조건과 한국 지부 회원가입 신청, 콘텐츠 이용 범위를 안내합니다.
 toc: false
 aliases:
   - /terms/
