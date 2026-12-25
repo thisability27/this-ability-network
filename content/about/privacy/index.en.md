@@ -13,7 +13,7 @@ Effective date: December 6, 2026
 
 Last updated: {{< tao-privacy-updated >}}
 
-This Ability Network (1721 N Broadway Ave, Los Angeles) runs this website and handles information as described below.
+This Ability Network (3333 Wilshire Blvd, Suite 614, Los Angeles, CA 90010) runs this website and handles information as described below.
 
 ## Required and optional information {#categories}
 
@@ -84,7 +84,7 @@ If you email us, we use your address and message to reply and handle your reques
 
 ## Privacy rights and additional information {#additional-privacy}
 
-- **Operator and responsible party** - This Ability Network. The U.S. headquarters is at 1721 N Broadway Ave, Los Angeles. The Korea Chapter address is undecided (TBA).
+- **Operator and responsible party** - This Ability Network. The U.S. headquarters is at 3333 Wilshire Blvd, Suite 614, Los Angeles, CA 90010. The Korea Chapter address is undecided (TBA).
 - **No transfers** - Korea Chapter membership information is not transferred or disclosed to third parties before the Terms of Use take effect on January 1, 2027.
 - **Access, correction, deletion, restriction, and withdrawal of consent** - You may make requests under applicable law by writing to the email in the Contact section below. How identity and representatives are verified, and the request procedure, are undecided (TBA).
 - **Privacy contact and complaints** - U.S. headquarters accepts requests at the email in the Contact section below. The Korea Chapter's responsible person, contact details, and external complaint channels are undecided (TBA).

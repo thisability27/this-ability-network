@@ -121,7 +121,8 @@ To join, volunteer, partner, or give, reach out. We would love to hear from you.
 
 - **Email**: [info@thisabilitynetwork.com](mailto:info@thisabilitynetwork.com)
 - **Phone**: [323-979-3388](tel:+13239793388)
-- **Address**: 1721 N Broadway Ave, Los Angeles (U.S. headquarters)
+- **U.S. Headquarters**: 3333 Wilshire Blvd, Suite 614, Los Angeles, CA 90010
+- **Rehearsal Location**: 1721 N Broadway Ave, Los Angeles, CA 90031
 - **Nonprofit**: This Ability Network, 501(c)(3), EIN 93-1977627
 
 These details are for the U.S. headquarters. For other countries, see [Countries](./countries/).
