@@ -13,7 +13,7 @@ sidebar:
 
 최종 갱신일: {{< tao-privacy-updated >}}
 
-This Ability Network(1721 N Broadway Ave, Los Angeles)는 이 웹사이트를 운영하며 아래와 같이 정보를 처리합니다.
+This Ability Network(3333 Wilshire Blvd, Suite 614, Los Angeles, CA 90010)는 이 웹사이트를 운영하며 아래와 같이 정보를 처리합니다.
 
 ## 필수 정보와 선택 정보 {#categories}
 
@@ -84,7 +84,7 @@ Google의 처리 방식은 [Google이 파트너 사이트의 정보를 이용하
 
 ## 권리 행사와 추가 안내 {#additional-privacy}
 
-- **운영 및 처리 주체** - This Ability Network(디스어빌리티네트워크)입니다. 미국 본부 주소는 1721 N Broadway Ave, Los Angeles입니다. 한국 지부 주소는 미결(TBA)입니다.
+- **운영 및 처리 주체** - This Ability Network(디스어빌리티네트워크)입니다. 미국 본부 주소는 3333 Wilshire Blvd, Suite 614, Los Angeles, CA 90010입니다. 한국 지부 주소는 미결(TBA)입니다.
 - **양도 금지** - 한국 지부 회원가입 정보는 이용약관 시행일(2027년 1월 1일) 이전에 제3자에게 양도하거나 제공하지 않습니다.
 - **열람·정정·삭제·처리정지 및 동의 철회** - 적용 법령에 따라 요청할 수 있으며, 아래 문의 절의 이메일로 보내주세요. 본인·대리인 확인 방법과 처리 절차는 미결(TBA)입니다.
 - **보호책임자 및 고충 처리** - 미국 본부는 아래 문의 절의 이메일로 접수합니다. 한국 지부의 책임자, 연락처, 외부 구제 절차는 미결(TBA)입니다.
