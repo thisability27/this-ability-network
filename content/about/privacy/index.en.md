@@ -67,11 +67,11 @@ The site is served by GitHub Pages, and fonts are loaded from Google Fonts and j
 
 ## Korea Chapter membership {#membership-privacy}
 
-The Korea Chapter receives membership applications through Google Forms. The following summarizes the notice on the application form.
+The Korea Chapter receives membership applications through Google Forms. Applications are currently accepted only from residents of the Republic of Korea and the United States. The following summarizes the questions and the notice on the application form.
 
 - **Purpose** - Receive and verify membership applications, manage membership, and share information about chapter activities and events.
-- **Required information** - Name, membership type, phone number, email address, and area of residence at city, county, or district level.
-- **Optional information** - How you heard about the chapter, activities you are interested in, preferred contact method, support you need to participate, and your reasons for joining or any message you choose to share.
+- **Required information** - Name, membership type, phone number, email address, and country of residence (Republic of Korea or United States).
+- **Optional information** - Whether you are 14 or older, how you heard about the chapter, activities you are interested in, preferred contact method, support you need to participate, and your reasons for joining or any message you choose to share.
 - **Retention** - The form says information is kept until you end your membership or withdraw consent, and deleted promptly after it has served its purpose. Information that applicable law requires us to keep is retained for the legally required period. Retention periods for applications that are declined or withdrawn, and for downloaded response files, are undecided (TBA). We will announce them on this page once confirmed.
 - **Right to decline** - Declining consent for required information may make it difficult to process your application. You can still apply without answering optional questions. The form asks separately whether you want to receive chapter news and event announcements.
 - **Information in support requests** - Describe the accommodations you need to participate. If membership type or a support request can reveal disability or health information, please do not include diagnoses or medical history. The legal basis for processing such information and any separate consent process are undecided (TBA). We will announce them on this page and on the application form once confirmed.
@@ -90,7 +90,7 @@ If you email us, we use your address and message to reply and handle your reques
 - **Privacy contact and complaints** - U.S. headquarters accepts requests at the email in the Contact section below. The Korea Chapter's responsible person, contact details, and external complaint channels are undecided (TBA).
 - **Third-party disclosure, service providers, and international transfers** - The Google Forms account and contract, who can access responses, any sharing with U.S. headquarters, and the transfer destinations, data, purposes, retention periods, legal basis, and options to decline are undecided (TBA).
 - **Deletion and safeguards** - Deletion of original responses, exports, and backups, access controls, and the safeguards actually in use are undecided (TBA).
-- **Children's information** - The eligibility age, whether the Korea Chapter accepts applications from children under 14, and how legal guardian consent is obtained and verified are undecided (TBA).
+- **Children's information** - The application form includes an optional question asking whether you are 14 or older. The eligibility age, whether the Korea Chapter accepts applications from children under 14, and how legal guardian consent is obtained and verified are undecided (TBA).
 - **Policy updates** - We post changes and their effective dates on this page. Where previous versions can be found is undecided (TBA).
 
 ## Contact {#contact-privacy}
