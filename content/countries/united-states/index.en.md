@@ -23,4 +23,5 @@ The U.S. headquarters of **This Ability Network** is based in Los Angeles, Calif
 
 ## Policies
 
-U.S.-specific policy information is in preparation.
+- [Privacy Policy](../../about/privacy/)
+- [Terms of Use](../../about/terms/)
