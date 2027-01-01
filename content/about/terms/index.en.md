@@ -18,7 +18,9 @@ These terms cover access to information about This Ability Network, its activiti
 
 ## Membership applications and external services
 
-The Korea Chapter receives membership applications through the Google Forms link on this website. Submitting the form is a request to join. Applications are currently accepted only from residents of the Republic of Korea and the United States. Other eligibility requirements, approval criteria, and how applicants are notified are undecided (TBA) and being finalized. They will be announced on this page and on the application form once confirmed. If you have questions before then, email [thisability26@gmail.com](mailto:thisability26@gmail.com).
+The Korea Chapter receives membership applications through the Google Forms link on this website. You can apply through this form if you are 14 or older and live in the Republic of Korea or the United States. To proceed to the application, you must confirm your age eligibility and consent to the collection and use of the required information. Consent to receive chapter news and event announcements is optional.
+
+Submitting the form is a request to join. Other eligibility requirements, approval criteria, and how applicants are notified are being finalized. We will publish them on this page and on the application form once confirmed. For questions, email [thisability26@gmail.com](mailto:thisability26@gmail.com).
 
 When using an external service, review its terms and privacy information. See the [Privacy Policy](../privacy/#membership-privacy) for how the Korea Chapter handles application information.
 
